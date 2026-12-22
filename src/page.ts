@@ -233,7 +233,7 @@ ${sections.join('\n')}
   const symbols = [...used].map(([id, s]) => `<symbol id="${id}" viewBox="0 0 ${CELL.w} ${CELL.h}">${blockBody(s)}</symbol>`).join('')
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${t.title}</title>
-<meta name="description" content="${t.about}"><meta property="og:type" content="website"><meta property="og:url" content="${SITE}${en ? 'en/' : ''}"><meta property="og:title" content="${t.title}"><meta property="og:description" content="${t.about}">
+<meta name="description" content="${t.about}"><meta property="og:type" content="website"><meta property="og:url" content="${SITE}${en ? 'en/' : ''}"><meta property="og:title" content="${t.title}"><meta property="og:description" content="${t.about}"><meta property="og:image" content="${SITE}${en ? 'en/' : ''}card.png"><meta name="twitter:card" content="summary">
 <link rel="alternate" hreflang="ko" href="${SITE}"><link rel="alternate" hreflang="en" href="${SITE}en/"><link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
 <style>@font-face{font-family:Luyan;src:url(data:font/ttf;base64,${Buffer.from(buildFont()).toString('base64')}) format("truetype")}${CSS}</style></head><body><svg width="0" height="0" style="position:absolute"><defs>${symbols}</defs></svg><main>${body}</main></body></html>
 `
