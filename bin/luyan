@@ -1,0 +1,4 @@
+#!/bin/sh
+# 루얀 실행기. Node.js 23.6 이상이 필요하다 (TypeScript를 그대로 실행).
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+exec node --no-warnings "$ROOT/src/cli.ts" "$@"

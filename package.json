@@ -1,0 +1,16 @@
+{
+  "name": "luyan",
+  "version": "0.2.0",
+  "description": "루얀(어떻게?) — AI 시대에 사람끼리, 사람과 AI가 오해 없이 통하도록 새로 지은 언어. 모든 문장이 말의 종류와 출처를 밝히고, 해석이 하나뿐이며, 비슷한 소리 하나를 잘못 들어도 다른 낱말이 되지 않는다. 고유 글자와 글꼴이 있다.",
+  "type": "module",
+  "bin": {
+    "luyan": "bin/luyan"
+  },
+  "scripts": {
+    "test": "node --no-warnings --test tests/*.test.ts"
+  },
+  "engines": {
+    "node": ">=23.6"
+  },
+  "license": "MIT"
+}
