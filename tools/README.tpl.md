@@ -1,5 +1,7 @@
 # 루얀
 
+[English](README.en.md)
+
 **어떻게 아는지부터 말하는 언어.** AI 시대에 사람끼리, 사람과 AI가 오해 없이 통하도록 처음부터 새로 지은 인공어다.
 
 **[직접 보고 써 보기 → lagom777.github.io/luyan](https://lagom777.github.io/luyan/)**
@@ -154,7 +156,7 @@ $ bin/루얀 "{{sa 나}} 티 {{먹다 ya 과일}}"
 | [`GRAMMAR.md`](GRAMMAR.md) | 문법 전체와 낱말을 짓는 규칙 |
 | [`lexicon.tsv`](lexicon.tsv), [`compounds.tsv`](compounds.tsv) | 뜻말 {{#뜻말}}개, 뜻말을 묶은 겹말 {{#겹말}}개 |
 | [`examples.tsv`](examples.tsv), [`texts.tsv`](texts.tsv) | 예문, 다른 언어와 견준 글 |
-| [`index.html`](index.html), [`루얀.ttf`](루얀.ttf) | 소개 페이지, 글꼴 |
+| [`index.html`](index.html), [`en/index.html`](en/index.html), [`루얀.ttf`](루얀.ttf) | 소개 페이지(한국어·영어), 글꼴 |
 | [`llms.txt`](llms.txt) | AI에게 줄 설명서 |
 | [`src/`](src), [`bin/`](bin), [`tests/`](tests) | 분석기·검사기·글꼴 만들기 (TypeScript, 의존성 없음), 실행 파일, 테스트 |
 | [`tools/`](tools) | README와 문법서의 원본. 예문과 숫자를 사전과 측정값에서 채운다 |
@@ -162,7 +164,7 @@ $ bin/루얀 "{{sa 나}} 티 {{먹다 ya 과일}}"
 낱말을 고쳤으면 `bin/루얀 검사`로 규칙을 확인하고, 아래처럼 만들어지는 파일을 새로 만든 뒤 `npm test`를 돌린다.
 
 ```bash
-bin/루얀 설명서 > llms.txt; bin/루얀 소개 > index.html; bin/루얀 글꼴 > 루얀.ttf; node tools/doc.ts
+bin/루얀 설명서 > llms.txt; bin/루얀 소개 > index.html; bin/루얀 소개 영어 > en/index.html; bin/루얀 글꼴 > 루얀.ttf; node tools/doc.ts
 ```
 
 ## 상태

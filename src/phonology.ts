@@ -110,5 +110,5 @@ export function toRoman(text: string): string {
   return text.replace(/"[^"]*"|[가-힣]/g, (ch) => {
     const s = fromBlock(ch)
     return s ? roman(s) + (isHead(s) ? '' : ' ') : ch
-  }).replace(/ +/g, ' ').trim()
+  }).replace(/ +/g, ' ').replace(/ (?=[.,!?])/g, '').trim()
 }

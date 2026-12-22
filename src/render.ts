@@ -1,6 +1,6 @@
 // Interlinear glosses and structure trees, in the Hangul reading with Korean labels.
 
-import { P, byGloss } from './words.ts'
+import { type Lang, P, byGloss } from './words.ts'
 import type { Body, Clause, Comp, NP, Pred, Sentence, Tok } from './parser.ts'
 
 const EVIDENCE: Record<string, string> = {
@@ -12,11 +12,13 @@ const ROLE: Record<string, string> = {
 const CLAUSE: Record<string, string> = { wa: '내용절', bo: '조건', pu: '이유' }
 const GAP = { subject: '주어', object: '목적어', resumptive: '대명사' }
 
-export function gloss(t: Tok): string {
-  if (t.particle) return t.particle.gloss
-  if (t.entry) return t.entry.gloss
+export function gloss(t: Tok, lang: Lang = 'ko'): string {
+  if (t.particle) return lang === 'en' ? `[${t.particle.en.split(' — ')[0]}]` : t.particle.gloss
+  if (t.entry) return lang === 'en' ? t.entry.glossEn : t.entry.gloss
   return t.text
 }
+// A word as it is read: in Hangul for Korean readers, in letters for everyone else.
+export const reading = (t: Tok, lang: Lang) => (lang === 'en' ? t.w : t.text)
 
 function width(s: string): number {
   let w = 0
@@ -30,18 +32,18 @@ const pad = (s: string, n: number) => s + ' '.repeat(Math.max(0, n - width(s)))
 const bare = (s: string) => s.replace(/[[\]]/g, '')
 
 // Two aligned lines: the words, and what each one means.
-export function interlinear(toks: Tok[], max = 78): string {
+export function interlinear(toks: Tok[], max = 78, lang: Lang = 'ko'): string {
   const lines: string[] = []
   let top = ''
   let bottom = ''
   for (const t of toks) {
-    const g = gloss(t)
-    const w = Math.max(width(t.text), width(g)) + 2
+    const [r, g] = [reading(t, lang), gloss(t, lang)]
+    const w = Math.max(width(r), width(g)) + 2
     if (top && width(top) + w > max) {
       lines.push(top.trimEnd(), bottom.trimEnd(), '')
       top = bottom = ''
     }
-    top += pad(t.text, w)
+    top += pad(r, w)
     bottom += pad(g, w)
   }
   if (top) lines.push(top.trimEnd(), bottom.trimEnd())
@@ -49,7 +51,7 @@ export function interlinear(toks: Tok[], max = 78): string {
 }
 
 const words = (ts: Tok[]) => ts.map((t) => t.text).join(' ')
-const glosses = (ts: Tok[]) => ts.map(gloss).join(' ')
+const glosses = (ts: Tok[]) => ts.map((t) => gloss(t)).join(' ')
 
 export function npText(np: NP): string {
   let s = `${words([np.head, ...np.mods])} (${glosses([np.head, ...np.mods])})`

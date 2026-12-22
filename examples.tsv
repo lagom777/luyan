@@ -1,76 +1,76 @@
-# 루얀 예문. 루얀(한글 읽기) / 한국어 — `루얀 검사`가 전부 분석되는지 확인하고, `루얀 통계`가 길이를 비교한다.
-루얀	한국어
-# ── 인사와 기본
-호 옐	안녕!
-호 람	고마워!
-호 닐	미안해!
-사 멜 타 캉	나는 사람이다.
-사 젝 멜 타 "민수"	내 이름은 민수야.
-카 젝 둔 타 얀	네 이름은 뭐야?
-사 멜 타 딧	나는 기뻐.
-카 둔 타 제딩	잘 지내?
-사 타	응, 그래.
-사 타 마	아니.
-사 낭 멜 타 봉 싱	나는 스물아홉 살이야.
-# ── 아는 방법 다섯 가지
-사 바홀 테 툭	비가 오네.
-세 바홀 디 툭	비가 왔나 봐.
-치 바홀 투 툭 라 둡	내일 비 온대.
-초 바홀 투 툭 라 둡	내일 비 온다고 AI 예보에 나와.
-수 바홀 투 툭 라 둡	내일 비 올걸.
-# ── 질문
-카 둔 디 멩	밥 먹었어?
-사 디. 사 멜 디 멩 야 게왓	응. 과일 먹었어.
-카 둔 타 겜 레 얀	어디 가?
-카 묵 디 툭 라 젠 얀	그 사람 언제 왔어?
-카 둔 타 콧 야 게툽 비 텍	커피가 좋아, 물이 좋아?
-케 둔 투 툭 라 둡	내일 오는 거 맞지?
-카 캉 얀 디 쿱 야 템 쳉	이 메시지 누가 썼어?
-초 킷 디 쿱 야 템 쳉	이 메시지는 AI가 쓴 걸로 기록돼 있어.
-카 젠 타 얀	지금 몇 시야?
-# ── 부탁·지시·약속·권유
-기 타 구칫	잠깐 기다려 주세요.
-기 타 딤 나빌	천천히 말해 주세요.
-기 타 마 가펙 라 링 예 춧	집 안에서는 뛰지 마세요.
-기 타 멥 야 멜	저 좀 도와주세요.
-카 멜 타 홍 빙 야 게넵 둔	네 전화 좀 써도 돼?
-히 멜 투 툭 라 젠 빕	다섯 시에 올게.
-쿠 타 멩 노 부딜	다 같이 먹자.
-쿠 타 녹 야 주칭 워 낭 옝	새해 계획을 세우자.
-# ── AI에게 시키기
-고 타 구찰 야 주겔 쳉	이 파일을 지워.
-고 타 켄 야 템 쳉 레 렌 "한국"	이 메시지를 한국어로 바꿔.
-고 타 눗 야 주겔 쳉 파 타 쿱 야 템 나콥 유 쳉	이 문서를 읽고 짧게 요약해.
-고 타 녹 야 템 나콥 레 "민수" 유 주칭 예 둡	민수에게 내일 계획에 대한 짧은 메시지를 써.
-고 타 졸 야 주푼 파 타 벤 야 봅 필	코드를 확인하고 오류를 전부 보여 줘.
-고 타 마 구찰 야 주겔 보 멜 디 마 딤 와 타 핌	내가 괜찮다고 하지 않았으면 파일을 지우지 마.
-고 타 구붕 야 주몹 예 주퐁 쳉	이 뉴스의 출처를 찾아.
-# ── AI가 답할 때 (출처를 문법으로 밝힌다)
-초 주몹 타 완 라 주넹. 사 멜 디 마 촉 야 쳉	출처는 인터넷에 있다고 검색에 나와. 직접 보지는 않았어.
-세 킷 타 웜. 수 페 킷 투 녹 야 봅	아마 할 수 있을 거야. 그래도 틀릴지도 몰라.
-카 킷 타 웜 눗 야 주겔 쳉	그 AI가 이 문서를 읽을 수 있어?
-수 킷 타 봅. 기 타 졸 콤	AI가 틀린 것 같아. 다시 확인해 줘.
-카 둔 타 싯 야 픽 웨 킷 디 벤	AI가 보여 준 데이터를 믿어?
-사 멜 타 싯 푸 멜 디 졸 야 쳉	내가 직접 확인했으니까 믿어.
-카 둔 타 킹 야 주몹 예 픽 쳉	이 데이터 출처 알아?
-치 묵 디 딤 와 초 주톨 타 구룰	화면이 고장 났다고 AI가 그랬다고, 그 사람이 말했어.
-사 페 멜 디 졸 파 디 솟 야 봅 핫	그런데 내가 확인해 보니 오류가 하나 있었어.
-# ── 관계절·내용절·조건·이유
-사 캉 웨 디 툭 라 두항 타 부북 멜	어제 온 사람은 우리 선생님이야.
-사 게콘 웨 멜 디 눗 타 왑	내가 읽은 책은 중요해.
-사 캉 웨 멜 디 몬 야 게콘 레 묵 타 톤 멜	내가 책을 준 사람은 내 친구야.
-사 멜 타 킹 와 둔 타 제춘	네가 피곤한 거 알아.
-사 멜 타 마 킹 와 카 묵 투 툭	그 사람이 올지 모르겠어.
-사 보 둔 타 툭 무 멜 투 딧	네가 오면 나는 기쁠 거야.
-사 멜 디 가닙 푸 멜 디 제춘	피곤해서 쉬었어.
-세 묵 디 겜 레 춧 푸 춧 묵 타 데킨	그 사람 집에 갔을 거야, 집이 가까우니까.
-사 라 펭 쳉 무 멜 투 롱 야 렌 옝	오늘 나는 새 언어를 배울 거야.
-# ── 비교·수·정확도
-사 데뭉 쳉 타 곤 니 데뭉 홉	이 도시가 저 도시보다 커.
-사 바폽 쳉 타 툴 니 필	이 산이 제일 높아.
-초 캉 자룽 봉 누틸 타 옙 라 데뭉 쳉	이 도시에 약 200만 명이 산다고 나와.
-초 눙 "파이" 타 툼 누헵 핫 율 핫 빕	파이는 3.1415라고 나와.
-사 멜 디 구빔 야 게왓 봉 파 게눅 핫	과일 두 개랑 고기 하나 샀어.
-사 렌 쳉 타 나웡 파 타 나웰	이 언어는 쉽고 분명해.
-# ── 짧은 이야기
-사 톤 멜 디 겜 레 데빅 라 펭 각. 사 묵 디 구빔 야 게툽 봉. 사 묵 디 몬 야 게툽 핫 레 멜. 호 람	아침에 친구가 가게에 갔어. 커피를 두 잔 샀어. 한 잔을 나한테 줬어. 고마워!
+# 루얀 예문. 루얀(한글 읽기) / 한국어 / 영어 — `루얀 검사`가 전부 분석되는지 확인하고, `루얀 통계`가 길이를 비교한다.
+루얀	한국어	영어
+# ── 인사와 기본 | Greetings and basics
+호 옐	안녕!	Hello!
+호 람	고마워!	Thank you!
+호 닐	미안해!	I'm sorry!
+사 멜 타 캉	나는 사람이다.	I am a person.
+사 젝 멜 타 "민수"	내 이름은 민수야.	My name is Minsu.
+카 젝 둔 타 얀	네 이름은 뭐야?	What is your name?
+사 멜 타 딧	나는 기뻐.	I'm happy.
+카 둔 타 제딩	잘 지내?	How are you? (Are you well?)
+사 타	응, 그래.	Yes, it is.
+사 타 마	아니.	No.
+사 낭 멜 타 봉 싱	나는 스물아홉 살이야.	I'm twenty-nine.
+# ── 아는 방법 다섯 가지 | Five ways of knowing
+사 바홀 테 툭	비가 오네.	It's raining.
+세 바홀 디 툭	비가 왔나 봐.	It must have rained.
+치 바홀 투 툭 라 둡	내일 비 온대.	Someone told me it will rain tomorrow.
+초 바홀 투 툭 라 둡	내일 비 온다고 AI 예보에 나와.	The AI forecast says it will rain tomorrow.
+수 바홀 투 툭 라 둡	내일 비 올걸.	It'll rain tomorrow, I guess.
+# ── 질문 | Questions
+카 둔 디 멩	밥 먹었어?	Have you eaten?
+사 디. 사 멜 디 멩 야 게왓	응. 과일 먹었어.	Yes. I had some fruit.
+카 둔 타 겜 레 얀	어디 가?	Where are you going?
+카 묵 디 툭 라 젠 얀	그 사람 언제 왔어?	When did they come?
+카 둔 타 콧 야 게툽 비 텍	커피가 좋아, 물이 좋아?	Do you like coffee or water?
+케 둔 투 툭 라 둡	내일 오는 거 맞지?	You're coming tomorrow, right?
+카 캉 얀 디 쿱 야 템 쳉	이 메시지 누가 썼어?	Who wrote this message?
+초 킷 디 쿱 야 템 쳉	이 메시지는 AI가 쓴 걸로 기록돼 있어.	The records say an AI wrote this message.
+카 젠 타 얀	지금 몇 시야?	What time is it?
+# ── 부탁·지시·약속·권유 | Requests, promises and suggestions
+기 타 구칫	잠깐 기다려 주세요.	Please wait a moment.
+기 타 딤 나빌	천천히 말해 주세요.	Please speak slowly.
+기 타 마 가펙 라 링 예 춧	집 안에서는 뛰지 마세요.	Please don't run inside the house.
+기 타 멥 야 멜	저 좀 도와주세요.	Please help me.
+카 멜 타 홍 빙 야 게넵 둔	네 전화 좀 써도 돼?	May I use your phone?
+히 멜 투 툭 라 젠 빕	다섯 시에 올게.	I'll come at five.
+쿠 타 멩 노 부딜	다 같이 먹자.	Let's all eat together.
+쿠 타 녹 야 주칭 워 낭 옝	새해 계획을 세우자.	Let's make a plan for the new year.
+# ── AI에게 시키기 | Telling an AI what to do
+고 타 구찰 야 주겔 쳉	이 파일을 지워.	Delete this file.
+고 타 켄 야 템 쳉 레 렌 "한국"	이 메시지를 한국어로 바꿔.	Translate this message into Korean.
+고 타 눗 야 주겔 쳉 파 타 쿱 야 템 나콥 유 쳉	이 문서를 읽고 짧게 요약해.	Read this document and write a short summary.
+고 타 녹 야 템 나콥 레 "민수" 유 주칭 예 둡	민수에게 내일 계획에 대한 짧은 메시지를 써.	Write Minsu a short message about tomorrow's plan.
+고 타 졸 야 주푼 파 타 벤 야 봅 필	코드를 확인하고 오류를 전부 보여 줘.	Check the code and show me every error.
+고 타 마 구찰 야 주겔 보 멜 디 마 딤 와 타 핌	내가 괜찮다고 하지 않았으면 파일을 지우지 마.	Don't delete the file unless I have said it's fine.
+고 타 구붕 야 주몹 예 주퐁 쳉	이 뉴스의 출처를 찾아.	Find the source of this news.
+# ── AI가 답할 때 (출처를 문법으로 밝힌다) | When an AI answers (the grammar names the source)
+초 주몹 타 완 라 주넹. 사 멜 디 마 촉 야 쳉	출처는 인터넷에 있다고 검색에 나와. 직접 보지는 않았어.	The search says the source is online. I haven't seen it myself.
+세 킷 타 웜. 수 페 킷 투 녹 야 봅	아마 할 수 있을 거야. 그래도 틀릴지도 몰라.	It can probably do it. It may still get it wrong.
+카 킷 타 웜 눗 야 주겔 쳉	그 AI가 이 문서를 읽을 수 있어?	Can that AI read this document?
+수 킷 타 봅. 기 타 졸 콤	AI가 틀린 것 같아. 다시 확인해 줘.	I think the AI is wrong. Please check again.
+카 둔 타 싯 야 픽 웨 킷 디 벤	AI가 보여 준 데이터를 믿어?	Do you trust the data the AI showed you?
+사 멜 타 싯 푸 멜 디 졸 야 쳉	내가 직접 확인했으니까 믿어.	I trust it because I checked it myself.
+카 둔 타 킹 야 주몹 예 픽 쳉	이 데이터 출처 알아?	Do you know the source of this data?
+치 묵 디 딤 와 초 주톨 타 구룰	화면이 고장 났다고 AI가 그랬다고, 그 사람이 말했어.	They told me the AI said the screen is broken.
+사 페 멜 디 졸 파 디 솟 야 봅 핫	그런데 내가 확인해 보니 오류가 하나 있었어.	But I checked it and found one error.
+# ── 관계절·내용절·조건·이유 | Clauses
+사 캉 웨 디 툭 라 두항 타 부북 멜	어제 온 사람은 우리 선생님이야.	The person who came yesterday is my teacher.
+사 게콘 웨 멜 디 눗 타 왑	내가 읽은 책은 중요해.	The book I read is important.
+사 캉 웨 멜 디 몬 야 게콘 레 묵 타 톤 멜	내가 책을 준 사람은 내 친구야.	The person I gave the book to is my friend.
+사 멜 타 킹 와 둔 타 제춘	네가 피곤한 거 알아.	I know you are tired.
+사 멜 타 마 킹 와 카 묵 투 툭	그 사람이 올지 모르겠어.	I don't know whether they will come.
+사 보 둔 타 툭 무 멜 투 딧	네가 오면 나는 기쁠 거야.	If you come, I will be happy.
+사 멜 디 가닙 푸 멜 디 제춘	피곤해서 쉬었어.	I rested because I was tired.
+세 묵 디 겜 레 춧 푸 춧 묵 타 데킨	그 사람 집에 갔을 거야, 집이 가까우니까.	They must have gone home, since home is close.
+사 라 펭 쳉 무 멜 투 롱 야 렌 옝	오늘 나는 새 언어를 배울 거야.	Today I will learn a new language.
+# ── 비교·수·정확도 | Comparing, counting, being exact
+사 데뭉 쳉 타 곤 니 데뭉 홉	이 도시가 저 도시보다 커.	This city is bigger than that city.
+사 바폽 쳉 타 툴 니 필	이 산이 제일 높아.	This mountain is the highest of all.
+초 캉 자룽 봉 누틸 타 옙 라 데뭉 쳉	이 도시에 약 200만 명이 산다고 나와.	The records say about two million people live in this city.
+초 눙 "파이" 타 툼 누헵 핫 율 핫 빕	파이는 3.1415라고 나와.	The records say pi is 3.1415.
+사 멜 디 구빔 야 게왓 봉 파 게눅 핫	과일 두 개랑 고기 하나 샀어.	I bought two pieces of fruit and one of meat.
+사 렌 쳉 타 나웡 파 타 나웰	이 언어는 쉽고 분명해.	This language is easy and clear.
+# ── 짧은 이야기 | A short story
+사 톤 멜 디 겜 레 데빅 라 펭 각. 사 묵 디 구빔 야 게툽 봉. 사 묵 디 몬 야 게툽 핫 레 멜. 호 람	아침에 친구가 가게에 갔어. 커피를 두 잔 샀어. 한 잔을 나한테 줬어. 고마워!	In the morning my friend went to the shop. They bought two coffees. They gave one to me. Thank you!

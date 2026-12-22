@@ -44,6 +44,7 @@ test('Hangul reading: one standard block per syllable, both ways', () => {
   assert.equal(toHangul('sa mel di kit'), '사 멜 디 킷')
   assert.equal(toRoman('사멜디킷'), 'sa mel di kit')
   assert.equal(toRoman(T('sa 이름 나 ta "민수" pa ta 빠른')), `sa ${byGloss('이름')!.w} mel ta "민수" pa ta ${byGloss('빠른')!.w}`, 'two-syllable words stay whole, names as they are')
+  assert.equal(toRoman('사 디. 사 멜'), 'sa di. sa mel')
   assert.equal(roman(fromBlock('킫')!), 'kit', 'other spellings of the same sound are read')
   assert.ok(!isStandardBlock('킫') && isStandardBlock('킷'))
   assert.equal(fromBlock('아'), null, 'no syllable without a first sound')
@@ -355,6 +356,16 @@ test('font: the reading — typed in Hangul or in letters — comes out as the s
   assert.ok(spawnSync(join(ROOT, 'bin', '루얀'), ['글꼴']).stdout.equals(font.f), 'the 글꼴 command writes the font')
 })
 
+test('everything has an English meaning, and the English page is in English', () => {
+  const lex = loadLexicon()
+  for (const e of lex) assert.ok(/^[\x20-\x7e×]+$/.test(e.en) && e.glossEn, `${e.h} ${e.gloss}: ${e.en}`)
+  assert.equal(new Set(lex.map((e) => e.glossEn)).size, lex.length, 'no two words with the same first meaning')
+  for (const p of PARTICLES) assert.ok(p.en, p.h)
+  for (const e of examples()) assert.ok(e.en && !/[가-힣]/.test(e.en), e.luyan)
+  const text = introPage('en').replace(/<style>[^]*?<\/style>|<[^>]+>/g, ' ')
+  assert.deepEqual([...new Set(text.match(/[ㄱ-ㅎㅏ-ㅣ가-힣]+/g))].sort(), ['민수', '파이', '한국', '한국어'], 'only names in their own letters, and the link to the Korean page')
+})
+
 test('the documentation shows what the program really does', () => {
   // every `$ bin/루얀 "…"` in the README, with the output printed under it
   let shown = 0
@@ -378,6 +389,7 @@ test('generated files are in step with the tables', () => {
   assert.ok(readFileSync(join(ROOT, '루얀.ttf')).equals(Buffer.from(buildFont())), 'run: bin/루얀 글꼴 > 루얀.ttf')
   assert.equal(readFileSync(join(ROOT, 'llms.txt'), 'utf8'), aiReference(), 'run: bin/루얀 설명서 > llms.txt')
   assert.equal(readFileSync(join(ROOT, 'index.html'), 'utf8'), introPage(), 'run: bin/루얀 소개 > index.html')
+  assert.equal(readFileSync(join(ROOT, 'en', 'index.html'), 'utf8'), introPage('en'), 'run: bin/루얀 소개 영어 > en/index.html')
   for (const doc of DOCS) assert.equal(readFileSync(join(ROOT, doc), 'utf8'), renderDoc(doc), 'run: node tools/doc.ts')
   for (const [name, make] of Object.entries(PICTURES)) assert.equal(readFileSync(join(ROOT, name), 'utf8'), make(), 'run: node tools/doc.ts')
 })
