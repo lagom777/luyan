@@ -2,6 +2,8 @@
 
 **어떻게 아는지부터 말하는 언어.** AI 시대에 사람끼리, 사람과 AI가 오해 없이 통하도록 처음부터 새로 지은 인공어다.
 
+**[직접 보고 써 보기 → lagom777.github.io/luyan](https://lagom777.github.io/luyan/)**
+
 ![루얀 글자로 쓴 두 문장. AI가 보여 준 정보를 믿어? / 내가 확인했으니까 믿어.](그림/문장.svg)
 
 루얀은 사람이 말하고 쓰는 언어다(프로그래밍 언어가 아니다). 글자도 낱말도 다른 나라 말에서 빌리지 않고 지었고, 그 전부가 이 저장소에 있다:
@@ -74,7 +76,7 @@ AI가 쓰고 요약하고 옮긴 글이 넘치면서, 어떤 말이 본 것인�
 
 ## 써 보기
 
-**설치 없이**: [`루얀.html`](루얀.html)을 내려받아 브라우저로 연다. 글자표와 글자로 쓴 예문 전체, 직접 쳐 보는 칸이 있다.
+**설치 없이**: [lagom777.github.io/luyan](https://lagom777.github.io/luyan/)을 연다. 글자표와 글자로 쓴 예문 전체, 직접 쳐 보는 칸이 있다. 인터넷 없이 보려면 같은 페이지인 [`index.html`](index.html)을 내려받는다.
 
 **글꼴**: [`루얀.ttf`](루얀.ttf)를 깔고 글꼴을 "루얀"으로 고른 뒤, 쓰던 한글 자판으로 읽는 법을 친다. 자판은 바꾸지 않는다.
 
@@ -138,7 +140,7 @@ $ bin/루얀 "사 멜 티 멩 야 게왓"
 
 ## 배우는 순서
 
-1. 글자 16개와 모음 5개, 쌓는 법 ([`루얀.html`](루얀.html))
+1. 글자 16개와 모음 5개, 쌓는 법 ([lagom777.github.io/luyan](https://lagom777.github.io/luyan/))
 2. 진술의 틀말 다섯 `사 세 치 초 수`, 그다음 질문 `카`와 부탁 `기`
 3. 때말 다섯(`타 테 디 도 투`)과 부정 `마`, 문장 뼈대
 4. 관계말 `라 레 니 노 루 워 유`, 대명사 8개, 숫자 10개
@@ -153,7 +155,7 @@ $ bin/루얀 "사 멜 티 멩 야 게왓"
 | [`GRAMMAR.md`](GRAMMAR.md) | 문법 전체와 낱말을 짓는 규칙 |
 | [`lexicon.tsv`](lexicon.tsv), [`compounds.tsv`](compounds.tsv) | 뜻말 287개, 뜻말을 묶은 겹말 19개 |
 | [`examples.tsv`](examples.tsv), [`texts.tsv`](texts.tsv) | 예문, 다른 언어와 견준 글 |
-| [`루얀.html`](루얀.html), [`루얀.ttf`](루얀.ttf) | 소개 페이지, 글꼴 |
+| [`index.html`](index.html), [`루얀.ttf`](루얀.ttf) | 소개 페이지, 글꼴 |
 | [`llms.txt`](llms.txt) | AI에게 줄 설명서 |
 | [`src/`](src), [`bin/`](bin), [`tests/`](tests) | 분석기·검사기·글꼴 만들기 (TypeScript, 의존성 없음), 실행 파일, 테스트 |
 | [`tools/`](tools) | README와 문법서의 원본. 예문과 숫자를 사전과 측정값에서 채운다 |
@@ -161,7 +163,7 @@ $ bin/루얀 "사 멜 티 멩 야 게왓"
 낱말을 고쳤으면 `bin/루얀 검사`로 규칙을 확인하고, 아래처럼 만들어지는 파일을 새로 만든 뒤 `npm test`를 돌린다.
 
 ```bash
-bin/루얀 설명서 > llms.txt; bin/루얀 소개 > 루얀.html; bin/루얀 글꼴 > 루얀.ttf; node tools/doc.ts
+bin/루얀 설명서 > llms.txt; bin/루얀 소개 > index.html; bin/루얀 글꼴 > 루얀.ttf; node tools/doc.ts
 ```
 
 ## 상태

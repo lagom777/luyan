@@ -19,6 +19,8 @@ const SOUND: Record<string, string> = { p: 'ㅍ', b: 'ㅂ', m: 'ㅁ', t: 'ㅌ', 
 const FAMILY: [string, string, string][] = [['s', 'c', '진술 — 어떻게 아는가'], ['k', 'g', '답이나 행동을 구함'], ['', 'h', '내 약속과 마음'], ['t', 'd', '때 (술어를 연다)'], ['l', 'n', '자리와 관계'], ['y', 'w', '대상과 관계'], ['p', 'b', '잇기'], ['w', '', '절'], ['m', '', '부정, 절 닫기']]
 const HEAD_ROWS: [string, string][] = [['b', '세상에 있는 것'], ['g', '하는 일과 쓰는 것'], ['j', '머릿속'], ['n', '어떠한가, 얼마인가'], ['d', '어디, 언제']]
 const name = (sound: string) => SOUND[sound].split(' ')[0]
+const REPO = 'https://github.com/lagom777/luyan'
+const ABOUT = 'AI 시대에 사람끼리, 사람과 AI가 오해 없이 통하도록 새로 지은 언어. 고유 글자, 문법, 예문을 보고 직접 써 볼 수 있다.'
 
 export function introPage(): string {
   const used = new Map<string, Syl>()
@@ -95,7 +97,7 @@ export function introPage(): string {
 
 <h2>써 보기</h2>
 <p>아래 칸에 <b>한글 자판으로 읽는 법을 치면</b> 루얀 글자로 보인다. 로마자(<code>${toRoman(typed)}</code>)로 쳐도 같은 글자가 된다.
-글꼴 <code>루얀.ttf</code>가 하는 일이 이것이고, 글꼴을 깔면 다른 프로그램에서도 이렇게 쓴다.</p>
+글꼴 <a href="${REPO}/raw/main/${encodeURI('루얀.ttf')}"><code>루얀.ttf</code></a>가 하는 일이 이것이고, 글꼴을 깔면 다른 프로그램에서도 이렇게 쓴다.</p>
 <textarea class="try" rows="2" spellcheck="false" autocomplete="off" aria-label="루얀 써 보기" oninput="this.nextElementSibling.lastChild.textContent=this.value">${typed}</textarea>
 <p class="note">친 글(읽는 법): <span>${typed}</span></p>
 
@@ -142,10 +144,14 @@ export function introPage(): string {
 <h2>문장</h2>
 <p>블록 아래 첫 줄은 한글로 적은 읽는 법, 둘째 줄은 뜻이다. 색이 다른 낮은 블록이 문법말이다.</p>
 ${sections.join('\n')}
+<footer>문법 전체, 사전, 글꼴, 문장 분석기는 <a href="${REPO}">github.com/lagom777/luyan</a>에 있다. 누구나 자유롭게 쓸 수 있다(MIT).</footer>
 `
+  const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-34 -8 ${CELL.h + 16} ${CELL.h + 16}" fill="none" stroke="#b23a1e" color="#b23a1e" stroke-width="${STROKE + 4}" stroke-linecap="round" stroke-linejoin="round">${blockBody(word('무엇').syls![0])}</svg>`
   const symbols = [...used].map(([id, s]) => `<symbol id="${id}" viewBox="0 0 ${CELL.w} ${CELL.h}">${blockBody(s)}</symbol>`).join('')
   return `<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>루얀 — 어떻게 아는지부터 말하는 언어</title>
+<meta name="description" content="${ABOUT}"><meta property="og:type" content="website"><meta property="og:title" content="루얀 — 어떻게 아는지부터 말하는 언어"><meta property="og:description" content="${ABOUT}">
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
 <style>@font-face{font-family:Luyan;src:url(data:font/ttf;base64,${Buffer.from(buildFont()).toString('base64')}) format("truetype")}${CSS}</style></head><body><svg width="0" height="0" style="position:absolute"><defs>${symbols}</defs></svg><main>${body}</main></body></html>
 `
 }
@@ -176,6 +182,7 @@ code{font:13.5px ui-monospace,Menlo,monospace;background:var(--card);border:1px 
 .card{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:3.2em;padding:10px 8px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:26px}
 .card.no{background:none;border-style:dashed;color:var(--mut)}.card.no b{color:var(--mut);text-decoration:line-through}
 .build{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}.build i{font-style:normal;color:var(--mut);font-size:22px}.gap{width:34px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14.5px}
 .scroll{overflow-x:auto}table{border-collapse:collapse}
 .big{font-size:24px;min-width:640px}.big td,.big th{border:1px solid var(--line);padding:9px 10px 6px;text-align:center;vertical-align:top;background:var(--card)}
 .big th{font-weight:500;font-size:22px;background:transparent}.big tr:first-child th{font-size:14px;color:var(--mut)}

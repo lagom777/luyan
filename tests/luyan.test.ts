@@ -377,7 +377,7 @@ test('the documentation shows what the program really does', () => {
 test('generated files are in step with the tables', () => {
   assert.ok(readFileSync(join(ROOT, '루얀.ttf')).equals(Buffer.from(buildFont())), 'run: bin/루얀 글꼴 > 루얀.ttf')
   assert.equal(readFileSync(join(ROOT, 'llms.txt'), 'utf8'), aiReference(), 'run: bin/루얀 설명서 > llms.txt')
-  assert.equal(readFileSync(join(ROOT, '루얀.html'), 'utf8'), introPage(), 'run: bin/루얀 소개 > 루얀.html')
+  assert.equal(readFileSync(join(ROOT, 'index.html'), 'utf8'), introPage(), 'run: bin/루얀 소개 > index.html')
   for (const doc of DOCS) assert.equal(readFileSync(join(ROOT, doc), 'utf8'), renderDoc(doc), 'run: node tools/doc.ts')
   for (const [name, make] of Object.entries(PICTURES)) assert.equal(readFileSync(join(ROOT, name), 'utf8'), make(), 'run: node tools/doc.ts')
 })
