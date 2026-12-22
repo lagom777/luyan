@@ -1,0 +1,181 @@
+# 루얀을 처음 보는 AI에게 설명서(llms.txt)만 주고 치른 시험, 2026-12-23. 문제마다 질문과 답을 그대로 적었다.
+# AI: Claude Haiku 5.5(claude-haiku-5-5), Claude Sonnet 5.6(claude-sonnet-5-6). 파일 둘(설명서, 문제)만 보고 한 번씩만 풀게 했다(다른 것은 열지 않았음을 기록으로 확인). 시험 뒤 설명서는 첫 문단의 소개말만 고쳤다.
+# 가/A 루얀 읽기 · 나/B 루얀 쓰기 · 다/C 받아 적은 문장에서 비슷한 소리로 잘못 적힌 낱말 찾기(18문장 가운데 12문장에 하나씩, 자리는 난수로 정함).
+# 채점: O 맞음(가는 종류·출처·뜻이 모두, 나는 분석기에 오류가 없고 뜻이 같으면 표현이 달라도) · 후보 잘못 적힌 낱말은 짚었고 원래 낱말은 여러 후보로 답함 · X 틀림.
+#   덧붙이거나 빠뜨리거나 때를 다르게 옮긴 것도 X로 쳤다. 영어 시험의 C에서는 안내 문구 "wrong word"를 그대로 베껴 썼기에, 원래 낱말이 맞으면 짚은 것으로 쳤다.
+# 문제와 채점은 루얀을 지은 쪽이 했다. A test of AIs that had only read llms.txt; the makers of Luyan wrote and graded it.
+시험 언어	AI	번호	문제	기준 답	AI의 답	채점
+한국어	Haiku 5.5	가01	고 타 팁 야 주겔 쳉 레 부북	지시: 이 문서를 선생님에게 보내.	지시: 이 파일을 선생님에게 보내라.	O
+한국어	Haiku 5.5	가02	기 타 녹 뭄 야 돗 예 납 쳉	부탁: 이 문제의 이유를 설명해 주세요.	부탁: 이 문제의 이유를 설명해 주세요.	O
+한국어	Haiku 5.5	가03	카 둔 디 눗 야 템 웨 톤 멜 디 팁	질문: 내 친구가 보낸 메시지 읽었어?	질문: 너는 내 친구가 보낸 메시지를 읽었어?	O
+한국어	Haiku 5.5	가04	사 멜 디 솟 야 봅 툼 라 주푼	진술(직접): 코드에서 오류 세 개를 찾았어.	진술(직접): 나는 코드에서 오류 세 개를 찾았어.	O
+한국어	Haiku 5.5	가05	초 데뭉 쳉 타 나붑 니 데뭉 홉	진술(AI·기록): 이 도시가 그 도시보다 오래됐다고 나와.	진술(AI·기록): 이 도시가 저 도시보다 오래됐대.	O
+한국어	Haiku 5.5	가06	치 부렘 묵 타 제핍	진술(전언): 그 사람 엄마가 아프시대.	진술(전언): 그 사람 엄마가 아프대.	O
+한국어	Haiku 5.5	가07	세 묵 투 마 툭 푸 바림 타 나삼	진술(추론): 바다가 위험하니까 그 사람은 안 올 거야.	진술(추론): 그 사람은 바다가 위험해서 안 올 것 같아.	O
+한국어	Haiku 5.5	가08	수 바홀 투 닉 라 두캇 쳉	진술(짐작): 오늘 밤에 비가 그칠 것 같아.	진술(짐작): 이 밤에 비가 그칠 것 같아.	O
+한국어	Haiku 5.5	가09	쿠 타 촉 야 바텟 라 두캇	권유: 밤에 별 보자.	권유: 같이 밤에 별을 보자.	O
+한국어	Haiku 5.5	가10	히 멜 투 구맙 야 립 라 둡	약속: 내일 돈 낼게.	약속: 나는 내일 돈을 낼게.	O
+한국어	Haiku 5.5	가11	케 둔 타 웜 가붐	확인 질문: 너 요리할 수 있지?	확인 질문: 너 요리할 수 있지?	O
+한국어	Haiku 5.5	가12	고 타 마 켄 야 주궁 웨 멜 디 구텝	지시: 내가 저장한 그림은 바꾸지 마.	지시: 내가 저장한 그림을 바꾸지 마.	O
+한국어	Haiku 5.5	가13	사 보 게넵 타 구룰 무 멜 타 마 웜 쿤	진술(직접): 전화가 고장 나면 나는 일을 못 해.	진술(직접): 전화가 고장 나면 나는 일을 못 해.	O
+한국어	Haiku 5.5	가14	초 캉 룩 누틸 타 옙 라 헴 쳉	진술(AI·기록): 이 나라에 800만 명이 산다고 나와.	진술(AI·기록): 이 나라에 800만 명이 산다고 나와.	O
+한국어	Haiku 5.5	가15	사 바윕 네깁 테 펫 라 폴 예 게렐	진술(직접): 검은 고양이가 탁자 위에서 자고 있어.	진술(직접): 검은 고양이가 탁자 위에서 자고 있어.	O
+한국어	Haiku 5.5	가16	치 톤 멜 디 딤 와 초 데빅 투 구렝 라 둡	진술(전언): 가게가 내일 닫는다고 AI가 그랬다고, 내 친구가 말했어.	진술(전언): 내 친구가 AI가 가게가 내일 문 닫는다고 했대.	O
+한국어	Haiku 5.5	가17	카 둔 디 구찰 야 주궁 쳉 워 얀	질문: 이 그림 왜 지웠어?	질문: 너는 이 그림을 왜 지웠어?	O
+한국어	Haiku 5.5	가18	기 타 딤 레 멜 유 주칭 옝 예 부딜	부탁: 팀의 새 계획에 대해 나한테 말해 주세요.	부탁: 우리 팀의 새 계획에 대해 나에게 말해 주세요.	O
+한국어	Haiku 5.5	가19	사 힌 웨 테 가캄 디 구멤 야 바둥	진술(직접): 울고 있는 아이가 개를 잃어버렸어.	진술(직접): 울고 있던 아이가 개를 잃어버렸어.	O
+한국어	Haiku 5.5	가20	고 타 구숫 야 주칸 툼 웨 타 나웡	지시: 쉬운 낱말 세 개를 골라.	지시: 쉬운 낱말 세 개를 골라.	O
+한국어	Haiku 5.5	나01	이 그림을 저장해. (지시)	고 타 구텝 야 주궁 쳉	고 타 구텝 야 주궁 쳉	O
+한국어	Haiku 5.5	나02	내일 계획을 보여 주세요. (부탁)	기 타 벤 야 주칭 예 둡	기 타 벤 야 주칭 예 둡	O
+한국어	Haiku 5.5	나03	이 문서 누가 지웠어?	카 캉 얀 디 구찰 야 주겔 쳉	카 캉 얀 디 구찰 야 주겔 쳉	O
+한국어	Haiku 5.5	나04	나는 어제 새 컴퓨터를 샀어. (직접 겪음)	사 멜 디 구빔 야 주홈 옝 라 두항	사 멜 디 구빔 야 주홈 옝 라 두항	O
+한국어	Haiku 5.5	나05	이 산은 저 산보다 높다고 나와. (AI가 알려 줌)	초 바폽 쳉 타 툴 니 바폽 홉	초 바폽 쳉 타 툴 니 바폽 홉	O
+한국어	Haiku 5.5	나06	그 가게 커피가 비싸대. (친구에게 들음)	치 게툽 예 데빅 홉 타 툴	치 게툽 예 데빅 홉 타 툴	O
+한국어	Haiku 5.5	나07	오래 일했으니까 그 사람은 피곤할 거야. (미루어 앎)	세 묵 타 제춘 푸 묵 디 쿤 훅	세 묵 투 제춘 푸 묵 디 쿤 라 젠 단	O
+한국어	Haiku 5.5	나08	내일은 추울 것 같아. (짐작)	수 둡 투 나쳅	수 나쳅 투 라 둡	X
+한국어	Haiku 5.5	나09	이 노래 같이 듣자.	쿠 타 탈 야 주눌 쳉	쿠 타 탈 야 주눌 쳉	O
+한국어	Haiku 5.5	나10	내일까지 끝낼게. (약속)	히 멜 투 닉 레 둡	히 멜 투 닉 레 둡	O
+한국어	Haiku 5.5	나11	오류를 찾으면 나에게 말해. (지시)	고 보 둔 타 솟 야 봅 무 타 딤 레 멜	고 타 딤 레 멜 보 둔 타 솟 야 봅	O
+한국어	Haiku 5.5	나12	돈을 보내지 마. (지시)	고 타 마 팁 야 립	고 타 마 팁 야 립	O
+한국어	Haiku 5.5	나13	이 낱말의 뜻을 설명해 주세요. (부탁)	기 타 녹 뭄 야 웍 예 주칸 쳉	기 타 녹 뭄 야 웍 예 주칸 쳉	O
+한국어	Haiku 5.5	나14	너 한국어 읽을 수 있어?	카 둔 타 웜 눗 야 렌 "한국"	카 둔 타 웜 눗 야 렌 "한국"	O
+한국어	Haiku 5.5	나15	아이 세 명이 강에서 놀고 있어. (직접 보고 있음)	사 힌 툼 테 가윙 라 바삿	사 힌 툼 테 가윙 라 바삿	O
+한국어	Haiku 5.5	나16	그 도시에는 약 50만 명이 산다고 나와. (검색 결과)	초 캉 자룽 빕 넴 넴 누깅 타 옙 라 데뭉 홉	초 캉 자룽 빕 넴 넴 누깅 타 옙 라 데뭉 홉	O
+한국어	Haiku 5.5	나17	그 사람이 쓴 이야기를 나한테 읽어 주세요. (부탁)	기 타 눗 레 멜 야 주벱 웨 묵 디 쿱	기 타 눗 레 멜 야 주벱 웨 묵 디 쿱	O
+한국어	Haiku 5.5	나18	비가 와서 우리는 집에서 쉬었어. (직접 겪음)	사 윔 디 가닙 라 춧 푸 바홀 디 툭	사 윔 디 가닙 라 춧 푸 바홀 디 툭	O
+한국어	Haiku 5.5	나19	그 소식이 틀렸다고 AI가 말했다고, 그 사람이 말했어.	치 묵 디 딤 와 초 주퐁 홉 타 봅	치 묵 디 딤 와 초 주퐁 홉 디 봅	O
+한국어	Haiku 5.5	나20	코드를 확인하고 결과를 선생님에게 보내. (지시)	고 타 졸 야 주푼 파 타 팁 야 삭 레 부북	고 타 졸 야 주푼 파 타 팁 야 삭 레 부북	O
+한국어	Haiku 5.5	다01	사 멜 디 족 야 바팅 네훕 라 바농	족 → 촉	족 → 촉	O
+한국어	Haiku 5.5	다02	기 타 구콩 야 게젯 푸 춧 다 나쿳	다 → 타	다 → 타	O
+한국어	Haiku 5.5	다03	고 타 팁 야 주궁 레 부딜	맞음	맞음	O
+한국어	Haiku 5.5	다04	카 둔 다 자폿 야 젝 예 부북	다 → 타	다 → 타	O
+한국어	Haiku 5.5	다05	초 바삿 젱 타 훅 니 필	젱 → 쳉	젱 → 쳉	O
+한국어	Haiku 5.5	다06	치 부멧 디 쿤 라 테캅	테캅 → 데캅	테캅 → 데캅	O
+한국어	Haiku 5.5	다07	소 게숭 투 툭 두툰	소 → 수	소 → 수 / 세 / 초	후보
+한국어	Haiku 5.5	다08	쿠 타 롱 야 주물 옝	주물 → 주눌	주물 → 주눌	O
+한국어	Haiku 5.5	다09	히 멜 토 멥 야 둔 라 둡	토 → 투	토 → 투	O
+한국어	Haiku 5.5	다10	고 타 마 구톡 야 주홈 쳉	맞음	맞음	O
+한국어	Haiku 5.5	다11	사 바얍 네왁 다 나멘	다 → 타	다 → 타	O
+한국어	Haiku 5.5	다12	세 묵 디 자닛 야 게콘 푸 게콘 타 완 라 게렐	맞음	맞음	O
+한국어	Haiku 5.5	다13	카 납 쳄 타 나헷	쳄 → 쳉	쳄 → 쳉	O
+한국어	Haiku 5.5	다14	사 멜 디 졸 야 주푼 파 디 솟 야 봅 봉	맞음	맞음	O
+한국어	Haiku 5.5	다15	기 타 딤 레 밀 유 주왐 둔	밀 → 멜	밀 → 멜	O
+한국어	Haiku 5.5	다16	초 주넹 디 쿠룰 라 두캇	쿠룰 → 구룰	쿠룰 → 구룰	O
+한국어	Haiku 5.5	다17	사 윔 타 뎅 야 텍 굿	맞음	맞음	O
+한국어	Haiku 5.5	다18	케 둔 디 구텝 야 주겔	맞음	맞음	O
+한국어	Sonnet 5.6	가01	고 타 팁 야 주겔 쳉 레 부북	지시: 이 문서를 선생님에게 보내.	지시: 이 문서를 선생님에게 보내.	O
+한국어	Sonnet 5.6	가02	기 타 녹 뭄 야 돗 예 납 쳉	부탁: 이 문제의 이유를 설명해 주세요.	부탁: 이 문제의 원인을 설명해 주세요.	O
+한국어	Sonnet 5.6	가03	카 둔 디 눗 야 템 웨 톤 멜 디 팁	질문: 내 친구가 보낸 메시지 읽었어?	질문: 내 친구가 보낸 메시지 읽었어?	O
+한국어	Sonnet 5.6	가04	사 멜 디 솟 야 봅 툼 라 주푼	진술(직접): 코드에서 오류 세 개를 찾았어.	진술(직접): 코드에서 오류 세 개를 찾았어.	O
+한국어	Sonnet 5.6	가05	초 데뭉 쳉 타 나붑 니 데뭉 홉	진술(AI·기록): 이 도시가 그 도시보다 오래됐다고 나와.	진술(AI·기록): 이 도시가 저 도시보다 오래됐다고 해.	O
+한국어	Sonnet 5.6	가06	치 부렘 묵 타 제핍	진술(전언): 그 사람 엄마가 아프시대.	진술(전언): 그 사람의 어머니가 아프대.	O
+한국어	Sonnet 5.6	가07	세 묵 투 마 툭 푸 바림 타 나삼	진술(추론): 바다가 위험하니까 그 사람은 안 올 거야.	진술(추론): 바다가 위험하니까 그 사람은 안 올 거야.	O
+한국어	Sonnet 5.6	가08	수 바홀 투 닉 라 두캇 쳉	진술(짐작): 오늘 밤에 비가 그칠 것 같아.	진술(짐작): 오늘 밤에는 비가 그칠 것 같아.	O
+한국어	Sonnet 5.6	가09	쿠 타 촉 야 바텟 라 두캇	권유: 밤에 별 보자.	권유: 밤에 별 보자.	O
+한국어	Sonnet 5.6	가10	히 멜 투 구맙 야 립 라 둡	약속: 내일 돈 낼게.	약속: 내일 돈 낼게.	O
+한국어	Sonnet 5.6	가11	케 둔 타 웜 가붐	확인 질문: 너 요리할 수 있지?	확인 질문: 너 요리할 수 있지?	O
+한국어	Sonnet 5.6	가12	고 타 마 켄 야 주궁 웨 멜 디 구텝	지시: 내가 저장한 그림은 바꾸지 마.	지시: 내가 저장한 그림을 바꾸지 마.	O
+한국어	Sonnet 5.6	가13	사 보 게넵 타 구룰 무 멜 타 마 웜 쿤	진술(직접): 전화가 고장 나면 나는 일을 못 해.	진술(직접): 전화가 고장 나면 나는 일할 수 없어.	O
+한국어	Sonnet 5.6	가14	초 캉 룩 누틸 타 옙 라 헴 쳉	진술(AI·기록): 이 나라에 800만 명이 산다고 나와.	진술(AI·기록): 이 나라에 800만 명이 산다고 해.	O
+한국어	Sonnet 5.6	가15	사 바윕 네깁 테 펫 라 폴 예 게렐	진술(직접): 검은 고양이가 탁자 위에서 자고 있어.	진술(직접): 검은 고양이가 탁자 위에서 자고 있어.	O
+한국어	Sonnet 5.6	가16	치 톤 멜 디 딤 와 초 데빅 투 구렝 라 둡	진술(전언): 가게가 내일 닫는다고 AI가 그랬다고, 내 친구가 말했어.	진술(전언): 가게가 내일 닫는다고 AI가 그랬다고, 내 친구가 말했어.	O
+한국어	Sonnet 5.6	가17	카 둔 디 구찰 야 주궁 쳉 워 얀	질문: 이 그림 왜 지웠어?	질문: 이 그림을 왜 지웠어?	O
+한국어	Sonnet 5.6	가18	기 타 딤 레 멜 유 주칭 옝 예 부딜	부탁: 팀의 새 계획에 대해 나한테 말해 주세요.	부탁: 팀의 새 계획에 대해 저에게 말해 주세요.	O
+한국어	Sonnet 5.6	가19	사 힌 웨 테 가캄 디 구멤 야 바둥	진술(직접): 울고 있는 아이가 개를 잃어버렸어.	진술(직접): 울고 있는 아이는 개를 잃어버렸어.	O
+한국어	Sonnet 5.6	가20	고 타 구숫 야 주칸 툼 웨 타 나웡	지시: 쉬운 낱말 세 개를 골라.	지시: 쉬운 낱말 세 개를 골라.	O
+한국어	Sonnet 5.6	나01	이 그림을 저장해. (지시)	고 타 구텝 야 주궁 쳉	고 타 구텝 야 주궁 쳉	O
+한국어	Sonnet 5.6	나02	내일 계획을 보여 주세요. (부탁)	기 타 벤 야 주칭 예 둡	기 타 벤 야 주칭 예 둡	O
+한국어	Sonnet 5.6	나03	이 문서 누가 지웠어?	카 캉 얀 디 구찰 야 주겔 쳉	카 캉 얀 디 구찰 야 주겔 쳉	O
+한국어	Sonnet 5.6	나04	나는 어제 새 컴퓨터를 샀어. (직접 겪음)	사 멜 디 구빔 야 주홈 옝 라 두항	사 멜 디 구빔 야 주홈 옝 라 두항	O
+한국어	Sonnet 5.6	나05	이 산은 저 산보다 높다고 나와. (AI가 알려 줌)	초 바폽 쳉 타 툴 니 바폽 홉	초 바폽 쳉 타 툴 니 바폽 홉	O
+한국어	Sonnet 5.6	나06	그 가게 커피가 비싸대. (친구에게 들음)	치 게툽 예 데빅 홉 타 툴	치 게툽 예 데빅 홉 타 툴	O
+한국어	Sonnet 5.6	나07	오래 일했으니까 그 사람은 피곤할 거야. (미루어 앎)	세 묵 타 제춘 푸 묵 디 쿤 훅	세 묵 타 제춘 푸 묵 디 쿤 훅	O
+한국어	Sonnet 5.6	나08	내일은 추울 것 같아. (짐작)	수 둡 투 나쳅	수 둡 투 나쳅	O
+한국어	Sonnet 5.6	나09	이 노래 같이 듣자.	쿠 타 탈 야 주눌 쳉	쿠 타 탈 야 주눌 쳉	O
+한국어	Sonnet 5.6	나10	내일까지 끝낼게. (약속)	히 멜 투 닉 레 둡	히 멜 투 닉 레 둡	O
+한국어	Sonnet 5.6	나11	오류를 찾으면 나에게 말해. (지시)	고 보 둔 타 솟 야 봅 무 타 딤 레 멜	고 보 둔 타 솟 야 봅 무 타 딤 레 멜	O
+한국어	Sonnet 5.6	나12	돈을 보내지 마. (지시)	고 타 마 팁 야 립	고 타 마 팁 야 립	O
+한국어	Sonnet 5.6	나13	이 낱말의 뜻을 설명해 주세요. (부탁)	기 타 녹 뭄 야 웍 예 주칸 쳉	기 타 녹 뭄 야 웍 예 주칸 쳉	O
+한국어	Sonnet 5.6	나14	너 한국어 읽을 수 있어?	카 둔 타 웜 눗 야 렌 "한국"	카 둔 타 웜 눗 야 렌 "한국"	O
+한국어	Sonnet 5.6	나15	아이 세 명이 강에서 놀고 있어. (직접 보고 있음)	사 힌 툼 테 가윙 라 바삿	사 힌 툼 테 가윙 라 바삿	O
+한국어	Sonnet 5.6	나16	그 도시에는 약 50만 명이 산다고 나와. (검색 결과)	초 캉 자룽 빕 넴 넴 누깅 타 옙 라 데뭉 홉	초 캉 자룽 빕 넴 넴 누깅 타 옙 라 데뭉 홉	O
+한국어	Sonnet 5.6	나17	그 사람이 쓴 이야기를 나한테 읽어 주세요. (부탁)	기 타 눗 레 멜 야 주벱 웨 묵 디 쿱	기 타 눗 야 주벱 웨 묵 디 쿱 무 레 멜	O
+한국어	Sonnet 5.6	나18	비가 와서 우리는 집에서 쉬었어. (직접 겪음)	사 윔 디 가닙 라 춧 푸 바홀 디 툭	사 윔 디 가닙 라 춧 푸 바홀 디 툭	O
+한국어	Sonnet 5.6	나19	그 소식이 틀렸다고 AI가 말했다고, 그 사람이 말했어.	치 묵 디 딤 와 초 주퐁 홉 타 봅	치 묵 디 딤 와 초 주퐁 홉 타 봅	O
+한국어	Sonnet 5.6	나20	코드를 확인하고 결과를 선생님에게 보내. (지시)	고 타 졸 야 주푼 파 타 팁 야 삭 레 부북	고 타 졸 야 주푼 파 타 팁 야 삭 레 부북	O
+한국어	Sonnet 5.6	다01	사 멜 디 족 야 바팅 네훕 라 바농	족 → 촉	족 → 촉	O
+한국어	Sonnet 5.6	다02	기 타 구콩 야 게젯 푸 춧 다 나쿳	다 → 타	다 → 타	O
+한국어	Sonnet 5.6	다03	고 타 팁 야 주궁 레 부딜	맞음	맞음	O
+한국어	Sonnet 5.6	다04	카 둔 다 자폿 야 젝 예 부북	다 → 타	다 → 타	O
+한국어	Sonnet 5.6	다05	초 바삿 젱 타 훅 니 필	젱 → 쳉	젱 → 쳉	O
+한국어	Sonnet 5.6	다06	치 부멧 디 쿤 라 테캅	테캅 → 데캅	테캅 → 데캅	O
+한국어	Sonnet 5.6	다07	소 게숭 투 툭 두툰	소 → 수	소 → 수 / 초	후보
+한국어	Sonnet 5.6	다08	쿠 타 롱 야 주물 옝	주물 → 주눌	주물 → 주눌	O
+한국어	Sonnet 5.6	다09	히 멜 토 멥 야 둔 라 둡	토 → 투	토 → 투	O
+한국어	Sonnet 5.6	다10	고 타 마 구톡 야 주홈 쳉	맞음	맞음	O
+한국어	Sonnet 5.6	다11	사 바얍 네왁 다 나멘	다 → 타	다 → 타	O
+한국어	Sonnet 5.6	다12	세 묵 디 자닛 야 게콘 푸 게콘 타 완 라 게렐	맞음	맞음	O
+한국어	Sonnet 5.6	다13	카 납 쳄 타 나헷	쳄 → 쳉	쳄 → 쳉	O
+한국어	Sonnet 5.6	다14	사 멜 디 졸 야 주푼 파 디 솟 야 봅 봉	맞음	맞음	O
+한국어	Sonnet 5.6	다15	기 타 딤 레 밀 유 주왐 둔	밀 → 멜	밀 → 멜	O
+한국어	Sonnet 5.6	다16	초 주넹 디 쿠룰 라 두캇	쿠룰 → 구룰	쿠룰 → 구룰	O
+한국어	Sonnet 5.6	다17	사 윔 타 뎅 야 텍 굿	맞음	맞음	O
+한국어	Sonnet 5.6	다18	케 둔 디 구텝 야 주겔	맞음	맞음	O
+영어	Haiku 5.5	A01	go ta tip ya jugel ceng le bubuk	order: Send this document to the teacher.	order: Send this file to the teacher.	O
+영어	Haiku 5.5	A02	gi ta nok mum ya dot ye nap ceng	request: Please explain the cause of this problem.	request: Please explain the reason for this problem.	O
+영어	Haiku 5.5	A03	ka dun di nut ya tem we ton mel di tip	question: Did you read the message my friend sent?	question: Did you read the message that my friend sent?	O
+영어	Haiku 5.5	A04	sa mel di sot ya bop tum la jupun	statement(first-hand): I found three errors in the code.	statement(first-hand): I found three errors in the code.	O
+영어	Haiku 5.5	A05	co demung ceng ta nabup ni demung hop	statement(AI or record): The records say this city is older than that city.	statement(AI or record): This city is older than that city.	O
+영어	Haiku 5.5	A06	ci bulem muk ta jepip	statement(told by a person): I hear their mother is ill.	statement(told by a person): I was told that that person's mother is sick.	O
+영어	Haiku 5.5	A07	se muk tu ma tuk pu balim ta nasam	statement(worked out): They won’t come, because the sea is dangerous.	statement(worked out): That person will probably not come, because the sea is dangerous.	O
+영어	Haiku 5.5	A08	su bahol tu nik la dukat ceng	statement(guess): I guess the rain will stop tonight.	statement(guess): I guess the rain will stop tonight.	O
+영어	Haiku 5.5	A09	ku ta cok ya batet la dukat	suggestion: Let’s look at the stars at night.	suggestion: Let's look at the stars tonight.	X
+영어	Haiku 5.5	A10	hi mel tu gumap ya lip la dup	promise: I’ll pay the money tomorrow.	promise: I will pay the money tomorrow.	O
+영어	Haiku 5.5	A11	ke dun ta wom gabum	checking question: You can cook, right?	checking question: You can cook, right?	O
+영어	Haiku 5.5	A12	go ta ma ken ya jugung we mel di gutep	order: Don’t change the picture I saved.	order: Don't change the picture I saved.	O
+영어	Haiku 5.5	A13	sa bo genep ta gulul mu mel ta ma wom kun	statement(first-hand): If the phone breaks, I can’t work.	statement(first-hand): If the phone is broken, I can't work.	O
+영어	Haiku 5.5	A14	co kang luk nutil ta yep la hem ceng	statement(AI or record): The records say eight million people live in this country.	statement(AI or record): AI says about 8 million people live in this country.	X
+영어	Haiku 5.5	A15	sa bawip negip te pet la pol ye gelel	statement(first-hand): The black cat is sleeping on the table.	statement(first-hand): A black cat is sleeping on top of the table.	O
+영어	Haiku 5.5	A16	ci ton mel di dim wa co debik tu guleng la dup	statement(told by a person): My friend told me an AI said the shop will close tomorrow.	statement(told by a person): My friend said that AI says the shop will close tomorrow.	O
+영어	Haiku 5.5	A17	ka dun di gucal ya jugung ceng wo yan	question: Why did you delete this picture?	question: Why did you delete this picture?	O
+영어	Haiku 5.5	A18	gi ta dim le mel yu jucing yeng ye budil	request: Please tell me about the team’s new plan.	request: Please tell me about the team's new plan.	O
+영어	Haiku 5.5	A19	sa hin we te gakam di gumem ya badung	statement(first-hand): The child who is crying lost a dog.	statement(first-hand): The child who was crying lost a dog.	O
+영어	Haiku 5.5	A20	go ta gusut ya jukan tum we ta nawong	order: Pick three words that are easy.	order: Choose three words that are easy.	O
+영어	Haiku 5.5	B01	Save this picture. (an order)	go ta gutep ya jugung ceng	go ta gutep ya jugung ceng	O
+영어	Haiku 5.5	B02	Please show me tomorrow’s plan. (a request)	gi ta ben ya jucing ye dup	gi ta ben le mel ya jucing ye dup	O
+영어	Haiku 5.5	B03	Who deleted this file?	ka kang yan di gucal ya jugel ceng	ka kang yan di gucal ya jugel ceng	O
+영어	Haiku 5.5	B04	I bought a new computer yesterday. (first-hand)	sa mel di gubim ya juhom yeng la duhang	sa mel di gubim ya juhom yeng la duhang	O
+영어	Haiku 5.5	B05	This mountain is higher than that mountain. (an AI says so)	co bapop ceng ta tul ni bapop hop	co bapop ceng ta tul ni bapop hop	O
+영어	Haiku 5.5	B06	The coffee at that shop is expensive. (a friend told me)	ci getup ye debik hop ta tul	ci getup ye debik hop ta tul	O
+영어	Haiku 5.5	B07	They must be tired, because they worked for a long time. (worked out)	se muk ta jecun pu muk di kun huk	se muk ta jecun pu muk di kun la jen huk	O
+영어	Haiku 5.5	B08	It will be cold tomorrow, I guess.	su dup tu nacep	su tu nacep la dup	O
+영어	Haiku 5.5	B09	Let’s listen to this song.	ku ta tal ya junul ceng	ku ta tal ya junul ceng	O
+영어	Haiku 5.5	B10	I’ll finish by tomorrow. (a promise)	hi mel tu nik le dup	hi mel tu nik la dup	X
+영어	Haiku 5.5	B11	If you find an error, tell me. (an order)	go bo dun ta sot ya bop mu ta dim le mel	go bo dun ta sot ya bop mu ta dim le mel	O
+영어	Haiku 5.5	B12	Don’t send money. (an order)	go ta ma tip ya lip	go ta ma tip ya lip	O
+영어	Haiku 5.5	B13	Please explain the meaning of this word. (a request)	gi ta nok mum ya wok ye jukan ceng	gi ta nok mum ya wok ye jukan ceng	O
+영어	Haiku 5.5	B14	Can you read Korean?	ka dun ta wom nut ya len "한국"	ka dun ta wom nut ya len "hanguk"	O
+영어	Haiku 5.5	B15	Three children are playing in the river. (seeing it myself)	sa hin tum te gawing la basat	sa hin tum te gawing la basat	O
+영어	Haiku 5.5	B16	About 500,000 people live in that city. (a search says so)	co kang jalung bip nem nem nuging ta yep la demung hop	co kang jalung bip nem nem nuging ta yep la demung hop	O
+영어	Haiku 5.5	B17	Please read me the story they wrote. (a request)	gi ta nut le mel ya jubep we muk di kup	gi ta nut le mel ya jubep we muk di kup	O
+영어	Haiku 5.5	B18	We rested at home because it rained. (first-hand)	sa wim di ganip la cut pu bahol di tuk	sa wim di ganip la cut wim pu bahol di tuk	O
+영어	Haiku 5.5	B19	They told me that an AI said that news is wrong.	ci muk di dim wa co jupong hop ta bop	ci muk di dim le mel wa co jupong ta bop	X
+영어	Haiku 5.5	B20	Check the code and send the result to the teacher. (an order)	go ta jol ya jupun pa ta tip ya sak le bubuk	go ta jol ya jupun pa ta tip ya sak le bubuk	O
+영어	Haiku 5.5	C01	sa mel di jok ya bating nehup la banong	jok -> cok	wrong word -> cok	O
+영어	Haiku 5.5	C02	gi ta gukong ya gejet pu cut da nakut	da -> ta	wrong word -> ta	O
+영어	Haiku 5.5	C03	go ta tip ya jugung le budil	fine	fine	O
+영어	Haiku 5.5	C04	ka dun da japot ya jek ye bubuk	da -> ta	wrong word -> ta	O
+영어	Haiku 5.5	C05	co basat jeng ta huk ni pil	jeng -> ceng	wrong word -> ceng	O
+영어	Haiku 5.5	C06	ci bumet di kun la tekap	tekap -> dekap	wrong word -> dekap	O
+영어	Haiku 5.5	C07	so gesung tu tuk dutun	so -> su	wrong word -> su / se / sa / co	후보
+영어	Haiku 5.5	C08	ku ta long ya jumul yeng	jumul -> junul	wrong word -> junul	O
+영어	Haiku 5.5	C09	hi mel to mep ya dun la dup	to -> tu	wrong word -> tu	O
+영어	Haiku 5.5	C10	go ta ma gutok ya juhom ceng	fine	fine	O
+영어	Haiku 5.5	C11	sa bayap newak da namen	da -> ta	wrong word -> ta	O
+영어	Haiku 5.5	C12	se muk di janit ya gekon pu gekon ta wan la gelel	fine	fine	O
+영어	Haiku 5.5	C13	ka nap cem ta nahet	cem -> ceng	wrong word -> ceng	O
+영어	Haiku 5.5	C14	sa mel di jol ya jupun pa di sot ya bop bong	fine	fine	O
+영어	Haiku 5.5	C15	gi ta dim le mil yu juwam dun	mil -> mel	wrong word -> mel	O
+영어	Haiku 5.5	C16	co juneng di kulul la dukat	kulul -> gulul	wrong word -> gulul	O
+영어	Haiku 5.5	C17	sa wim ta deng ya tek gut	fine	fine	O
+영어	Haiku 5.5	C18	ke dun di gutep ya jugel	fine	fine	O

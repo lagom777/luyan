@@ -13,7 +13,7 @@ import { textSVG } from './glyph.ts'
 import { introPage } from './page.ts'
 import { buildFont } from './font.ts'
 
-const HELP = `루얀 — AI 시대에 사람끼리, 사람과 AI가 오해 없이 통하도록 새로 지은 언어 (${T('lu 무엇')} = 어떻게?)
+const HELP = `루얀 — AI에게 쓰기 좋은 언어 (${T('lu 무엇')} = 어떻게?)
 
   루얀 "${T('sa 나 di 먹다 ya 과일')}"        문장 분석: 낱말별 뜻 + 구조 (붙여 써도 된다: ${T('sa 나 di 먹다 ya 과일').replace(/ /g, '')})
   루얀 분석 "…" [--json]             위와 같음 (--json: 구조를 JSON으로)

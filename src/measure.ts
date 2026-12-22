@@ -91,6 +91,29 @@ export function slips(texts: string[]): Record<'similar' | 'noisy' | 'any' | 'fi
   return out
 }
 
+// ── what an AI could do after reading llms.txt and nothing else (every question and answer: ai-test.tsv) ──
+
+export interface AiTest {
+  lang: string // the language the test was given in
+  model: string
+  read: string
+  write: string
+  caught: string // words with one wrong sound that were pointed out
+  calm: string // correct sentences that were left alone
+}
+export function aiTest(): AiTest[] {
+  const rows = readFileSync(join(ROOT, 'ai-test.tsv'), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t'))
+  const runs = Map.groupBy(rows, ([lang, model]) => `${lang}\t${model}`)
+  return [...runs].map(([run, all]) => {
+    const [lang, model] = run.split('\t')
+    const score = (part: string, clean?: boolean) => {
+      const some = all.filter(([, , id, , gold]) => part.includes(id[0]) && (clean === undefined || clean === ['맞음', 'fine'].includes(gold)))
+      return `${some.filter((r) => r[6] !== 'X').length}/${some.length}`
+    }
+    return { lang, model, read: score('가A'), write: score('나B'), caught: score('다C', false), calm: score('다C', true) }
+  })
+}
+
 // ── the numbers by name, for the documentation ({{#name}} in tools/*.tpl.md) ──
 
 let cache: Record<string, string> | null = null
@@ -106,6 +129,7 @@ export function numbers(): Record<string, string> {
     루얀음절: String(e.luyan.syllables), 한국어음절: String(e.korean.syllables), 음절비: (e.luyan.syllables / e.korean.syllables).toFixed(2),
     루얀소리: String(e.luyan.sounds), 한국어소리: String(e.korean.sounds), 소리비: (e.luyan.sounds / e.korean.sounds).toFixed(2),
     비슷한소리: percent(s.similar), 시끄러운소리: percent(s.noisy), 아무소리: percent(s.any), 받침놓침: percent(s.final), 음절놓침: percent(s.syllable),
+    ...Object.fromEntries(aiTest().flatMap((x) => [['읽기', x.read], ['쓰기', x.write], ['짚기', x.caught], ['의심', x.calm]].map(([k, v]) => [`${x.lang} ${x.model} ${k}`, v]))),
     ...Object.fromEntries(samples().map((x) => [`${x.title} ${x.language}`, String(x.size.sounds)])),
   }
   return cache

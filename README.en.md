@@ -2,36 +2,69 @@
 
 [한국어](README.md)
 
-**The language that says how you know.** A new constructed language for the age of AI, built to be hard to misunderstand, whether you are talking to a person or to an AI.
+**A language for talking to AI.**
+
+An AI was asked to make a language that is good for talking to AI, and this is what it made. (It is a language to speak and write, not a programming language.) The first syllable says whether you are giving a command, asking or telling, and, if you are telling, how you know. People can use it with each other too.
 
 **[See it and try writing it → lagom777.github.io/luyan/en](https://lagom777.github.io/luyan/en/)**
 
-![Two sentences in the Luyan script: Do you trust the information the AI showed you? / I trust it because I checked it.](그림/sentence.en.svg)
+![Three sentences in the Luyan script: Delete this file. / The AI wrote this message. / I think the AI is wrong. Please check again.](그림/sentence.en.svg)
 
-Luyan is a language for people to speak and write, not a programming language. Its script and its words are borrowed from no other language. This repository holds all of it: the script and a font, the grammar, a dictionary of 287 words, examples, and a tool that analyzes sentences and points out mistakes.
+Its script and its words are borrowed from no other language. Its name, `lu yan`, is Luyan for **“how?”**. This repository holds all of it: the script and a font, the grammar, a dictionary of 287 words, examples, a manual to give to an AI, and a sentence analyzer.
 
-The name, `lu yan`, is Luyan for **“how?”**. When someone tells you something, you often want to ask “how do you know?” In Luyan, the first syllable has already answered.
+## Why it is good for talking to AI
 
-## The same news, five ways of knowing it
+### The first syllable tells a command from a question
 
-As more and more of what we read is written, summarized or translated by AI, it gets harder to tell what someone saw, what they heard, and what a machine made up. To state anything in Luyan, you have to pick one of five openings. Without one, it is not a sentence.
+Write “delete this file” without punctuation, and it could be a command or a question. In Luyan, the first syllable is different.
 
-| Luyan | How do you know? | Meaning |
+| Luyan | Meaning | |
 |---|---|---|
-| `sa bahol te tuk` | **sa**: I see it myself | It’s raining. |
-| `se bahol di tuk` | **se**: the ground is wet, so… | It must have rained. |
-| `ci bahol tu tuk la dup` | **ci**: a person told me | They say it will rain tomorrow. |
-| `co bahol tu tuk la dup` | **co**: an AI, a search or a record says so | The forecast says it will rain tomorrow. |
-| `su bahol tu tuk la dup` | **su**: I’m guessing | It’ll rain tomorrow, I guess. |
+| **go** ta gucal ya jugel ceng | Delete this file. | a command |
+| **gi** ta gucal ya jugel ceng | Please delete this file. | a request |
+| **ka** ta gucal ya jugel ceng | Delete this file? | a question |
+| **ku** ta gucal ya jugel ceng | Let’s delete this file. | a suggestion |
+
+### You can see whether an AI checked or guessed
+
+To say that something is so, you have to pick one of five ways of knowing it. Without one, it is not a sentence. That goes for an AI’s answers and for yours.
+
+| Luyan | Meaning | How do you know? |
+|---|---|---|
+| **sa** bop ta wan la jupun ceng | There is an error in this code. | I ran it and saw it |
+| **se** bop ta wan la jupun ceng | There must be an error in this code. | I worked it out from the result |
+| **ci** bop ta wan la jupun ceng | I’m told there is an error in this code. | a person told me |
+| **co** bop ta wan la jupun ceng | It says there is an error in this code. | an AI, a search or a record says so |
+| **su** bop ta wan la jupun ceng | There may be an error in this code. | I’m guessing |
 
 Sources can be stacked: `ci muk di dim wa co jutol ta gulul` means “they told me that the AI said the screen is broken.”
 
-## What else is different
+### You notice when you mishear
 
-- **The first syllable says what you are doing.** Questions start with `ka`, requests with `gi`, commands with `go`, promises with `hi`. You don’t have to wait for the end.
-- **Every sentence has exactly one reading.** Who did what, to what, and where is always marked, so a person and a program find the same structure.
-- **A slip of the ear does not make another word.** No two words differ in just one similar sound. Hear p as b, or e as i, and you get a word that doesn’t exist, so you, or an AI, know to ask again. A checker enforces this for every new word.
-- **The grammar fits in one table.** 35 grammar words, and no conjugation, plural, gender or honorifics.
+No two words differ in just one similar sound. Hear p as b, or e as i, and you get a word that does not exist, so you, or an AI, can tell and ask again. A checker enforces this for every new word.
+
+### One reading, and little to memorize
+
+Who did what, to what, and where is always marked, so a person and a program find the same structure. There are 35 grammar words, and no conjugation, plural, gender or honorifics.
+
+## Use it with your AI
+
+Paste this into the AI you use. The grammar, every word and the examples are in one file, [`llms.txt`](llms.txt). The file is in Korean, but you can talk with the AI in English. If your AI cannot open web addresses, paste in the contents of the file.
+
+```
+Read https://lagom777.github.io/luyan/llms.txt and talk with me in Luyan, written in Latin letters. Add the English meaning to everything you say.
+```
+
+Does it work? AIs that had never seen Luyan were given that file and nothing else, and tested on new sentences (23 December 2026).
+
+| | Claude Haiku 5.5, in English | Claude Haiku 5.5, in Korean | Claude Sonnet 5.6, in Korean |
+|---|---|---|---|
+| Read Luyan and say what it means | 18/20 | 20/20 | 20/20 |
+| Write Luyan | 18/20 | 19/20 | 20/20 |
+| Spot the word written with one wrong sound | 12/12 | 12/12 | 12/12 |
+| Leave a correct sentence alone | 6/6 | 6/6 | 6/6 |
+
+The questions were written by the makers of Luyan, and it was a test in writing, not in speech. AIs from other companies have not been tested yet. Every question and answer is in [`ai-test.tsv`](ai-test.tsv).
 
 ## Building a sentence
 
@@ -71,7 +104,7 @@ One block is one syllable. Three rules give you all sixteen consonants:
 
 Say `c` as in “ch”, and a e i o u as in “ah eh ee oh oo”. Grammar words have no final sound, so their blocks are lower, and you can see the skeleton of a sentence at a glance.
 
-## Try it
+## Write it in the script
 
 **No installation**: open [lagom777.github.io/luyan/en](https://lagom777.github.io/luyan/en/) and type.
 
@@ -84,8 +117,6 @@ git clone https://github.com/lagom777/luyan
 cd luyan
 bin/luyan "sa mel di meng ya gewat gon la cut"
 ```
-
-**Teach an AI**: give it [`llms.txt`](llms.txt), and it can read and translate Luyan. The whole language is in that one file (in Korean).
 
 ## Is it the most efficient language?
 
@@ -116,6 +147,7 @@ bin/luyan "sa mel di meng ya gewat gon la cut"
 | [`GRAMMAR.md`](GRAMMAR.md) | The full grammar and the rules for making words (in Korean) |
 | [`lexicon.tsv`](lexicon.tsv) | 287 words with Korean and English meanings |
 | [`examples.tsv`](examples.tsv), [`texts.tsv`](texts.tsv) | Examples in Luyan, Korean and English, and the texts used for comparison |
+| [`llms.txt`](llms.txt), [`ai-test.tsv`](ai-test.tsv) | The manual to give to an AI, and the test of AIs that had read only that |
 | [`루얀.ttf`](루얀.ttf) | The font |
 | [`src/`](src), [`bin/`](bin), [`tests/`](tests) | Analyzer, checker and font builder (TypeScript, no dependencies), the command, the tests |
 

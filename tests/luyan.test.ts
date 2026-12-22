@@ -89,7 +89,7 @@ test('vocabulary: coined, unambiguous, and no word is one easy slip away from an
   for (const a of digits) for (const b of digits) if (a !== b) assert.ok(distance(a.syls!, b.syls!) >= 2, `${a.h} ${b.h}`)
   // the checker really catches what it promises to
   let line = 1
-  const fake = (h: string, ko: string, field: string): Entry => ({ h, syls: [...h].map((x) => fromBlock(x)!), w: toRoman(h).replace(/ /g, ''), ko, field, gloss: ko, line: line++ })
+  const fake = (h: string, ko: string, field: string): Entry => ({ h, syls: [...h].map((x) => fromBlock(x)!), w: toRoman(h).replace(/ /g, ''), ko, field, gloss: ko, en: ko, glossEn: ko, line: line++ })
   const kinds = (...es: Entry[]) => checkLexicon(es).map((i) => i.kind)
   assert.deepEqual(kinds(fake('텝', '하나', '사람'), fake('텍', '둘', '물건')), ['혼동'], 'final p and k')
   assert.deepEqual(kinds(fake('텝', '하나', '사람'), fake('멥', '둘', '물건')), [], 't and m are not mixed up…')

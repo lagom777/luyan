@@ -9,7 +9,7 @@ import { BAND, CELL, STROKE, blockBody, blockId } from './glyph.ts'
 import { buildFont } from './font.ts'
 import { FIELD_EN, HEAD_FIELD, type Lang, PARTICLE, ROOT, byGloss, compose, loadLexicon } from './words.ts'
 import { NOISY, isIn } from './lexcheck.ts'
-import { misheard, numbers, samples } from './measure.ts'
+import { aiTest, misheard, numbers, samples } from './measure.ts'
 import { tokenize } from './parser.ts'
 import { gloss, reading } from './render.ts'
 
@@ -19,9 +19,16 @@ const SOUND: Record<string, string> = { p: 'ㅍ', b: 'ㅂ', m: 'ㅁ', t: 'ㅌ', 
 const SOUND_EN: Record<string, string> = { ng: 'at the end', c: '“ch”', a: '“ah”', e: '“eh”', i: '“ee”', o: '“oh”', u: '“oo”' }
 const REPO = 'https://github.com/lagom777/luyan'
 const SITE = 'https://lagom777.github.io/luyan/'
+const GUIDE = `${SITE}llms.txt`
 const FONT = `${REPO}/raw/main/${encodeURI('루얀.ttf')}`
 const COUPE = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6984970'
 
+// The first three sentences a visitor sees, here and in the README.
+export const FIRST: { spec: string; ko: string; en: string }[] = [
+  { spec: 'go ta 지우다 ya 종이 이것', ko: '이 파일을 지워.', en: 'Delete this file.' },
+  { spec: 'sa 그AI di 쓰다 ya 메시지 이것', ko: '이 메시지는 AI가 썼어.', en: 'The AI wrote this message.' },
+  { spec: 'su 그AI ta 틀림. gi ta 확인하다 다시', ko: 'AI가 틀린 것 같아. 다시 확인해 줘.', en: 'I think the AI is wrong. Please check again.' },
+]
 // Rows of the grammar table: the consonant before a·e·u, its partner before i·o.
 const FAMILY: [string, string][] = [['s', 'c'], ['k', 'g'], ['', 'h'], ['t', 'd'], ['l', 'n'], ['y', 'w'], ['p', 'b'], ['w', ''], ['m', '']]
 const HEAD_ROWS = ['b', 'g', 'j', 'n', 'd']
@@ -32,19 +39,19 @@ const NAME_EN: Record<string, string> = { 민수: 'Minsu', 한국: 'Korea', 파�
 type Facts = { n: Record<string, string>; R: (spec: string) => string; eat: string; typed: string }
 const TEXT = {
   ko: ({ n, R, eat, typed }: Facts) => ({
-    title: '루얀 — 어떻게 아는지부터 말하는 언어', name: '루얀', tagline: '어떻게 아는지부터 말하는 언어',
-    about: 'AI 시대에 사람끼리, 사람과 AI가 오해 없이 통하도록 새로 지은 언어. 고유 글자, 문법, 예문을 보고 직접 써 볼 수 있다.',
-    lead: `AI 시대에 사람끼리, 사람과 AI가 <b>오해 없이</b> 통하도록 새로 지은 언어. 이름 <b>${R('lu 무엇')}</b>은 이 말로 “어떻게?”라는 뜻이다. 글자도 낱말도 어느 나라 말에서 빌리지 않았다.`,
-    hero: ['AI가 보여 준 정보를 믿어?', '(직접 앎) 내가 확인했으니까 믿어.'],
-    why: [
-      '<b>첫 음절이 말의 종류와 출처를 밝힌다.</b> 직접 본 것인지, 추론인지, 사람에게 들었는지, <em>AI·기록이 그렇다고 한 것인지</em>, 짐작인지 — 밝히지 않고는 진술할 수 없다.',
-      '<b>해석이 언제나 하나다.</b> 술어는 때말이 열고 역할은 모두 표시되어, 사람이 읽어도 기계가 읽어도 같은 구조가 나온다.',
-      '<b>잘못 들어도 다른 말이 되지 않는다.</b> 비슷한 소리 하나만 다른 두 낱말이 없다. 잘못 들으면 없는 말이 되니 바로 되물을 수 있다.',
-      `<b>자주 쓰는 말은 한 음절이다.</b> 뜻말 ${n.뜻말}개 가운데 자주 쓰는 ${n.짧은말}개는 한 음절, 나머지는 분야를 알리는 머리를 붙인 두 음절이다. 붙여 말해도 낱말이 한 가지로만 갈린다.`,
-      `<b>외울 문법이 표 하나다.</b> 문법말은 ${n.문법말}개뿐이고 활용·복수·성별·높임말이 없다.`,
-    ],
-    tryIt: ['써 보기', `아래 칸에 <b>한글 자판으로 읽는 법을 치면</b> 루얀 글자로 보인다. 로마자(<code>${toRoman(typed)}</code>)로 쳐도 같은 글자가 된다.\n글꼴 <a href="${FONT}"><code>루얀.ttf</code></a>가 하는 일이 이것이고, 글꼴을 깔면 다른 프로그램에서도 이렇게 쓴다.`, '루얀 써 보기', '친 글(읽는 법): '],
-    slip: ['잘못 들으면', `<b>${eat}</b>(먹다)의 소리 하나를 비슷한 소리로 잘못 들은 경우 전부다. 어느 것도 루얀 낱말이 아니어서, 듣는 사람도 AI도 잘못 들었다는 것을 안다. 다른 뜻말도 모두 이렇다.`],
+    title: '루얀 — AI에게 쓰기 좋은 언어', name: '루얀', tagline: 'AI에게 쓰기 좋은 언어',
+    about: '시키는 말인지 묻는 말인지, 그 말을 어떻게 아는지가 첫 음절에 나오는 새 언어. 글자와 예문을 보고, 직접 써 보고, 쓰던 AI에게 가르칠 수 있다.',
+    lead: `AI에게 쓰기 좋은 언어를 만들어 보라고 해서, AI가 새로 지은 언어다. 시키는 말인지 묻는 말인지, 그 말을 어떻게 아는지가 <b>첫 음절</b>에 나온다. 사람끼리 써도 된다.\n글자도 낱말도 어느 나라 말에서 빌리지 않았다. 이름 <b>${R('lu 무엇')}</b>은 이 말로 “어떻게?”라는 뜻이다.`,
+    why: '왜 AI에게 쓰기 좋은가',
+    acts: ['시키는 말인지 묻는 말인지 첫 음절에 나온다', '한국어로 “이 파일 지워”라고 쓰면 지우라는 말인지, 지우느냐고 묻는 말인지 헷갈릴 수 있다. 루얀은 <b>맨 앞의 한 음절</b>이 다르다.'],
+    act: [['go', '이 파일 지워.', '지시'], ['gi', '이 파일 지워 줘.', '부탁'], ['ka', '이 파일 지워?', '질문'], ['ku', '이 파일 지우자.', '권유']],
+    sources: ['AI의 말이 확인한 것인지 짐작인지 보인다', '무엇이 어떻다고 말하려면 <b>어떻게 아는지</b> 다섯 가지 가운데 하나를 골라야 한다. 고르지 않으면 문장이 되지 않는다. AI가 답할 때도, 사람이 말할 때도 똑같다.'],
+    source: [['sa', '이 코드에 오류가 있어.', '직접 돌려 봤다'], ['se', '이 코드에 오류가 있나 봐.', '결과를 보고 미루어 안다'], ['ci', '이 코드에 오류가 있대.', '사람에게 들었다'], ['co', '이 코드에 오류가 있다고 나와.', 'AI·검색·기록이 그렇다고 한다'], ['su', '이 코드에 오류가 있을지도 몰라.', '짐작이다']],
+    slip: ['잘못 들으면 알아챈다', `비슷한 소리 하나만 다른 두 낱말이 없다. 아래는 <b>${eat}</b>(먹다)의 소리 하나를 비슷한 소리로 잘못 들은 경우 전부인데, 어느 것도 루얀 낱말이 아니다. 그래서 듣는 사람도 AI도 잘못 들은 것을 알고 되물을 수 있다.`],
+    plain: ['해석이 하나이고 외울 것이 적다', `누가 무엇을 어디서 했는지가 모두 표시되어, 사람이 읽어도 기계가 읽어도 같은 구조가 나온다. 문법말은 ${n.문법말}개뿐이고 활용·복수·성별·높임말이 없다. 자주 쓰는 뜻말 ${n.짧은말}개는 한 음절이다.`],
+    ask: ['AI에게 써 보기', `쓰던 AI에게 아래 글을 붙여 넣으면 된다. 문법, 낱말 전체, 예문이 <a href="${GUIDE}">설명서 한 파일</a>에 들어 있다.`, `${GUIDE} 를 읽고 나와 루얀으로 이야기해 줘. 네 말에는 한국어 뜻을 같이 적어 줘.`, '복사', '복사했다', '웹 주소를 열지 못하는 AI에게는 설명서 내용을 통째로 붙여 넣는다.'],
+    works: ['정말 되나', '루얀을 처음 보는 AI에게 설명서만 주고, 설명서에 없는 새 문장으로 시험했다(2026년 12월 23일).', '루얀을 읽고 한국어로 옮기기', '한국어를 루얀으로 옮기기', '소리 하나가 잘못 적힌 낱말 짚어 내기', '제대로 적힌 문장은 의심하지 않기', `문제는 루얀을 지은 쪽이 냈고, 말소리가 아니라 글로 본 시험이다. 다른 회사의 AI로는 아직 해 보지 않았다. 문제와 답은 <a href="${REPO}/blob/main/ai-test.tsv">ai-test.tsv</a>에 모두 있다.`],
+    tryIt: ['글자로 써 보기', `아래 칸에 <b>한글 자판으로 읽는 법을 치면</b> 루얀 글자로 보인다. 로마자(<code>${toRoman(typed)}</code>)로 쳐도 같은 글자가 된다.\n글꼴 <a href="${FONT}"><code>루얀.ttf</code></a>가 하는 일이 이것이고, 글꼴을 깔면 다른 프로그램에서도 이렇게 쓴다.`, '루얀 써 보기', '친 글(읽는 법): '],
     script: ['글자', '한 블록이 한 음절이다. 위에서 아래로 <b>첫소리 · 모음 · 받침</b>을 쌓는다. 받침은 같은 글자를 <b>뒤집어서</b> 아래에 받친다.'],
     parts: ['첫소리', '모음', '받침 (뒤집힘)', '나', '문법말: 직접 아는 진술'],
     letters: ['첫소리 글자 열여섯', '같은 자리의 소리는 같은 모양이다. <b>점 하나를 찍으면 울림소리</b>(p→b, t→d, k→g, c→j), <b>열린 쪽을 막으면 콧소리</b>(p→m, t→n, k→ng). ng는 받침으로만 쓴다.', 'y와 w는 모음 i·u 표시를 크게 키운 것이다(세로획, 동그라미).'],
@@ -63,19 +70,19 @@ const TEXT = {
     footer: `문법 전체, 사전, 글꼴, 문장 분석기는 <a href="${REPO}">github.com/lagom777/luyan</a>에 있다. 누구나 자유롭게 쓸 수 있다(MIT).`,
   }),
   en: ({ n, R, eat, typed }: Facts) => ({
-    title: 'Luyan — the language that says how you know', name: 'Luyan', tagline: 'the language that says how you know',
-    about: 'A new constructed language for the age of AI, built to be hard to misunderstand. See its script and grammar, and try writing it.',
-    lead: `A new language for the age of AI, built to be <b>hard to misunderstand</b>, whether you are talking to a person or to an AI. Its name, <b>${R('lu 무엇')}</b>, is Luyan for “how?”. Its script and its words are borrowed from no other language.`,
-    hero: ['Do you trust the information the AI showed you?', '(I know this first-hand) I trust it because I checked it.'],
-    why: [
-      '<b>The first syllable says what you are doing and how you know.</b> Did you see it yourself, work it out, hear it from someone, get it <em>from an AI or a record</em>, or are you guessing? You cannot state anything without saying which.',
-      '<b>Every sentence has exactly one reading.</b> A tense word opens every predicate and every role is marked, so a person and a program find the same structure.',
-      '<b>A slip of the ear does not make another word.</b> No two words differ in just one similar sound. Mishear one and you get a word that does not exist, so you know to ask again.',
-      `<b>Common words are one syllable.</b> Of the ${n.뜻말} words, the ${n.짧은말} used most are one syllable. The others are two, and the first one tells you their class. Even run together, speech splits into words in only one way.`,
-      `<b>The grammar fits in one table.</b> There are ${n.문법말} grammar words, and no conjugation, plural, gender or honorifics.`,
-    ],
-    tryIt: ['Try writing it', `Type in <b>ordinary letters</b>, such as <code>${toRoman(typed)}</code>, and it turns into the Luyan script. (Hangul works too.)\nThat is all the <a href="${FONT}">Luyan font</a> does. Install it and you can write Luyan in any program.`, 'Try writing Luyan', 'What you typed: '],
-    slip: ['If you mishear', `These are all the ways to hear one sound of <b>${eat}</b> (eat) as a similar one. None of them is a Luyan word, so a listener, or an AI, knows that something went wrong. Every other content word works the same way.`],
+    title: 'Luyan — a language for talking to AI', name: 'Luyan', tagline: 'a language for talking to AI',
+    about: 'A new language whose first syllable says whether you are giving a command, asking or telling, and how you know. See the script, try writing it, and teach it to your AI.',
+    lead: `An AI was asked to make a language that is good for talking to AI, and this is what it made. The <b>first syllable</b> says whether you are giving a command, asking or telling, and, if you are telling, how you know. People can use it with each other too.\nIts script and its words are borrowed from no other language. Its name, <b>${R('lu 무엇')}</b>, is Luyan for “how?”.`,
+    why: 'Why it is good for talking to AI',
+    acts: ['The first syllable tells a command from a question', 'Write “delete this file” without punctuation, and it could be a command or a question. In Luyan, the <b>first syllable</b> is different.'],
+    act: [['go', 'Delete this file.', 'a command'], ['gi', 'Please delete this file.', 'a request'], ['ka', 'Delete this file?', 'a question'], ['ku', 'Let’s delete this file.', 'a suggestion']],
+    sources: ['You can see whether an AI checked or guessed', 'To say that something is so, you have to pick one of <b>five ways of knowing it</b>. Without one, it is not a sentence. That goes for an AI’s answers and for yours.'],
+    source: [['sa', 'There is an error in this code.', 'I ran it and saw it'], ['se', 'There must be an error in this code.', 'I worked it out from the result'], ['ci', 'I’m told there is an error in this code.', 'a person told me'], ['co', 'It says there is an error in this code.', 'an AI, a search or a record says so'], ['su', 'There may be an error in this code.', 'I’m guessing']],
+    slip: ['You notice when you mishear', `No two words differ in just one similar sound. These are all the ways to hear one sound of <b>${eat}</b> (eat) as a similar one, and none of them is a Luyan word. So a listener, or an AI, knows that something went wrong and can ask again.`],
+    plain: ['One reading, and little to memorize', `Who did what, to what, and where is always marked, so a person and a program find the same structure. There are ${n.문법말} grammar words, and no conjugation, plural, gender or honorifics. The ${n.짧은말} most common words are one syllable.`],
+    ask: ['Use it with your AI', `Paste this into the AI you use. The grammar, every word and the examples are in <a href="${GUIDE}">one file</a>. The file is in Korean, but you can talk with the AI in English.`, `Read ${GUIDE} and talk with me in Luyan, written in Latin letters. Add the English meaning to everything you say.`, 'Copy', 'Copied', 'If your AI cannot open web addresses, paste in the contents of the file.'],
+    works: ['Does it work?', 'AIs that had never seen Luyan were given that file and nothing else, and tested on new sentences (23 December 2026).', 'Read Luyan and say what it means', 'Write Luyan', 'Spot the word written with one wrong sound', 'Leave a correct sentence alone', `The questions were written by the makers of Luyan, and it was a test in writing, not in speech. AIs from other companies have not been tested yet. Every question and answer is in <a href="${REPO}/blob/main/ai-test.tsv">ai-test.tsv</a>.`],
+    tryIt: ['Write it in the script', `Type in <b>ordinary letters</b>, such as <code>${toRoman(typed)}</code>, and it turns into the Luyan script. (Hangul works too.)\nThat is all the <a href="${FONT}">Luyan font</a> does. Install it and you can write Luyan in any program.`, 'Try writing Luyan', 'What you typed: '],
     script: ['The script', 'One block is one syllable. Stack the <b>first sound, the vowel and the final sound</b> from top to bottom. A final sound is the same letter <b>turned upside down</b>.'],
     parts: ['first sound', 'vowel', 'final (upside down)', 'I, me', 'grammar word: I saw it myself'],
     letters: ['Sixteen letters', 'Sounds made in the same place share a shape. <b>Add a dot and it is voiced</b> (p→b, t→d, k→g, c→j). <b>Close the open side and it is nasal</b> (p→m, t→n, k→ng). ng only comes at the end.', 'y and w are the vowel marks of i and u, grown large (a stroke, a ring).'],
@@ -167,6 +174,14 @@ export function introPage(lang: Lang = 'ko'): string {
   sections.push(`</div><h3>${t.sentences[2]}</h3><div class="ex hero">${samples().filter((s) => s.language === '루얀').map((s) => `<div class="s"><div class="l">${line(s.text)}</div><p>${esc(translation(s.title))}</p></div>`).join('')}</div>`)
 
   const sample = (spec: string, means: string) => `<div class="s"><div class="l">${line(compose(spec))}</div><p>${means}</p></div>`
+  // A grammar word on its own is as high as its letters: the band for a final sound is cut off.
+  const low = (s: Syl) => {
+    used.set(blockId(s), s)
+    return `<svg class="b" viewBox="0 0 ${CELL.w} ${BAND.c[0]}" style="height:${((2.5 * BAND.c[0]) / CELL.h).toFixed(2)}em"><use href="#${blockId(s)}" width="${CELL.w}" height="${CELL.h}"/></svg>`
+  }
+  // One sentence with its first syllable left open, and what each first syllable makes of it.
+  const swap = (rest: string, rows: string[][]) => `<div class="swap"><div class="l"><i class="slot"></i>${line(compose(rest))}</div><ul>${rows.map(([w, means, how]) => `<li>${low(syl(w))}<b>${say(syl(w))}</b><span>${means}</span><small>${how}</small></li>`).join('')}</ul></div>`
+  const tests = aiTest().filter((x) => en || x.lang === '한국어')
   const mel = word('나').syls![0]
   const fruit = word('과일')
   const other = en ? '<a href="../index.html" hreflang="ko" lang="ko">한국어</a>' : '<a href="en/index.html" hreflang="en" lang="en">English</a>'
@@ -174,20 +189,35 @@ export function introPage(lang: Lang = 'ko'): string {
 <nav>${other}</nav>
 <header><div class="logo">${block(syl('lu'), 'g')}${block(word('무엇').syls![0])}</div>
 <h1>${t.name} <span>${t.tagline}</span></h1>
-<p class="lead">${t.lead}</p></header>
-<div class="ex hero">${sample('ka 너 ta 믿다 ya 정보 we 그AI di 보여_주다', t.hero[0])}${sample('sa 나 ta 믿다 pu 나 di 확인하다 ya 이것', t.hero[1])}</div>
-<ul class="why">
-${t.why.map((x) => `<li>${x}</li>`).join('\n')}
-</ul>
+${t.lead.split('\n').map((x) => `<p class="lead">${x}</p>`).join('')}</header>
+<div class="ex hero first">${FIRST.map((x) => sample(x.spec, x[lang])).join('')}</div>
+
+<h2>${t.why}</h2>
+<h3>${t.acts[0]}</h3>
+<p>${t.acts[1]}</p>
+${swap('ta 지우다 ya 종이 이것', t.act)}
+<h3>${t.sources[0]}</h3>
+<p>${t.sources[1]}</p>
+${swap('틀림 ta 있다 la 코드 이것', t.source)}
+<h3>${t.slip[0]}</h3>
+<p>${t.slip[1]}</p>
+<div class="rule"><div>${card(blocks(eat.syls!), say(eat.syls![0]), en ? eat.glossEn : eat.gloss)}</div><div>${wrong}</div></div>
+<h3>${t.plain[0]}</h3>
+<p>${t.plain[1]}</p>
+
+<h2>${t.ask[0]}</h2>
+<p>${t.ask[1]}</p>
+<div class="ask"><code>${t.ask[2]}</code><button onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent).then(()=>{this.textContent='${t.ask[4]}'})">${t.ask[3]}</button></div>
+<p class="note">${t.ask[5]}</p>
+<h3>${t.works[0]}</h3>
+<p>${t.works[1]}</p>
+<div class="scroll"><table class="num test">${row(['', ...tests.map((x) => `Claude<br>${x.model}${en ? `<br>in ${LANGUAGE_EN[x.lang]}` : ''}`)], 'top')}${(['read', 'write', 'caught', 'calm'] as const).map((k, i) => row([t.works[i + 2], ...tests.map((x) => x[k])])).join('')}</table></div>
+<p class="note">${t.works[6]}</p>
 
 <h2>${t.tryIt[0]}</h2>
 <p>${t.tryIt[1]}</p>
 <textarea class="try" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="${t.tryIt[2]}" oninput="this.nextElementSibling.lastChild.textContent=this.value">${en ? toRoman(typed) : typed}</textarea>
 <p class="note">${t.tryIt[3]}<span>${en ? toRoman(typed) : typed}</span></p>
-
-<h2>${t.slip[0]}</h2>
-<p>${t.slip[1]}</p>
-<div class="rule"><div>${card(blocks(eat.syls!), say(eat.syls![0]), en ? eat.glossEn : eat.gloss)}</div><div>${wrong}</div></div>
 
 <h2>${t.script[0]}</h2>
 <p>${t.script[1]}</p>
@@ -253,7 +283,15 @@ svg.b{width:${((2.5 * CELL.w) / CELL.h).toFixed(2)}em;height:2.5em;fill:none;str
 .try{display:block;width:100%;margin:10px 0 6px;padding:14px 18px;font:48px/1.35 Luyan,system-ui,sans-serif;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;resize:vertical}
 .try:focus{outline:2px solid var(--acc);outline-offset:1px}
 code{font:13.5px ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
-.why{padding-left:20px;max-width:50em}.why li{margin:7px 0}
+.first{max-width:700px}.swap{max-width:700px;margin:12px 0 26px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 4px}
+.slot{width:2em;height:1.75em;border:1.5px dashed var(--acc);border-radius:8px}
+.swap ul{list-style:none;margin:8px 0 0;padding:0}.swap li{display:grid;grid-template-columns:auto 1.7em 1fr auto;align-items:center;gap:0 14px;padding:9px 0;border-top:1px solid var(--line)}
+.swap li svg{margin:0;font-size:19px;color:var(--acc)}.swap li b{color:var(--acc)}.swap li small{color:var(--mut);font-size:14px}
+.ask{display:flex;gap:12px;align-items:flex-start;max-width:700px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ask code{flex:1;border:0;padding:0;background:none;font-family:inherit;font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+button{font:inherit;font-size:14.5px;color:var(--bg);background:var(--acc);border:0;border-radius:8px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.num.test{max-width:700px}.test .top td{white-space:nowrap}
+@media (max-width:600px){.swap li{grid-template-columns:auto 1.7em 1fr}.swap li small{grid-column:3}.ask{display:block}.ask button{display:block;margin-top:12px}}
 .ex{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(430px,100%),1fr))}.hero{margin:22px 0 26px;grid-template-columns:1fr}
 .s{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 6px}.s p{color:var(--mut);margin:4px 0 8px}
 .l{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 5px;font-size:20px}

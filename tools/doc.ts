@@ -16,6 +16,7 @@ import { parse } from '../src/parser.ts'
 import { interlinear } from '../src/render.ts'
 import { numbers } from '../src/measure.ts'
 import { letterPicture, sentencePicture } from '../src/picture.ts'
+import { FIRST } from '../src/page.ts'
 
 export const DOCS = ['README.md', 'README.en.md', 'GRAMMAR.md']
 
@@ -37,11 +38,10 @@ export function renderDoc(name: string): string {
   })
 }
 
-const [ASK, ANSWER] = [compose('ka 너 ta 믿다 ya 정보 we 그AI di 보여_주다'), compose('sa 나 ta 믿다 pu 나 di 확인하다 ya 이것')]
 export const PICTURES: Record<string, () => string> = {
-  '그림/문장.svg': () => sentencePicture([[ASK, 'AI가 보여 준 정보를 믿어?'], [ANSWER, '(직접 알아서 하는 말) 내가 확인했으니까 믿어.']]),
+  '그림/문장.svg': () => sentencePicture(FIRST.map((x) => [compose(x.spec), x.ko])),
   '그림/글자.svg': () => letterPicture(),
-  '그림/sentence.en.svg': () => sentencePicture([[ASK, 'Do you trust the information the AI showed you?'], [ANSWER, '(I know this first-hand) I trust it because I checked it.']], 'en'),
+  '그림/sentence.en.svg': () => sentencePicture(FIRST.map((x) => [compose(x.spec), x.en]), 'en'),
   '그림/letters.en.svg': () => letterPicture('en'),
 }
 
