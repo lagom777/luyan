@@ -14,7 +14,8 @@ import { type Compound, type Entry, HEADS, PARTICLES } from './words.ts'
 export type Part = 'o' | 'v' | 'c' // first sound, vowel, final sound
 export type Table = Record<Part, Set<string>>
 const pairs = (groups: string) => new Set(groups.split(' ').flatMap((g) => g.split('/').flatMap((a, _, all) => all.filter((b) => b !== a).map((b) => `${a}|${b}`))))
-export const SIMILAR: Table = { o: pairs('p/b t/d k/g c/j m/n l/n'), v: pairs('e/i o/u'), c: pairs('p/t/k m/n/ng l/n') }
+export const SIMILAR_SOUNDS: Record<Part, string> = { o: 'p/b t/d k/g c/j m/n l/n', v: 'e/i o/u', c: 'p/t/k m/n/ng l/n' }
+export const SIMILAR: Table = { o: pairs(SIMILAR_SOUNDS.o), v: pairs(SIMILAR_SOUNDS.v), c: pairs(SIMILAR_SOUNDS.c) }
 export const NOISY: Table = {
   o: pairs('p/b t/d k/g c/j m/n l/n p/t/k b/d/g c/t c/k c/s j/d j/g s/h h/k h/p l/d m/b n/d w/b w/m w/l y/j'),
   v: pairs('e/i o/u a/e a/o i/u e/o'),

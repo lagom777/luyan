@@ -162,6 +162,10 @@ test('every Luyan sentence quoted in the documentation parses', () => {
     }
   }
   assert.ok(n >= 30, `checked ${n} quoted sentences`)
+  // the guide for AI models composes its sentences in the source
+  const guide = [...readFileSync(join(ROOT, 'src', 'llms.ts'), 'utf8').matchAll(/T\('([^']+)'\)/g)].map((m) => T(m[1])).filter((s) => FRAMES.has(s.split(' ')[0]) && s.includes(' '))
+  assert.ok(guide.length >= 15, `checked ${guide.length} sentences of the guide`)
+  for (const s of guide) assert.deepEqual(errors(s), [], `llms.txt: ${s}`)
 })
 
 test('frames carry the speech act and the evidence', () => {
