@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { allSyllables, fromBlock, isHead, isOpen, isStandardBlock, roman, syllabify, toBlock, toHangul, toRoman } from '../src/phonology.ts'
 import { HEADS, PARTICLES, ROOT, byGloss, compose as T, loadCompounds, loadLexicon, type Entry } from '../src/words.ts'
 import { NOISY, SIMILAR, candidates, checkLexicon, distance, isIn } from '../src/lexcheck.ts'
-import { koreanSize, luyanSize, misheard, samples, slips } from '../src/measure.ts'
+import { examplesSize, koreanSize, luyanSize, misheard, samples, slips } from '../src/measure.ts'
 import { parse } from '../src/parser.ts'
 import { toJSON } from '../src/render.ts'
 import { aiReference, examples } from '../src/llms.ts'
@@ -128,6 +128,7 @@ test('length is counted the same way on both sides', () => {
   assert.deepEqual(koreanSize('200만'), koreanSize('이백만'))
   assert.deepEqual(koreanSize('AI, 3.14'), koreanSize('에이아이 삼점일사'))
   assert.deepEqual(luyanSize(`${T('ho 안녕')} "민수"`), { syllables: 4, sounds: 2 + 3 + 5 }, 'names count')
+  assert.ok(examplesSize('하루하루').count >= 10, 'the documents quote this group')
   const list = samples()
   assert.equal(list.filter((s) => s.language === '루얀').length, 2)
   const chinese = list.find((s) => s.language === '중국어')!

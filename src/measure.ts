@@ -45,8 +45,8 @@ export function samples(): Sample[] {
     return { title, language, text, size: language === '루얀' ? luyanSize(text) : language === '한국어' ? koreanSize(text) : spelledSize(ipa) }
   })
 }
-export function examplesSize(): { luyan: Size; korean: Size; count: number } {
-  const list = examples()
+export function examplesSize(group?: string): { luyan: Size; korean: Size; count: number } {
+  const list = examples().filter((e) => !group || e.group === group)
   return { luyan: total(list.map((e) => luyanSize(e.luyan))), korean: total(list.map((e) => koreanSize(e.ko))), count: list.length }
 }
 
@@ -122,12 +122,14 @@ export function numbers(): Record<string, string> {
   const lex = loadLexicon()
   const short = lex.filter((e) => e.syls?.length === 1).length
   const e = examplesSize()
+  const daily = examplesSize('하루하루')
   const s = slips(examples().map((x) => x.luyan))
   const percent = (x: Slips) => `${Math.round((x.missed / x.heard) * 100)}%`
   cache = {
     뜻말: String(lex.length), 짧은말: String(short), 긴말: String(lex.length - short), 문법말: String(PARTICLES.length), 겹말: String(loadCompounds().length), 예문: String(e.count),
     루얀음절: String(e.luyan.syllables), 한국어음절: String(e.korean.syllables), 음절비: (e.luyan.syllables / e.korean.syllables).toFixed(2),
     루얀소리: String(e.luyan.sounds), 한국어소리: String(e.korean.sounds), 소리비: (e.luyan.sounds / e.korean.sounds).toFixed(2),
+    하루소리비: (daily.luyan.sounds / daily.korean.sounds).toFixed(1),
     비슷한소리: percent(s.similar), 시끄러운소리: percent(s.noisy), 아무소리: percent(s.any), 받침놓침: percent(s.final), 음절놓침: percent(s.syllable),
     ...Object.fromEntries(aiTest().flatMap((x) => [['읽기', x.read], ['쓰기', x.write], ['짚기', x.caught], ['의심', x.calm]].map(([k, v]) => [`${x.lang} ${x.model} ${k}`, v]))),
     ...Object.fromEntries(samples().map((x) => [`${x.title} ${x.language}`, String(x.size.sounds)])),

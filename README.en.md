@@ -138,7 +138,7 @@ bin/luyan "sa mel di meng ya gewat gon la cut"
 | a final sound missed | 4% |
 | a whole syllable missed | 48% |
 
-- Everyday sentences are about as long as in Korean. Formal text is shorter.
+- Formal text is short, but short everyday sentences come out longer than in Korean (1.4 times the sounds in the “Everyday life” examples), mostly because every sentence also says how you know and when.
 - The Luyan translations were made by the people who made Luyan, so they may flatter it. All of these numbers are calculated. Nobody has spoken Luyan in real life yet.
 - Languages seem to trade the information in a syllable against speed, and all end up near 39 bits a second ([Coupé et al., 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6984970)). Luyan is not after faster speech. It is after **speech you do not have to ask about twice**.
 

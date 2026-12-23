@@ -99,11 +99,12 @@ const GROUPS: [string, Kind[]][] = [
   ['절과 잇기', ['conj', 'relcl', 'end', 'and', 'or', 'but']],
 ]
 
-export function examples(): { luyan: string; ko: string; en: string; line: number }[] {
+export function examples(): { luyan: string; ko: string; en: string; group: string; line: number }[] {
+  let group = '' // the Korean half of the last "# ── 한국어 | English" heading
   return readFileSync(join(ROOT, 'examples.tsv'), 'utf8').split('\n')
-    .map((raw, i) => ({ raw, line: i + 1 }))
+    .map((raw, i) => ({ raw, group: (group = raw.match(/^# ── (.+) \| /)?.[1] ?? group), line: i + 1 }))
     .filter(({ raw }) => raw.trim() && !raw.startsWith('#') && !raw.startsWith('루얀\t'))
-    .map(({ raw, line }) => ({ luyan: raw.split('\t')[0], ko: raw.split('\t')[1] ?? '', en: raw.split('\t')[2] ?? '', line }))
+    .map(({ raw, group, line }) => ({ luyan: raw.split('\t')[0], ko: raw.split('\t')[1] ?? '', en: raw.split('\t')[2] ?? '', group, line }))
 }
 
 export function aiReference(): string {
