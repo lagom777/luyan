@@ -55,7 +55,7 @@ Paste this into the AI you use. The grammar, every word and the examples are in 
 Read https://lagom777.github.io/luyan/llms.txt and talk with me in Luyan, written in Latin letters. Add the English meaning to everything you say.
 ```
 
-Does it work? AIs that had never seen Luyan were given that file and nothing else, and tested on new sentences (23 December 2026).
+Does it work? AIs that had never seen Luyan were given that file and nothing else, and tested on new sentences (23 December 2026, when it had 287 words).
 
 | | Claude Haiku 5.5, in English | Claude Haiku 5.5, in Korean | Claude Sonnet 5.6, in Korean |
 |---|---|---|---|
@@ -76,6 +76,8 @@ The questions were written by the makers of Luyan, and it was a test in writing,
 The order is `opening + subject + tense + predicate + {{~ya}} object`. The opening (`{{~sa}}`) says what kind of sentence it is and how you know; the tense word (`{{~di}}`) says when, and starts the predicate. Modifiers come after what they modify (`{{~과일 큰}}` is “big fruit”), and words never change their form.
 
 The {{#짧은말}} most common words are one syllable. The rest are two, and the first syllable, the **head**, tells you the class: in `{{~과일}}` (fruit), `{{^물건}}` means a thing; in `{{~비}}` (rain), `{{^자연}}` means nature.
+
+Two words make a new one. The first is the core and the second describes it: `{{~때 꽃}}` (time + flower) is spring, `{{~문 빛}}` (door + light) is a window, `{{~옷 발}}` (clothes + foot) is shoes. There are {{#겹말}} of these, so there is less to memorize.
 
 | Luyan | Meaning |
 |---|---|
@@ -144,7 +146,7 @@ bin/luyan "{{~sa 나 di 먹다 ya 과일 큰 la 집}}"
 | File | What it is |
 |---|---|
 | [`GRAMMAR.md`](GRAMMAR.md) | The full grammar and the rules for making words (in Korean) |
-| [`lexicon.tsv`](lexicon.tsv) | {{#뜻말}} words with Korean and English meanings |
+| [`lexicon.tsv`](lexicon.tsv), [`compounds.tsv`](compounds.tsv) | {{#뜻말}} words and {{#겹말}} pairings of them, with Korean and English meanings |
 | [`examples.tsv`](examples.tsv), [`texts.tsv`](texts.tsv) | Examples in Luyan, Korean and English, and the texts used for comparison |
 | [`llms.txt`](llms.txt), [`ai-test.tsv`](ai-test.tsv) | The manual to give to an AI, and the test of AIs that had read only that |
 | [`루얀.ttf`](루얀.ttf) | The font |

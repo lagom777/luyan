@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { type Syl, CODAS, VOWELS, roman, syllabify, toBlock, toRoman } from './phonology.ts'
 import { BAND, CELL, STROKE, blockBody, blockId } from './glyph.ts'
 import { buildFont } from './font.ts'
-import { FIELD_EN, HEAD_FIELD, type Lang, PARTICLE, ROOT, byGloss, compose, loadLexicon } from './words.ts'
+import { FIELD_EN, HEAD_FIELD, type Lang, PARTICLE, ROOT, byGloss, compose, loadCompounds, loadLexicon } from './words.ts'
 import { NOISY, isIn } from './lexcheck.ts'
 import { aiTest, misheard, numbers, samples } from './measure.ts'
 import { tokenize } from './parser.ts'
@@ -33,6 +33,8 @@ export const FIRST: { spec: string; ko: string; en: string }[] = [
 const FAMILY: [string, string][] = [['s', 'c'], ['k', 'g'], ['', 'h'], ['t', 'd'], ['l', 'n'], ['y', 'w'], ['p', 'b'], ['w', ''], ['m', '']]
 const HEAD_ROWS = ['b', 'g', 'j', 'n', 'd']
 const LANGUAGE_EN: Record<string, string> = { 루얀: 'Luyan', 한국어: 'Korean', 중국어: 'Mandarin', 영어: 'English', 스페인어: 'Spanish', 일본어: 'Japanese' }
+// Compounds shown on the page.
+const PAIRS = ['때 꽃', '문 빛', '옷 발', '아이 작은', '엄마 부모', '차 날다', '돌 물', '별 땅', '방 움직이다']
 const NAME_EN: Record<string, string> = { 민수: 'Minsu', 한국: 'Korea', 파이: 'pi' }
 
 // Everything the page says, with what it needs to say it: R gives a phrase as it is read.
@@ -50,7 +52,7 @@ const TEXT = {
     slip: ['잘못 들으면 알아챈다', `비슷한 소리 하나만 다른 두 낱말이 없다. 아래는 <b>${eat}</b>(먹다)의 소리 하나를 비슷한 소리로 잘못 들은 경우 전부인데, 어느 것도 루얀 낱말이 아니다. 그래서 듣는 사람도 AI도 잘못 들은 것을 알고 되물을 수 있다.`],
     plain: ['해석이 하나이고 외울 것이 적다', `누가 무엇을 어디서 했는지가 모두 표시되어, 사람이 읽어도 기계가 읽어도 같은 구조가 나온다. 문법말은 ${n.문법말}개뿐이고 활용·복수·성별·높임말이 없다. 자주 쓰는 뜻말 ${n.짧은말}개는 한 음절이다.`],
     ask: ['AI에게 써 보기', `쓰던 AI에게 아래 글을 붙여 넣으면 된다. 문법, 낱말 전체, 예문이 <a href="${GUIDE}">설명서 한 파일</a>에 들어 있다.`, `${GUIDE} 를 읽고 나와 루얀으로 이야기해 줘. 네 말에는 한국어 뜻을 같이 적어 줘.`, '복사', '복사했다', '웹 주소를 열지 못하는 AI에게는 설명서 내용을 통째로 붙여 넣는다.'],
-    works: ['정말 되나', '루얀을 처음 보는 AI에게 설명서만 주고, 설명서에 없는 새 문장으로 시험했다(2026년 12월 23일).', '루얀을 읽고 한국어로 옮기기', '한국어를 루얀으로 옮기기', '소리 하나가 잘못 적힌 낱말 짚어 내기', '제대로 적힌 문장은 의심하지 않기', `문제는 루얀을 지은 쪽이 냈고, 말소리가 아니라 글로 본 시험이다. 다른 회사의 AI로는 아직 해 보지 않았다. 문제와 답은 <a href="${REPO}/blob/main/ai-test.tsv">ai-test.tsv</a>에 모두 있다.`],
+    works: ['정말 되나', '루얀을 처음 보는 AI에게 설명서만 주고, 설명서에 없는 새 문장으로 시험했다(2026년 12월 23일, 낱말이 287개일 때).', '루얀을 읽고 한국어로 옮기기', '한국어를 루얀으로 옮기기', '소리 하나가 잘못 적힌 낱말 짚어 내기', '제대로 적힌 문장은 의심하지 않기', `문제는 루얀을 지은 쪽이 냈고, 말소리가 아니라 글로 본 시험이다. 다른 회사의 AI로는 아직 해 보지 않았다. 문제와 답은 <a href="${REPO}/blob/main/ai-test.tsv">ai-test.tsv</a>에 모두 있다.`],
     tryIt: ['글자로 써 보기', `아래 칸에 <b>한글 자판으로 읽는 법을 치면</b> 루얀 글자로 보인다. 로마자(<code>${toRoman(typed)}</code>)로 쳐도 같은 글자가 된다.\n글꼴 <a href="${FONT}"><code>루얀.ttf</code></a>가 하는 일이 이것이고, 글꼴을 깔면 다른 프로그램에서도 이렇게 쓴다.`, '루얀 써 보기', '친 글(읽는 법): '],
     script: ['글자', '한 블록이 한 음절이다. 위에서 아래로 <b>첫소리 · 모음 · 받침</b>을 쌓는다. 받침은 같은 글자를 <b>뒤집어서</b> 아래에 받친다.'],
     parts: ['첫소리', '모음', '받침 (뒤집힘)', '나', '문법말: 직접 아는 진술'],
@@ -60,6 +62,7 @@ const TEXT = {
     grammar: ['문법말 — 이 표가 전부다', '<b>자음이 갈래</b>를, <b>모음이 그 안의 하나</b>를 고른다. 자음은 둘씩 짝이어서 ㅏ·ㅔ·ㅜ 앞에는 첫째가, ㅣ·ㅗ 앞에는 짝이 온다. 그래서 과거 <b>디</b>를 <b>티</b>나 <b>데</b>로 잘못 들어도 다른 문법말이 되지 않는다.'],
     families: ['진술 — 어떻게 아는가', '답이나 행동을 구함', '내 약속과 마음', '때 (술어를 연다)', '자리와 관계', '대상과 관계', '잇기', '절', '부정, 절 닫기'],
     words: ['뜻말과 갈래 머리', `자주 쓰는 뜻말은 받침 있는 한 음절이다(<b>${R('사람')}</b> 사람, <b>${R('물')}</b> 물). 나머지는 앞에 <b>갈래 머리</b>가 붙는다. 머리만 들어도 무엇에 관한 말인지 알고, 머리를 놓치면 남은 음절은 낱말이 아니다.`, '머리: 물건', '혼자서는 없는 말', '빈자리'],
+    pairs: ['둘을 이으면 새 말', `앞말이 뼈대이고 뒷말이 꾸밈이다. 뜻말 ${n.뜻말}개를 이어 이런 겹말을 ${n.겹말}개 만들어 두었다.`],
     heads: ['세상에 있는 것', '하는 일과 쓰는 것', '머릿속', '어떠한가, 얼마인가', '어디, 언제'],
     digits: ['수', '한 자리에 한 음절, 앞에서부터 읽는다. 열 개가 서로 뚜렷하게 두 소리 이상 다르다.'],
     best: ['가장 효율적인 언어인가?', '그렇게 말할 수는 없다. 잰 것은 이만큼이다. <b>소리 수</b>(자음·모음 하나씩)가 음절 수보다 말하는 시간에 가깝다.'],
@@ -81,7 +84,7 @@ const TEXT = {
     slip: ['You notice when you mishear', `No two words differ in just one similar sound. These are all the ways to hear one sound of <b>${eat}</b> (eat) as a similar one, and none of them is a Luyan word. So a listener, or an AI, knows that something went wrong and can ask again.`],
     plain: ['One reading, and little to memorize', `Who did what, to what, and where is always marked, so a person and a program find the same structure. There are ${n.문법말} grammar words, and no conjugation, plural, gender or honorifics. The ${n.짧은말} most common words are one syllable.`],
     ask: ['Use it with your AI', `Paste this into the AI you use. The grammar, every word and the examples are in <a href="${GUIDE}">one file</a>. The file is in Korean, but you can talk with the AI in English.`, `Read ${GUIDE} and talk with me in Luyan, written in Latin letters. Add the English meaning to everything you say.`, 'Copy', 'Copied', 'If your AI cannot open web addresses, paste in the contents of the file.'],
-    works: ['Does it work?', 'AIs that had never seen Luyan were given that file and nothing else, and tested on new sentences (23 December 2026).', 'Read Luyan and say what it means', 'Write Luyan', 'Spot the word written with one wrong sound', 'Leave a correct sentence alone', `The questions were written by the makers of Luyan, and it was a test in writing, not in speech. AIs from other companies have not been tested yet. Every question and answer is in <a href="${REPO}/blob/main/ai-test.tsv">ai-test.tsv</a>.`],
+    works: ['Does it work?', 'AIs that had never seen Luyan were given that file and nothing else, and tested on new sentences (23 December 2026, when it had 287 words).', 'Read Luyan and say what it means', 'Write Luyan', 'Spot the word written with one wrong sound', 'Leave a correct sentence alone', `The questions were written by the makers of Luyan, and it was a test in writing, not in speech. AIs from other companies have not been tested yet. Every question and answer is in <a href="${REPO}/blob/main/ai-test.tsv">ai-test.tsv</a>.`],
     tryIt: ['Write it in the script', `Type in <b>ordinary letters</b>, such as <code>${toRoman(typed)}</code>, and it turns into the Luyan script. (Hangul works too.)\nThat is all the <a href="${FONT}">Luyan font</a> does. Install it and you can write Luyan in any program.`, 'Try writing Luyan', 'What you typed: '],
     script: ['The script', 'One block is one syllable. Stack the <b>first sound, the vowel and the final sound</b> from top to bottom. A final sound is the same letter <b>turned upside down</b>.'],
     parts: ['first sound', 'vowel', 'final (upside down)', 'I, me', 'grammar word: I saw it myself'],
@@ -91,6 +94,7 @@ const TEXT = {
     grammar: ['Grammar words: this table is all of them', 'The <b>consonant picks the family</b> and the <b>vowel picks the member</b>. Consonants come in pairs: the first goes before a, e and u, its partner before i and o. So if you mishear the past tense <b>di</b> as <b>ti</b> or <b>de</b>, it never becomes another grammar word.'],
     families: ['statements: how you know', 'asking for an answer or an action', 'my promise, my feeling', 'tense (opens the predicate)', 'place and relation', 'object and relation', 'joining', 'clauses', 'not; end of a clause'],
     words: ['Content words and class heads', `The most common words are one closed syllable (<b>${R('사람')}</b> person, <b>${R('물')}</b> water). The others begin with a <b>head</b> that names their class. The head alone tells you what the word is about, and without its head the rest is not a word.`, 'head: things', 'not a word alone', 'free'],
+    pairs: ['Two words make a new one', `The first is the core and the second describes it. The ${n.뜻말} words make ${n.겹말} of these so far.`],
     heads: ['what is in the world', 'doing and using', 'in the mind', 'what kind, how much', 'where, when'],
     digits: ['Numbers', 'One syllable per digit, read from the left. Any two of the ten differ clearly in two sounds or more.'],
     best: ['Is it the most efficient language?', 'Nobody can say that. This is what has been measured. The <b>number of sounds</b> (each consonant and vowel) is closer to speaking time than the number of syllables.'],
@@ -153,6 +157,11 @@ export function introPage(lang: Lang = 'ko'): string {
     return `<td>${field ? `${block(syl(o + v), 'h')}<b>${say(syl(o + v))} · ${en ? FIELD_EN[field] : field}</b><small>${mine.slice(0, 3).map((e) => (en ? `${e.w} ${e.glossEn}` : `${e.h} ${e.gloss}`)).join('<br>')}</small>` : `<small>${t.words[4]}</small>`}</td>`
   }).join('')}</tr>`).join('')
   const digits = Array.from({ length: 10 }, (_, d) => word(String(d))).map((e) => card(blocks(e.syls!), e.gloss, e.syls!.map(say).join(''))).join('')
+  const pairs = PAIRS.map((spec) => {
+    const c = loadCompounds().find((c) => c.h === compose(spec))!
+    const parts = spec.split(' ').map(word)
+    return card(`<span class="bs pair">${parts.map((e) => blocks(e.syls!)).join('')}</span>`, R(spec), `${parts.map((e) => (en ? e.glossEn : e.gloss)).join(' + ')} = ${en ? c.glossEn : c.gloss}`)
+  }).join('')
   const wrong = misheard(eat.syls![0]).filter((x) => isIn(NOISY, x.slip)).map(({ wrong: s, slip: [, a, b] }) => `<span class="card${lex.some((e) => e.w === roman(s)) ? '' : ' no'}">${block(s)}<b>${say(s)}</b><small>${a} → ${b}</small></span>`).join('')
 
   const row = (cells: (string | number)[], cls = '') => `<tr class="${cls}">${cells.map((c, i) => (i ? `<td>${c}</td>` : `<th>${c}</th>`)).join('')}</tr>`
@@ -242,6 +251,9 @@ ${swap('틀림 ta 있다 la 코드 이것', t.source)}
 <p>${t.words[1]}</p>
 <div class="build">${card(block(fruit.syls![0], 'h'), say(fruit.syls![0]), t.words[2])}<i>+</i>${card(block(fruit.syls![1]), say(fruit.syls![1]), t.words[3])}<i>=</i>${card(blocks(fruit.syls!), fruit.syls!.map(say).join(''), en ? fruit.glossEn : fruit.gloss)}</div>
 <div class="scroll"><table class="big heads"><tr><th></th>${['a', 'e', 'u'].map(column).join('')}</tr>${heads}</table></div>
+<h3>${t.pairs[0]}</h3>
+<p>${t.pairs[1]}</p>
+<div class="rule"><div>${pairs}</div></div>
 
 <h2>${t.digits[0]}</h2>
 <p>${t.digits[1]}</p>
@@ -279,7 +291,7 @@ h1{font-size:40px;line-height:1.3;margin:12px 0 8px;letter-spacing:-.02em}h1 spa
 h2{font-size:25px;margin:56px 0 8px;padding-top:18px;border-top:1px solid var(--line)}h3{font-size:17px;margin:30px 0 8px}
 p{margin:6px 0 12px}.lead{font-size:19px;max-width:44em}.note{color:var(--mut);font-size:14.5px}em{font-style:normal;color:var(--acc)}a{color:inherit}
 svg.b{width:${((2.5 * CELL.w) / CELL.h).toFixed(2)}em;height:2.5em;fill:none;stroke:currentColor;stroke-width:${STROKE};stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto}
-.bs{display:inline-flex}.bs svg.b{margin:0}.g{color:var(--acc)}.h{color:var(--head)}.logo{display:flex;gap:10px;font-size:54px}.logo svg{margin:0}
+.bs{display:inline-flex}.pair{gap:.35em}.bs svg.b{margin:0}.g{color:var(--acc)}.h{color:var(--head)}.logo{display:flex;gap:10px;font-size:54px}.logo svg{margin:0}
 .try{display:block;width:100%;margin:10px 0 6px;padding:14px 18px;font:48px/1.35 Luyan,system-ui,sans-serif;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;resize:vertical}
 .try:focus{outline:2px solid var(--acc);outline-offset:1px}
 code{font:13.5px ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 5px}

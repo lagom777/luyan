@@ -37,6 +37,24 @@
 히 멜 투 툭 라 젠 빕	다섯 시에 올게.	I'll come at five.
 쿠 타 멩 노 부딜	다 같이 먹자.	Let's all eat together.
 쿠 타 녹 야 주칭 워 낭 옝	새해 계획을 세우자.	Let's make a plan for the new year.
+# ── 하루하루 | Everyday life
+사 펭 쳉 타 두넬 툼	오늘은 수요일이야.	Today is Wednesday.
+카 펭 쳉 타 펭 누쿵 얀	오늘 며칠이야?	What's the date today?
+사 타 펭 누쿵 봉 툼 예 바촘 누쿵 핫 봉	12월 23일이야.	It's December 23rd.
+사 멜 디 가릿 두쳄 라 펭 각	아침에 일찍 일어났어.	I got up early in the morning.
+사 멜 타 제맙. 쿠 타 멩	배고파. 밥 먹자.	I'm hungry. Let's eat.
+기 타 몬 야 게룬 봉 파 텍 바첸 핫 레 멜	빵 두 개하고 차 한 잔 주세요.	Two rolls and a cup of tea, please.
+카 눙 립 예 쳉 타 얀	이거 얼마예요?	How much is this?
+사 타 툴 누캅. 카 틴 웨 타 나충 굿 타 완	너무 비싸요. 더 싼 거 있어요?	That's too expensive. Do you have anything cheaper?
+카 데켈 텍 타 완 라 얀	화장실이 어디예요?	Where is the restroom?
+기 타 가틱 라 돔 쳉	여기서 세워 주세요.	Please stop here.
+사 멜 타 겜 레 쿤 노 게숭 찹	나는 지하철로 출근해.	I take the subway to work.
+사 바윤 테 툭. 사 젠 나쳅 도 툭	눈이 오네. 겨울이 왔어.	It's snowing. Winter has come.
+사 데켈 타 나쿳 누캅. 기 타 구콩 야 게젯 바닌	방이 너무 더워. 창문 좀 열어 줘.	The room is too hot. Please open the window.
+사 부론 디 딤 와 멜 타 힙 가닙	의사가 나더러 쉬래.	The doctor said I should rest.
+사 부렘 부훈 멜 타 옙 라 돔 가록	우리 할머니는 고향에 사셔.	My grandmother lives in her hometown.
+호 펭 가록 딧	생일 축하해!	Happy birthday!
+호 펫 핌	잘 자!	Good night!
 # ── AI에게 시키기 | Telling an AI what to do
 고 타 구찰 야 주겔 쳉	이 파일을 지워.	Delete this file.
 고 타 켄 야 템 쳉 레 렌 "한국"	이 메시지를 한국어로 바꿔.	Translate this message into Korean.
@@ -45,6 +63,9 @@
 고 타 졸 야 주푼 파 타 벤 야 봅 필	코드를 확인하고 오류를 전부 보여 줘.	Check the code and show me every error.
 고 타 마 구찰 야 주겔 보 멜 디 마 딤 와 타 핌	내가 괜찮다고 하지 않았으면 파일을 지우지 마.	Don't delete the file unless I have said it's fine.
 고 타 구붕 야 주몹 예 주퐁 쳉	이 뉴스의 출처를 찾아.	Find the source of this news.
+고 타 자굽 야 주겔 봉 쳉 파 타 벤 야 틴 팍	이 두 문서를 비교해서 다른 점을 보여 줘.	Compare these two documents and show me what is different.
+고 타 딤 레 멜 라 헬 예 두숭 핫 넴	10분 뒤에 알려 줘.	Tell me in ten minutes.
+고 타 가틱. 히 멜 투 졸 야 쳉	멈춰. 내가 확인할게.	Stop. I'll check it.
 # ── AI가 답할 때 (출처를 문법으로 밝힌다) | When an AI answers (the grammar names the source)
 초 주몹 타 완 라 주넹. 사 멜 디 마 촉 야 쳉	출처는 인터넷에 있다고 검색에 나와. 직접 보지는 않았어.	The search says the source is online. I haven't seen it myself.
 세 킷 타 웜. 수 페 킷 투 녹 야 봅	아마 할 수 있을 거야. 그래도 틀릴지도 몰라.	It can probably do it. It may still get it wrong.
@@ -55,6 +76,7 @@
 카 둔 타 킹 야 주몹 예 픽 쳉	이 데이터 출처 알아?	Do you know the source of this data?
 치 묵 디 딤 와 초 주톨 타 구룰	화면이 고장 났다고 AI가 그랬다고, 그 사람이 말했어.	They told me the AI said the screen is broken.
 사 페 멜 디 졸 파 디 솟 야 봅 핫	그런데 내가 확인해 보니 오류가 하나 있었어.	But I checked it and found one error.
+세 킷 디 마 자텝. 수 킷 디 녹 야 봅	AI가 거짓말한 건 아닐 거야. 틀린 것 같아.	I don't think the AI lied. It probably just got it wrong.
 # ── 관계절·내용절·조건·이유 | Clauses
 사 캉 웨 디 툭 라 두항 타 부북 멜	어제 온 사람은 우리 선생님이야.	The person who came yesterday is my teacher.
 사 게콘 웨 멜 디 눗 타 왑	내가 읽은 책은 중요해.	The book I read is important.

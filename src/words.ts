@@ -144,12 +144,15 @@ export interface Compound {
   h: string // roots separated by spaces
   ws: string[]
   ko: string
+  gloss: string // the first meaning, in Korean and
+  en: string
+  glossEn: string // in English
   line: number
 }
 
-// compounds.tsv: 겹말(뜻말 여럿) <tab> 뜻
+// compounds.tsv: 겹말(뜻말 여럿) <tab> 뜻 <tab> 영어 뜻
 export function loadCompounds(path = join(ROOT, 'compounds.tsv')): Compound[] {
-  return rows(path, '겹말').map(({ cols: [h, ko = ''], line }) => ({ h, ws: h.split(' ').map((b) => [...b].map((ch) => { const s = fromBlock(ch); return s ? roman(s) : '?' }).join('')), ko, line }))
+  return rows(path, '겹말').map(({ cols: [h, ko = '', en = ''], line }) => ({ h, ws: h.split(' ').map((b) => [...b].map((ch) => { const s = fromBlock(ch); return s ? roman(s) : '?' }).join('')), ko, gloss: firstOf(ko), en, glossEn: firstOf(en), line }))
 }
 
 // Korean particles that depend on a final consonant: "물"은, "막"이에요, "사"를.

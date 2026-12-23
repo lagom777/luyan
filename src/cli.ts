@@ -145,7 +145,7 @@ function cmdGlyphs(text: string): number {
 
 function cmdCoin(field: string | undefined, ko: string): number {
   if (!field || !ko || !HEADS[field]) {
-    out(`분야와 뜻을 주세요: 루얀 새말 자연 구름\n분야(머리): ${Object.entries(HEADS).map(([f, w]) => `${f}(${toHangul(w)})`).join(' ')}`)
+    out(`분야와 뜻을 주세요: 루얀 새말 자연 무지개\n분야(머리): ${Object.entries(HEADS).map(([f, w]) => `${f}(${toHangul(w)})`).join(' ')}`)
     return 1
   }
   const list = candidates(field, ko, loadLexicon()).slice(0, 12)

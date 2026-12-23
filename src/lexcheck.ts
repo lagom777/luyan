@@ -106,8 +106,13 @@ export function checkLexicon(entries: Entry[], compounds: Compound[] = []): LexI
   for (const [i, b] of PARTICLES.entries()) {
     for (const a of PARTICLES.slice(0, i)) if (confusable([a.syl], [b.syl], SIMILAR)) issues.push({ kind: '혼동', word: b.h, line: 0, message: `문법말 "${a.h}"와 비슷한 소리 하나만 다르다` })
   }
+  const pairings = new Map<string, Compound>()
   for (const c of compounds) {
-    if (c.ws.length < 2 || c.ws.some((w) => !seen.has(w))) issues.push({ kind: '겹말', word: c.h, line: c.line, message: '겹말은 사전에 있는 뜻말 둘 이상으로 만든다' })
+    const add = (message: string) => issues.push({ kind: '겹말', word: c.h, line: c.line, message })
+    if (c.ws.length < 2 || c.ws.some((w) => !seen.has(w))) add('겹말은 사전에 있는 뜻말 둘 이상으로 만든다')
+    const twin = pairings.get(c.ws.join(' '))
+    if (twin) add(`${twin.line}번째 줄에도 있다 (${twin.gloss})`)
+    pairings.set(c.ws.join(' '), c)
   }
   return issues
 }

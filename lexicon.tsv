@@ -35,6 +35,12 @@
 누셍	덜	수	less
 누웟	충분한	수	enough
 누굽	서로	수	each other
+누쿵	번째, 차례, 순서	수	nth (first, second...), order, turn
+누멕	번, 회 (횟수)	수	times (once, twice), occasions
+누랑	절반, 반	수	half
+누캅	너무 (지나치게)	수	too, too much
+누룻	거의	수	almost, nearly
+누겐	퍼센트, % (백분율)	수	percent, %
 # ── 사람
 캉	사람, 인간	사람	person, human
 힌	아이	사람	child
@@ -48,6 +54,14 @@
 부칩	자기 자신	사람	oneself
 부훈	부모	사람	parents
 부톰	형제, 자매	사람	sibling
+부쿨	남자, 남성	사람	man, male
+부얌	여자, 여성	사람	woman, female
+부뭉	어른, 성인	사람	adult, grown-up
+부론	의사	사람	doctor
+부킥	경찰	사람	police
+부넵	손님, 고객	사람	guest, customer
+부펠	배우자, 남편, 아내	사람	spouse, husband, wife
+부줍	대표, 지도자, 우두머리	사람	leader, head, chief
 # ── 몸
 베뭅	몸	몸	body
 베닝	머리	몸	head
@@ -57,6 +71,17 @@
 베렛	손	몸	hand
 베헹	발, 다리	몸	foot, leg
 베윰	심장, 마음, 맘 (가슴)	몸	heart
+베젬	코	몸	nose
+베몽	얼굴	몸	face
+베욜	배 (몸의)	몸	belly, stomach
+베깁	피	몸	blood
+베쿳	뼈	몸	bone
+베작	치아, 이 (입 안의)	몸	tooth
+베솝	목	몸	neck, throat
+베윈	머리카락, 털	몸	hair, fur
+베넬	피부, 살갗	몸	skin
+베탄	팔	몸	arm
+베왐	숨; 숨 쉬다	몸	breath; to breathe
 # ── 자연
 텍	물	자연	water
 바젱	불	자연	fire
@@ -80,6 +105,15 @@
 바넥	돌	자연	stone
 바담	바람	자연	wind
 바홀	비	자연	rain
+바웸	구름	자연	cloud
+바윤	흰눈, 눈 (하늘에서 내리는)	자연	snow
+바딜	소	자연	cow, cattle
+바톡	돼지	자연	pig
+바핏	닭	자연	chicken
+바겝	벌레, 곤충	자연	insect, bug
+바첸	잎, 이파리	자연	leaf
+바항	공기	자연	air
+바쿡	금속, 쇠, 철	자연	metal, iron
 # ── 곳
 춧	집, 건물	곳	house, home
 헴	나라	곳	country
@@ -98,23 +132,35 @@
 데툿	왼쪽	곳	left
 데텡	오른쪽	곳	right side
 데옉	북쪽	곳	north
+데켈	방	곳	room
+데핑	사이, 둘 가운데	곳	between
+데톰	층	곳	floor, storey, level
+데삿	동쪽	곳	east
+데눌	서쪽	곳	west
+데웡	남쪽	곳	south
+데젭	똑바로, 곧은	곳	straight, straight ahead
 # ── 때
 젠	때, 시간	때	time, when
 펭	날, 하루	때	day
-낭	년, 해	때	year
+낭	년, 해; 나이	때	year; age
 융	지금	때	now
 둡	내일	때	tomorrow
 셉	늘, 항상	때	always
 렉	이미, 벌써	때	already
 콤	다시	때	again
-풋	앞, 전	때	front; before, first
-헬	뒤, 후	때	back; after
+풋	앞, 전, 지난	때	front; before, first, last (previous)
+헬	뒤, 후, 다음	때	back; after, next
 두캇	밤	때	night
 두릭	주	때	week
 두항	어제	때	yesterday
 두곡	결코, 한 번도	때	never
 두밍	아직	때	still, yet
 두툰	늦은	때	late
+두욜	시간 (60분)	때	hour
+두숭	분 (60초)	때	minute
+두핏	초	때	second (1/60 minute)
+두넬	요일	때	day of the week, weekday
+두쳄	이른, 일찍	때	early
 # ── 물건
 틴	것, 물건	물건	thing
 립	돈	물건	money
@@ -128,6 +174,23 @@
 게숭	차, 탈것	물건	car, vehicle
 게핏	도구	물건	tool
 게넵	전화, 폰	물건	phone
+게룬	빵	물건	bread
+게얄	쌀, 쌀밥	물건	rice
+게옘	우유, 젖	물건	milk
+게림	달걀, 알	물건	egg
+게멕	소금; 짠	물건	salt; salty
+게힐	설탕; 달콤한	물건	sugar; sweet
+게딘	고추; 매운	물건	chili; spicy
+게킥	식초; 신, 새콤한	물건	vinegar; sour
+게탐	술	물건	alcohol, liquor
+게몰	기름	물건	oil, fat
+게둣	그릇, 접시	물건	dish, bowl, plate
+게퐁	가방, 봉지	물건	bag
+게닥	상자, 통	물건	box, container
+게윕	약 (먹거나 바르는)	물건	medicine, drug
+게첸	전기	물건	electricity
+게홋	줄, 끈, 선	물건	line, string, cable
+게웽	공; 둥근	물건	ball; round
 # ── 정보
 민	AI, 인공지능	정보	AI
 픽	정보, 데이터	정보	information, data
@@ -149,7 +212,7 @@
 주궁	그림, 사진, 이미지	정보	picture
 주펨	소리, 목소리	정보	sound, voice
 주눌	노래, 음악	정보	song, music
-주힛	연결; 잇다	정보	link; to connect
+주힛	연결, 링크; 잇다	정보	link; to connect
 주밈	예, 예시	정보	example
 주웩	규칙, 법	정보	rule, law
 주칭	계획; 계획하다	정보	plan
@@ -159,8 +222,10 @@
 주옌	비밀	정보	secret
 주딥	종류	정보	kind, sort
 주왐	꿈	정보	dream
-주푼	코드, 프로그램	정보	code, program
+주푼	코드, 프로그램, 앱	정보	code, program, app
 주둠	권리	정보	rights
+주켓	글자, 문자	정보	letter, character
+주릴	모양, 꼴	정보	shape, form
 # ── 앎
 랏	질문; 묻다	앎	question; to ask
 헥	대답, 답; 답하다	앎	answer
@@ -173,7 +238,7 @@
 딤	말하다	앎	say, speak
 쿱	쓰다	앎	write
 눗	읽다	앎	read
-롱	배우다	앎	learn
+롱	배우다, 공부하다	앎	learn, study
 훌	느끼다; 느낌	앎	feel
 윅	부르다, 전화하다	앎	call
 벤	보여 주다	앎	show
@@ -186,6 +251,15 @@
 자랍	동의하다	앎	agree
 자켕	정확한	앎	exact
 자룽	대략, 약	앎	roughly, about
+자굽	비교하다, 견주다	앎	compare
+자론	조심하다	앎	be careful, watch out
+자릭	똑똑한	앎	smart, clever
+자텝	거짓말하다, 속이다; 거짓말	앎	tell a lie, deceive
+자벰	약속; 약속하다	앎	promise, appointment
+자얄	부탁; 부탁하다, 요청하다	앎	request, ask for
+자옉	이상한	앎	strange, odd
+자몰	보통의, 평범한	앎	ordinary, normal, usual
+자셀	비슷한; 닮다	앎	similar; to resemble
 # ── 움직임
 멩	먹다; 음식, 밥	움직임	eat; food
 완	있다	움직임	be there, exist
@@ -198,7 +272,7 @@
 쿤	일하다; 일	움직임	work
 가젬	마시다; 마실 것	움직임	drink
 가논	죽다	움직임	die
-가윙	놀다	움직임	play
+가윙	놀다; 놀이, 게임	움직임	play; game
 가삽	움직이다	움직임	move
 가펙	달리다	움직임	run
 가욜	앉다	움직임	sit
@@ -206,11 +280,20 @@
 가줍	날다	움직임	fly
 가낫	웃다	움직임	laugh
 가캄	울다	움직임	cry
-가쿨	깨끗한; 씻다	움직임	clean; to wash
+가쿨	깨끗한; 씻다, 청소하다	움직임	clean; to wash
 가붐	요리하다	움직임	cook
 가닙	쉬다	움직임	rest
 가톳	다투다, 싸우다; 싸움	움직임	argue, fight
 가록	태어나다	움직임	be born
+가몽	모이다, 모으다	움직임	gather, collect
+가릿	일어나다, 깨다	움직임	get up, wake up
+가왈	눕다	움직임	lie down
+가헨	타다 (탈것에)	움직임	ride, get on
+가틱	멈추다, 그만두다	움직임	stop, quit
+가콥	떨어지다, 넘어지다	움직임	fall
+가넬	돌다, 돌리다	움직임	turn, rotate
+가춘	들다, 나르다	움직임	carry, lift
+가착	던지다	움직임	throw
 # ── 다룸
 몬	주다	다룸	give
 훔	받다, 얻다	다룸	get, receive
@@ -242,6 +325,15 @@
 구몰	준비하다; 준비된	다룸	prepare; ready
 구룰	부수다, 고장 나다	다룸	break, broken
 구벳	벗다, 떼다	다룸	take off
+구덴	누르다, 밀다	다룸	press, push
+구훕	당기다, 끌다	다룸	pull, drag
+구펙	자르다, 베다	다룸	cut
+구셀	입다, 신다, 쓰다 (몸에)	다룸	wear, put on
+구딩	고치다, 수리하다, 낫게 하다	다룸	fix, repair, heal
+구윈	만지다, 닿다	다룸	touch
+구얏	버리다	다룸	throw away, discard
+구믹	빌리다	다룸	borrow
+구촙	섞다	다룸	mix, stir
 # ── 마음
 윱	원하다, 바라다	마음	want
 뎅	필요하다	마음	need
@@ -252,22 +344,32 @@
 홍	해도 되다	마음	may
 딧	기쁜, 행복한	마음	happy, glad
 제솝	싫어하다, 밉다	마음	dislike
-제훙	두려워하다	마음	fear
+제훙	두려워하다, 무섭다	마음	fear, be afraid
 제믹	슬픈	마음	sad
 제탁	화난	마음	angry
 제춘	피곤한	마음	tired
-제핍	아픈	마음	sick, in pain
+제핍	아픈; 병	마음	sick, in pain; illness
 제딩	건강한	마음	well, healthy
 제얌	바쁜	마음	busy
 제룻	부유한	마음	rich
 제몽	가난한	마음	poor
 제불	존엄, 존중; 존중하다	마음	dignity, respect
 제겍	양심	마음	conscience
+제촘	돌보다, 키우다	마음	take care of, look after, raise
+제맙	배고픈	마음	hungry
+제펠	외로운	마음	lonely
+제빔	부끄러운, 수줍은	마음	shy, ashamed
+제틸	놀란; 놀라다	마음	surprised
+제놋	걱정하다; 걱정	마음	worry
+제헵	재미있는	마음	fun, interesting
+제둠	지루한, 심심한	마음	boring, bored
+제렝	편한, 편리한	마음	comfortable, convenient
+제옌	친절한, 착한	마음	friendly, kind-hearted, nice
 # ── 성질
-핌	좋은, 괜찮은	성질	good
+핌	좋은, 괜찮은; 잘	성질	good, fine; well
 뎁	나쁜	성질	bad
 곤	큰	성질	big
-욧	작은; 작다	성질	small
+욧	작은, 조금; 작다	성질	small, a little
 단	많은	성질	many, much
 훅	긴	성질	long
 툴	높은, 비싼; 높다	성질	high, expensive
@@ -294,13 +396,24 @@
 나딘	자유로운	성질	free
 나충	낮은, 싼; 낮다	성질	low, cheap
 나웰	맑은, 분명한, 밝은	성질	clear, bright
+나눅	무거운	성질	heavy
+나닛	가벼운	성질	lightweight, light
+나벵	젊은, 어린	성질	young
+나맙	더러운	성질	dirty
+나착	시끄러운	성질	noisy, loud
+나욘	조용한	성질	quiet
+나켁	단단한, 딱딱한	성질	hard, solid, firm
+나밈	부드러운	성질	soft
+나항	넓은	성질	wide, broad
+나깁	좁은	성질	narrow
+나롬	깊은	성질	deep
 # ── 빛깔
 네힐	색	빛깔	color
 네훕	빨간	빛깔	red
 네릿	파란	빛깔	blue
 네촛	노란	빛깔	yellow
 네왁	하얀	빛깔	white
-네깁	검은, 어두운	빛깔	black, dark
+네룽	검은, 어두운	빛깔	black, dark
 네펩	초록	빛깔	green
 # ── 인사
 옐	안녕; 평화, 안전	인사	hello; peace, safety
