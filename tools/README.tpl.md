@@ -113,7 +113,7 @@ https://lagom777.github.io/luyan/llms.txt 를 읽고 나와 루얀으로 이야�
 
 ## 글자로 써 보기
 
-**설치 없이**: [lagom777.github.io/luyan](https://lagom777.github.io/luyan/)을 연다. 글자표와 글자로 쓴 예문 전체, 직접 쳐 보는 칸이 있다. 인터넷 없이 보려면 같은 페이지인 [`index.html`](index.html)을 내려받는다.
+**설치 없이**: [lagom777.github.io/luyan](https://lagom777.github.io/luyan/)을 연다. 글자표, 사전, 글자로 쓴 예문 전체, 직접 쳐 보는 칸이 있다. 인터넷 없이 보려면 같은 페이지인 [`index.html`](index.html)을 내려받는다.
 
 **글꼴**: [`루얀.ttf`](루얀.ttf)를 깔고 글꼴을 "루얀"으로 고른 뒤, 쓰던 한글 자판으로 읽는 법을 친다. 자판은 바꾸지 않는다.
 

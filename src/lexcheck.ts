@@ -9,7 +9,7 @@
 // meaning in the vocabulary.
 
 import { type Syl, allSyllables, fromBlock, isOpen, isStandardBlock, roman, syllabify, toBlock } from './phonology.ts'
-import { type Compound, type Entry, HEADS, PARTICLES } from './words.ts'
+import { type Compound, type Entry, HEADS, PARTICLE, PARTICLES } from './words.ts'
 
 export type Part = 'o' | 'v' | 'c' // first sound, vowel, final sound
 export type Table = Record<Part, Set<string>>
@@ -109,7 +109,8 @@ export function checkLexicon(entries: Entry[], compounds: Compound[] = []): LexI
   const pairings = new Map<string, Compound>()
   for (const c of compounds) {
     const add = (message: string) => issues.push({ kind: '겹말', word: c.h, line: c.line, message })
-    if (c.ws.length < 2 || c.ws.some((w) => !seen.has(w))) add('겹말은 사전에 있는 뜻말 둘 이상으로 만든다')
+    // a few have grammar words in them: 왜 is "for what", 모르다 is "not know"
+    if (c.ws.length < 2 || c.ws.some((w) => !seen.has(w) && !PARTICLE.has(w))) add('겹말은 사전에 있는 낱말 둘 이상으로 만든다')
     const twin = pairings.get(c.ws.join(' '))
     if (twin) add(`${twin.line}번째 줄에도 있다 (${twin.gloss})`)
     pairings.set(c.ws.join(' '), c)

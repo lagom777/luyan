@@ -1,16 +1,27 @@
 # 루얀 겹말 — 뜻말을 묶어 만든 굳은 말. 겹말(한글 읽기) / 뜻 / 영어 뜻
 # 앞말이 뼈대, 뒷말이 꾸밈이다: 사람 + 배우다 = 배우는 사람 = 학생. 문법으로는 그냥 꾸밈받는 말 + 꾸밈말이다.
+# 묻는 말과 대답 몇 개는 문법말로 시작한다: 워 얀, 루 얀, 사 타, 사 타 마, 마 완, 마 킹.
 겹말	뜻	영어
 # ── 묻고 가리키기
 캉 얀	누구	who
 돔 얀	어디	where
 젠 얀	언제	when
+눙 얀	몇, 얼마	how many, how much
+워 얀	왜	why
+루 얀	어떻게 (루얀이라는 이름)	how (the name of Luyan)
 돔 쳉	여기	here
 돔 홉	거기, 저기	there
 캉 필	모두, 모든 사람	everyone
-캉 넴	아무도	no one
+캉 넴	아무도	no one, nobody
 틴 필	모든 것	everything
 틴 넴	아무것도	nothing
+# ── 대답하기, 세기
+사 타	응, 네	yes
+사 타 마	아니, 아니요	no
+마 완	없다	there is no, be missing
+마 킹	모르다	not know
+핫 넴	열, 십 (10)	ten
+핫 넴 넴	백 (100)	hundred
 # ── 하루와 한 주 (요일은 월요일이 1)
 펭 각	아침	morning
 펭 링	낮	daytime
@@ -56,8 +67,8 @@
 힌 부쿨	아들, 남자아이	son, boy
 힌 부얌	딸, 여자아이	daughter, girl
 힌 힌	손주, 손자, 손녀	grandchild
-부렘 부훈	할머니	grandmother
-부멧 부훈	할아버지	grandfather
+부렘 부훈	할머니	grandmother, grandma
+부멧 부훈	할아버지	grandfather, grandpa
 부톰 부훈	삼촌, 이모, 고모	uncle, aunt
 힌 부톰	조카	nephew, niece
 캉 나붑	노인	old person
@@ -85,7 +96,7 @@
 춧 녹	공장	factory
 데켈 펫	침실	bedroom
 데켈 가붐	부엌	kitchen
-데켈 텍	화장실, 욕실	bathroom, restroom
+데켈 텍	화장실, 욕실	bathroom, restroom, toilet
 데켈 롱	교실	classroom
 데켈 쿤	사무실	office
 데켈 가삽	엘리베이터, 승강기	elevator
@@ -112,10 +123,10 @@
 게숭 찹	지하철	subway
 게숭 부딜	버스	bus
 게숭 윅	택시	taxi
-게숭 베헹	자전거	bicycle
+게숭 베헹	자전거	bicycle, bike
 게숭 가춘	트럭, 짐차	truck
 게숭 텍	배 (물에 뜨는)	boat, ship
-게숭 가줍	비행기	airplane
+게숭 가줍	비행기	airplane, plane
 바힉 가헨	말 (타는 짐승)	horse
 # ── 걸치는 것, 쓰는 것
 게욥 베헹	신발, 신	shoes
@@ -148,12 +159,12 @@
 멩 링	점심, 점심밥	lunch
 멩 닉	저녁밥	dinner, supper
 멩 텍	국, 수프	soup
-멩 훅	국수	noodles
+멩 훅	국수, 라면	noodles
 멩 욧	간식	snack
 바눕 멩	채소	vegetable
 게눅 바딜	소고기	beef
 게눅 바톡	돼지고기	pork
-게눅 바핏	닭고기	chicken (meat)
+게눅 바핏	닭고기, 치킨	chicken (meat)
 게눅 바줏	생선	fish (food)
 텍 바첸	차 (마시는)	tea
 텍 게왓	주스	juice

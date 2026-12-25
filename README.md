@@ -84,7 +84,7 @@ https://lagom777.github.io/luyan/llms.txt 를 읽고 나와 루얀으로 이야�
 (`게왓`의 `게`는 물건, `바홀`의 `바`는 자연).
 
 둘을 이으면 새 말이 된다. 앞말이 뼈대, 뒷말이 꾸밈이다: `젠 바얍` (때+꽃 = 봄), `게젯 바닌` (문+빛 = 창문), `게욥 베헹` (옷+발 = 신발).
-이런 겹말이 208개 있어서, 따로 외우지 않아도 되는 말이 많다. 문법 전체는 [`GRAMMAR.md`](GRAMMAR.md)에 있다.
+이런 겹말이 217개 있어서, 따로 외우지 않아도 되는 말이 많다. 문법 전체는 [`GRAMMAR.md`](GRAMMAR.md)에 있다.
 
 | 루얀 | 뜻 |
 |---|---|
@@ -114,7 +114,7 @@ https://lagom777.github.io/luyan/llms.txt 를 읽고 나와 루얀으로 이야�
 
 ## 글자로 써 보기
 
-**설치 없이**: [lagom777.github.io/luyan](https://lagom777.github.io/luyan/)을 연다. 글자표와 글자로 쓴 예문 전체, 직접 쳐 보는 칸이 있다. 인터넷 없이 보려면 같은 페이지인 [`index.html`](index.html)을 내려받는다.
+**설치 없이**: [lagom777.github.io/luyan](https://lagom777.github.io/luyan/)을 연다. 글자표, 사전, 글자로 쓴 예문 전체, 직접 쳐 보는 칸이 있다. 인터넷 없이 보려면 같은 페이지인 [`index.html`](index.html)을 내려받는다.
 
 **글꼴**: [`루얀.ttf`](루얀.ttf)를 깔고 글꼴을 "루얀"으로 고른 뒤, 쓰던 한글 자판으로 읽는 법을 친다. 자판은 바꾸지 않는다.
 
@@ -190,7 +190,7 @@ $ bin/루얀 "사 멜 티 멩 야 게왓"
 | 파일 | 무엇 |
 |---|---|
 | [`GRAMMAR.md`](GRAMMAR.md) | 문법 전체와 낱말을 짓는 규칙 |
-| [`lexicon.tsv`](lexicon.tsv), [`compounds.tsv`](compounds.tsv) | 뜻말 400개, 뜻말을 묶은 겹말 208개 |
+| [`lexicon.tsv`](lexicon.tsv), [`compounds.tsv`](compounds.tsv) | 뜻말 400개, 뜻말을 묶은 겹말 217개 |
 | [`examples.tsv`](examples.tsv), [`texts.tsv`](texts.tsv) | 예문, 다른 언어와 견준 글 |
 | [`index.html`](index.html), [`en/index.html`](en/index.html), [`루얀.ttf`](루얀.ttf) | 소개 페이지(한국어·영어), 글꼴 |
 | [`llms.txt`](llms.txt), [`ai-test.tsv`](ai-test.tsv) | AI에게 줄 설명서, 그것만 읽은 AI를 시험한 문제와 답 |

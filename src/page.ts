@@ -1,17 +1,18 @@
-// The introduction page, in Korean and in English: a box to type in with the font, the script chart,
-// the tables of grammar words and class heads, the measurements and the examples, all drawn in the
-// Luyan script. Built from the same tables as everything else, so it cannot drift.
+// The introduction page, in Korean and in English: a box to type in with the font, the dictionary, the
+// script chart, the tables of grammar words and class heads, the measurements and the examples, all
+// drawn in the Luyan script. Built from the same tables as everything else, so it cannot drift.
 
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { type Syl, CODAS, VOWELS, roman, syllabify, toBlock, toRoman } from './phonology.ts'
 import { BAND, CELL, STROKE, blockBody, blockId } from './glyph.ts'
 import { buildFont } from './font.ts'
-import { FIELD_EN, HEAD_FIELD, type Lang, PARTICLE, ROOT, byGloss, compose, loadCompounds, loadLexicon } from './words.ts'
+import { FIELD_EN, HEAD_FIELD, type Lang, PARTICLE, PARTICLES, ROOT, byGloss, compose, lexicon, loadCompounds, loadLexicon } from './words.ts'
 import { NOISY, isIn } from './lexcheck.ts'
 import { aiTest, misheard, numbers, samples } from './measure.ts'
 import { tokenize } from './parser.ts'
 import { gloss, reading } from './render.ts'
+import { type Word, browse, finder } from './find.ts'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const SOUND: Record<string, string> = { p: 'ㅍ', b: 'ㅂ', m: 'ㅁ', t: 'ㅌ', d: 'ㄷ', n: 'ㄴ', k: 'ㅋ', g: 'ㄱ', ng: 'ㅇ받침', c: 'ㅊ', j: 'ㅈ', s: 'ㅅ', h: 'ㅎ', l: 'ㄹ', w: 'w (와·위)', y: 'y (야·유)', a: 'ㅏ', e: 'ㅔ', i: 'ㅣ', o: 'ㅗ', u: 'ㅜ' }
@@ -38,9 +39,9 @@ const PAIRS = ['때 꽃', '문 빛', '옷 발', '아이 작은', '엄마 부모'
 const NAME_EN: Record<string, string> = { 민수: 'Minsu', 한국: 'Korea', 파이: 'pi' }
 
 // Everything the page says, with what it needs to say it: R gives a phrase as it is read.
-type Facts = { n: Record<string, string>; R: (spec: string) => string; eat: string; typed: string }
+type Facts = { n: Record<string, string>; R: (spec: string) => string; eat: string; typed: string; bus: string }
 const TEXT = {
-  ko: ({ n, R, eat, typed }: Facts) => ({
+  ko: ({ n, R, eat, typed, bus }: Facts) => ({
     title: '루얀 — AI에게 쓰기 좋은 언어', name: '루얀', tagline: 'AI에게 쓰기 좋은 언어',
     about: '시키는 말인지 묻는 말인지, 그 말을 어떻게 아는지가 첫 음절에 나오는 새 언어. 글자와 예문을 보고, 직접 써 보고, 쓰던 AI에게 가르칠 수 있다.',
     lead: `AI에게 쓰기 좋은 언어를 만들어 보라고 해서, AI가 새로 지은 언어다. 시키는 말인지 묻는 말인지, 그 말을 어떻게 아는지가 <b>첫 음절</b>에 나온다. 사람끼리 써도 된다.\n글자도 낱말도 어느 나라 말에서 빌리지 않았다. 이름 <b>${R('lu 무엇')}</b>은 이 말로 “어떻게?”라는 뜻이다.`,
@@ -54,6 +55,8 @@ const TEXT = {
     ask: ['AI에게 써 보기', `쓰던 AI에게 아래 글을 붙여 넣으면 된다. 문법, 낱말 전체, 예문이 <a href="${GUIDE}">설명서 한 파일</a>에 들어 있다.`, `${GUIDE} 를 읽고 나와 루얀으로 이야기해 줘. 네 말에는 한국어 뜻을 같이 적어 줘.`, '복사', '복사했다', '웹 주소를 열지 못하는 AI에게는 설명서 내용을 통째로 붙여 넣는다.'],
     works: ['정말 되나', '루얀을 처음 보는 AI에게 설명서만 주고, 설명서에 없는 새 문장으로 시험했다(2026년 12월 23일, 낱말이 287개일 때).', '루얀을 읽고 한국어로 옮기기', '한국어를 루얀으로 옮기기', '소리 하나가 잘못 적힌 낱말 짚어 내기', '제대로 적힌 문장은 의심하지 않기', `문제는 루얀을 지은 쪽이 냈고, 말소리가 아니라 글로 본 시험이다. 다른 회사의 AI로는 아직 해 보지 않았다. 문제와 답은 <a href="${REPO}/blob/main/ai-test.tsv">ai-test.tsv</a>에 모두 있다.`],
     tryIt: ['글자로 써 보기', `아래 칸에 <b>한글 자판으로 읽는 법을 치면</b> 루얀 글자로 보인다. 로마자(<code>${toRoman(typed)}</code>)로 쳐도 같은 글자가 된다.\n글꼴 <a href="${FONT}"><code>루얀.ttf</code></a>가 하는 일이 이것이고, 글꼴을 깔면 다른 프로그램에서도 이렇게 쓴다.`, '루얀 써 보기', '친 글(읽는 법): '],
+    dict: ['사전', `뜻말 ${n.뜻말}개, 겹말 ${n.겹말}개, 문법말 ${n.문법말}개가 모두 있다. 한국어로도, 영어로도, 루얀으로도 찾을 수 있다. 루얀 문장을 붙여 넣으면 낱말마다 뜻이 나온다.`, `버스 · bus · ${bus}`, '예문'],
+    found: { near: '꼭 맞는 말은 없다. 가장 가까운 말은 이것이다.', none: '찾지 못했다. 으뜸꼴(가다, 크다)이나 비슷한 말로 다시 찾아 본다. 그래도 없으면 있는 말을 이어서 풀어 말하거나, 따옴표 안에 원래 말로 쓴다.', more: '#개 더 보기' },
     script: ['글자', '한 블록이 한 음절이다. 위에서 아래로 <b>첫소리 · 모음 · 받침</b>을 쌓는다. 받침은 같은 글자를 <b>뒤집어서</b> 아래에 받친다.'],
     parts: ['첫소리', '모음', '받침 (뒤집힘)', '나', '문법말: 직접 아는 진술'],
     letters: ['첫소리 글자 열여섯', '같은 자리의 소리는 같은 모양이다. <b>점 하나를 찍으면 울림소리</b>(p→b, t→d, k→g, c→j), <b>열린 쪽을 막으면 콧소리</b>(p→m, t→n, k→ng). ng는 받침으로만 쓴다.', 'y와 w는 모음 i·u 표시를 크게 키운 것이다(세로획, 동그라미).'],
@@ -72,7 +75,7 @@ const TEXT = {
     sentences: ['문장', '블록 아래 첫 줄은 한글로 적은 읽는 법, 둘째 줄은 뜻이다. 색이 다른 낮은 블록이 문법말이다.', '견주어 본 글'],
     footer: `문법 전체, 사전, 글꼴, 문장 분석기는 <a href="${REPO}">github.com/lagom777/luyan</a>에 있다. 누구나 자유롭게 쓸 수 있다(MIT).`,
   }),
-  en: ({ n, R, eat, typed }: Facts) => ({
+  en: ({ n, R, eat, typed, bus }: Facts) => ({
     title: 'Luyan — a language for talking to AI', name: 'Luyan', tagline: 'a language for talking to AI',
     about: 'A new language whose first syllable says whether you are giving a command, asking or telling, and how you know. See the script, try writing it, and teach it to your AI.',
     lead: `An AI was asked to make a language that is good for talking to AI, and this is what it made. The <b>first syllable</b> says whether you are giving a command, asking or telling, and, if you are telling, how you know. People can use it with each other too.\nIts script and its words are borrowed from no other language. Its name, <b>${R('lu 무엇')}</b>, is Luyan for “how?”.`,
@@ -86,6 +89,8 @@ const TEXT = {
     ask: ['Use it with your AI', `Paste this into the AI you use. The grammar, every word and the examples are in <a href="${GUIDE}">one file</a>. The file is in Korean, but you can talk with the AI in English.`, `Read ${GUIDE} and talk with me in Luyan, written in Latin letters. Add the English meaning to everything you say.`, 'Copy', 'Copied', 'If your AI cannot open web addresses, paste in the contents of the file.'],
     works: ['Does it work?', 'AIs that had never seen Luyan were given that file and nothing else, and tested on new sentences (23 December 2026, when it had 287 words).', 'Read Luyan and say what it means', 'Write Luyan', 'Spot the word written with one wrong sound', 'Leave a correct sentence alone', `The questions were written by the makers of Luyan, and it was a test in writing, not in speech. AIs from other companies have not been tested yet. Every question and answer is in <a href="${REPO}/blob/main/ai-test.tsv">ai-test.tsv</a>.`],
     tryIt: ['Write it in the script', `Type in <b>ordinary letters</b>, such as <code>${toRoman(typed)}</code>, and it turns into the Luyan script. (Hangul works too.)\nThat is all the <a href="${FONT}">Luyan font</a> does. Install it and you can write Luyan in any program.`, 'Try writing Luyan', 'What you typed: '],
+    dict: ['Dictionary', `All ${n.뜻말} words, ${n.겹말} pairs and ${n.문법말} grammar words are here. Look them up in English or in Luyan, or paste in a Luyan sentence to see what each word means.`, `bus · ${bus}`, 'In a sentence'],
+    found: { near: 'No exact match. This is the closest.', none: 'Nothing found. Try the plain form of the word, or another word for it. If there is none, say it with the words there are, or write it in quotes as it is.', more: 'Show # more' },
     script: ['The script', 'One block is one syllable. Stack the <b>first sound, the vowel and the final sound</b> from top to bottom. A final sound is the same letter <b>turned upside down</b>.'],
     parts: ['first sound', 'vowel', 'final (upside down)', 'I, me', 'grammar word: I saw it myself'],
     letters: ['Sixteen letters', 'Sounds made in the same place share a shape. <b>Add a dot and it is voiced</b> (p→b, t→d, k→g, c→j). <b>Close the open side and it is nasal</b> (p→m, t→n, k→ng). ng only comes at the end.', 'y and w are the vowel marks of i and u, grown large (a stroke, a ring).'],
@@ -107,6 +112,107 @@ const TEXT = {
 }
 // The fable as the English page tells it (the Korean and Luyan versions are in texts.tsv).
 const FABLE_EN = 'The North Wind and the Sun argued over which was the stronger. Just then a traveler came along in warm clothes. The two agreed that whoever first got the clothes off the traveler would be the stronger. The North Wind blew hard. But the harder the wind blew, the tighter the traveler closed the clothes. In the end the North Wind gave up. The Sun shone warmly. And the traveler quickly took the clothes off. The North Wind had to agree that the Sun was the stronger.'
+
+// What else a word is looked up by, beside the meanings on its card.
+export const ALSO = new Map(`옐 안녕하세요 안녕히
+람 thank
+핌 ok okay
+단 많이
+나핑 빨리 quick
+나빌 천천히
+제헵 재밌다
+제솝 싫다
+봅 틀리다 틀린
+닉 끝나다
+굼 street
+주눌 sing sang singing
+가낫 smile smiled
+네훕 빨강 빨간색
+네릿 파랑 파란색
+네촛 노랑 노란색
+네왁 하양 하얀색
+네룽 검정 검은색 까만
+네펩 초록색 녹색
+멜 나는 내 제 my mine
+둔 네 니 your yours
+윔 저희 our ours
+묵 그녀 그들 him his her them their
+쳉 이거 these
+홉 그거 저거 those
+핫 한
+봉 두
+툼 세
+율 네
+힌 children
+캉 people
+부쿨 men
+부얌 women
+베헹 feet
+베작 teeth
+타 am is are
+디 was were
+투 will
+마 don't doesn't isn't
+겜 went gone goes going
+툭 came became
+녹 did does done doing made
+멩 ate eaten
+가젬 drank
+펫 slept
+촉 saw seen
+탈 heard
+딤 said told spoke
+몬 gave given
+훔 got received
+구빔 bought
+구롬 sold
+킹 knew known
+욤 thought
+훌 felt
+구멤 lost
+쿱 wrote written
+팁 sent
+솟 found met
+긱 has had got
+가펙 ran
+가욜 sat
+가퉁 stood`.split('\n').map((x) => [x.split(' ')[0], x.split(' ').slice(1)]))
+
+// Describing words are listed as they stand before a noun, and looked up in the dictionary form too:
+// 큰 → 크다, 좋은 → 좋다, 쉬운 → 쉽다, 긴 → 길다, 하얀 → 하얗다.
+const DESCRIBING = /([가-힣][은운한쁜픈된]|[있없]는|[빠이마다]른|[느어졸]린|화난|지난|놀란|비싼)$|^(큰|긴|먼|찬|센|빈|싼|짠|둥근|빨간|파란|노란|하얀)$/
+function dictionaryForm(ko: string): string {
+  if (/[은는]$/.test(ko)) return `${ko.slice(0, -1)}다`
+  const [s, was, is] = /운$/.test(ko) ? [ko.slice(0, -1), '', 'ㅂ'] : [ko, 'ㄴ', /^(긴|먼|둥근)$/.test(ko) ? 'ㄹ' : /^(빨간|파란|노란|하얀)$/.test(ko) ? 'ㅎ' : '']
+  const place = (coda: string) => (coda ? { ㄴ: 4, ㄹ: 8, ㅂ: 17, ㅎ: 27 }[coda]! : 0)
+  return `${s.slice(0, -1)}${String.fromCharCode(s.charCodeAt(s.length - 1) - place(was) + place(is))}다`
+}
+
+// What may follow a Korean noun, and the stem of a Korean verb.
+const AFTER = [
+  '은|는|이|가|을|를|의|도|만|와|과|로|으로|에|에는|에서|에게|한테|께|(이)?랑|하고|까지|부터|보다|처럼|들|들이|들은|들을|님|(이)?야|이다|입니다|이에요|예요',
+  '(ㅏ|ㅓ|어|아)?(ㅆ(다|었|어|습|는|던|고|지|으|네|을|나).*|요|서|도|봐(요)?|줘.*|주(세|십|시|고|면|는|ㄴ|ㄹ).*)?|ㄴ(다)?|ㅡㄴ(다)?|는(다)?|은|(ㄹ|을)(까|게|래)?(요)?|고|고(싶|있).*|지|지만|지(마|말|않).*|네(요)?|게|겠.*|던|자|기|(으)?면(서)?|(으)?러|(으)?려고|(으)?니까|(으)?세요|(으)?십시오|(으)?셨.*|ㅂ니다|ㅂ시다|습니다',
+]
+
+// The words of the page's dictionary and their classes. A pairing belongs to the class of its first word.
+export function dictionary(lang: Lang): { words: Word[]; groups: string[]; after: string[] } {
+  const en = lang === 'en'
+  const fields = Object.keys(FIELD_EN)
+  const entry = (h: string, w: string, ko: string, means: string): Word => {
+    const field = lexicon().get(w.split(' ')[0])?.field
+    const group = field ? fields.indexOf(field) : fields.length
+    const also = ALSO.get(h) ?? []
+    if (en) return [w, means, group, also.filter((x) => /^[a-z']+$/.test(x)).join(', ')]
+    const forms = ko.replace(/\(.*?\)/g, '').split(/[;,]/).map((x) => x.trim()).filter((x) => DESCRIBING.test(x)).map(dictionaryForm)
+    return [h, ko, group, [means, ...also, ...forms].join(', '), w]
+  }
+  const words = [
+    ...loadLexicon().map((e) => entry(e.h, e.w, e.ko, e.en)),
+    ...PARTICLES.map((p) => entry(p.h, p.w, p.ko, p.en)),
+    ...loadCompounds().map((c) => entry(c.h, c.ws.join(' '), c.ko, c.en)),
+  ]
+  return { words, groups: en ? [...Object.values(FIELD_EN), 'grammar'] : [...fields, '문법말'], after: en ? ['', ''] : AFTER }
+}
 
 export function introPage(lang: Lang = 'ko'): string {
   const en = lang === 'en'
@@ -144,7 +250,8 @@ export function introPage(lang: Lang = 'ko'): string {
   const n = numbers()
   const typed = compose('sa 나 di 먹다 ya 과일 큰')
   const eat = word('먹다')
-  const t = TEXT[lang]({ n, R, eat: say(eat.syls![0]), typed })
+  const bus = loadCompounds().find((c) => c.gloss === '버스')!
+  const t = TEXT[lang]({ n, R, eat: say(eat.syls![0]), typed, bus: en ? bus.ws.join(' ') : bus.h })
 
   const grid = FAMILY.map(([first, second], row) => `<tr><th><span class="bs">${[first, second].filter(Boolean).map((o) => part(o, '', '')).join('')}</span><small>${[first, second].filter(Boolean).map(name).join(' · ')}<br>${t.families[row]}</small></th>${VOWELS.map((v) => {
     const p = PARTICLE.get(('io'.includes(v) ? second : first) + v)
@@ -179,6 +286,9 @@ export function introPage(lang: Lang = 'ko'): string {
     const cols = raw.split('\t')
     sections.push(`<div class="s"><div class="l">${line(cols[0])}</div><p>${esc(cols[en ? 2 : 1])}</p></div>`)
   }
+  const { words, groups, after } = dictionary(lang)
+  const json = (x: unknown) => JSON.stringify(x).replace(/</g, '\\u003c')
+
   const translation = (title: string) => (en ? samples().find((k) => k.title === title && k.language === '영어')?.text ?? FABLE_EN : samples().find((k) => k.title === title && k.language === '한국어')!.text)
   sections.push(`</div><h3>${t.sentences[2]}</h3><div class="ex hero">${samples().filter((s) => s.language === '루얀').map((s) => `<div class="s"><div class="l">${line(s.text)}</div><p>${esc(translation(s.title))}</p></div>`).join('')}</div>`)
 
@@ -195,7 +305,7 @@ export function introPage(lang: Lang = 'ko'): string {
   const fruit = word('과일')
   const other = en ? '<a href="../index.html" hreflang="ko" lang="ko">한국어</a>' : '<a href="en/index.html" hreflang="en" lang="en">English</a>'
   const body = `
-<nav>${other}</nav>
+<nav><a href="#dict">${t.dict[0]}</a>${other}</nav>
 <header><div class="logo">${block(syl('lu'), 'g')}${block(word('무엇').syls![0])}</div>
 <h1>${t.name} <span>${t.tagline}</span></h1>
 ${t.lead.split('\n').map((x) => `<p class="lead">${x}</p>`).join('')}</header>
@@ -227,6 +337,16 @@ ${swap('틀림 ta 있다 la 코드 이것', t.source)}
 <p>${t.tryIt[1]}</p>
 <textarea class="try" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="${t.tryIt[2]}" oninput="this.nextElementSibling.lastChild.textContent=this.value">${en ? toRoman(typed) : typed}</textarea>
 <p class="note">${t.tryIt[3]}<span>${en ? toRoman(typed) : typed}</span></p>
+
+<div id="dict"><h2>${t.dict[0]}</h2>
+<p>${t.dict[1]}</p>
+<input type="search" placeholder="${t.dict[2]}" aria-label="${t.dict[0]}" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="tabs">${groups.map((g) => `<button type="button">${g}</button>`).join('')}</div>
+<p class="note" role="status"></p>
+<div class="found"></div>
+<button type="button" class="more" hidden></button>
+<h3 hidden>${t.dict[3]}</h3>
+<div class="ex use"></div></div>
 
 <h2>${t.script[0]}</h2>
 <p>${t.script[1]}</p>
@@ -277,7 +397,8 @@ ${sections.join('\n')}
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${t.title}</title>
 <meta name="description" content="${t.about}"><meta property="og:type" content="website"><meta property="og:url" content="${SITE}${en ? 'en/' : ''}"><meta property="og:title" content="${t.title}"><meta property="og:description" content="${t.about}"><meta property="og:image" content="${SITE}${en ? 'en/' : ''}card.png"><meta name="twitter:card" content="summary">
 <link rel="alternate" hreflang="ko" href="${SITE}"><link rel="alternate" hreflang="en" href="${SITE}en/"><link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
-<style>@font-face{font-family:Luyan;src:url(data:font/ttf;base64,${Buffer.from(buildFont()).toString('base64')}) format("truetype")}${CSS}</style></head><body><svg width="0" height="0" style="position:absolute"><defs>${symbols}</defs></svg><main>${body}</main></body></html>
+<style>@font-face{font-family:Luyan;src:url(data:font/ttf;base64,${Buffer.from(buildFont()).toString('base64')}) format("truetype")}${CSS}</style></head><body><svg width="0" height="0" style="position:absolute"><defs>${symbols}</defs></svg><main>${body}</main>
+<script>{const words = ${json(words)};(${browse})(words, ${json(groups)}, (${finder})(words, ${json(after)}), ${json(t.found)})}</script></body></html>
 `
 }
 
@@ -285,7 +406,7 @@ const CSS = `
 :root{color-scheme:light dark;--fg:#1c1b22;--bg:#faf8f3;--mut:#6f6d78;--line:#e3dfd4;--acc:#b23a1e;--head:#1f6a8c;--card:#fff}
 @media (prefers-color-scheme:dark){:root{--fg:#edebe4;--bg:#15151a;--mut:#9c9aa6;--line:#2d2c35;--acc:#ff9a6b;--head:#7cc4e4;--card:#1e1d25}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--fg);background:var(--bg);word-break:keep-all;overflow-wrap:break-word}
-main{max-width:1000px;margin:0 auto;padding:40px 22px 90px}nav{float:right;font-size:14.5px;color:var(--mut)}
+main{max-width:1000px;margin:0 auto;padding:40px 22px 90px}nav{float:right;font-size:14.5px;color:var(--mut)}nav a+a{margin-left:16px}
 h1{font-size:40px;line-height:1.3;margin:12px 0 8px;letter-spacing:-.02em}h1 span{font-weight:400;color:var(--mut);font-size:24px;margin-left:4px}
 @media (max-width:600px){h1 span{display:block;font-size:19px;margin:0}}
 h2{font-size:25px;margin:56px 0 8px;padding-top:18px;border-top:1px solid var(--line)}h3{font-size:17px;margin:30px 0 8px}
@@ -293,7 +414,14 @@ p{margin:6px 0 12px}.lead{font-size:19px;max-width:44em}.note{color:var(--mut);f
 svg.b{width:${((2.5 * CELL.w) / CELL.h).toFixed(2)}em;height:2.5em;fill:none;stroke:currentColor;stroke-width:${STROKE};stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto}
 .bs{display:inline-flex}.pair{gap:.35em}.bs svg.b{margin:0}.g{color:var(--acc)}.h{color:var(--head)}.logo{display:flex;gap:10px;font-size:54px}.logo svg{margin:0}
 .try{display:block;width:100%;margin:10px 0 6px;padding:14px 18px;font:48px/1.35 Luyan,system-ui,sans-serif;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;resize:vertical}
-.try:focus{outline:2px solid var(--acc);outline-offset:1px}
+.try:focus,#dict input:focus{outline:2px solid var(--acc);outline-offset:1px}
+#dict input{display:block;width:100%;margin:14px 0 12px;padding:12px 18px;font:inherit;font-size:19px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{padding:3px 12px;color:var(--fg);background:none;border:1px solid var(--line);border-radius:20px}
+.tabs [aria-pressed=true]{color:var(--bg);background:var(--fg);border-color:var(--fg)}#dict .note{margin:14px 0}
+.found{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(150px,48%),1fr));margin-bottom:14px}
+.found button{display:flex;flex-direction:column;align-items:flex-start;padding:10px 14px 11px;text-align:left;white-space:normal;line-height:1.45;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px}
+.found button:hover{border-color:var(--acc)}.found small{color:var(--mut);font-size:12.5px}
+.ly{font:32px/1.4 Luyan}
 code{font:13.5px ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
 .first{max-width:700px}.swap{max-width:700px;margin:12px 0 26px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 4px}
 .slot{width:2em;height:1.75em;border:1.5px dashed var(--acc);border-radius:8px}
@@ -303,7 +431,7 @@ code{font:13.5px ui-monospace,Menlo,monospace;background:var(--card);border:1px 
 .ask code{flex:1;border:0;padding:0;background:none;font-family:inherit;font-size:16px;line-height:1.65;overflow-wrap:anywhere}
 button{font:inherit;font-size:14.5px;color:var(--bg);background:var(--acc);border:0;border-radius:8px;padding:6px 14px;cursor:pointer;white-space:nowrap}
 .num.test{max-width:700px}.test .top td{white-space:nowrap}
-@media (max-width:600px){.swap li{grid-template-columns:auto 1.7em 1fr}.swap li small{grid-column:3}.ask{display:block}.ask button{display:block;margin-top:12px}}
+@media (max-width:600px){#dict input:not(:placeholder-shown)+.tabs{display:none}.swap li{grid-template-columns:auto 1.7em 1fr}.swap li small{grid-column:3}.ask{display:block}.ask button{display:block;margin-top:12px}}
 .ex{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(430px,100%),1fr))}.hero{margin:22px 0 26px;grid-template-columns:1fr}
 .s{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 6px}.s p{color:var(--mut);margin:4px 0 8px}
 .l{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 5px;font-size:20px}

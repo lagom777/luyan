@@ -13,7 +13,8 @@ import { aiReference, examples } from '../src/llms.ts'
 import { glyph } from '../src/glyph.ts'
 import { outline } from '../src/outline.ts'
 import { buildFont } from '../src/font.ts'
-import { introPage } from '../src/page.ts'
+import { ALSO, dictionary, introPage } from '../src/page.ts'
+import { finder } from '../src/find.ts'
 import { DOCS, PICTURES, renderDoc } from '../tools/doc.ts'
 
 const cli = (...args: string[]) => {
@@ -373,6 +374,41 @@ test('everything has an English meaning, and the English page is in English', ()
   for (const e of examples()) assert.ok(e.en && !/[가-힣]/.test(e.en), e.luyan)
   const text = introPage('en').replace(/<style>[^]*?<\/style>|<[^>]+>/g, ' ')
   assert.deepEqual([...new Set(text.match(/[ㄱ-ㅎㅏ-ㅣ가-힣]+/g))].sort(), ['민수', '파이', '한국', '한국어'], 'only names in their own letters, and the link to the Korean page')
+})
+
+test('the dictionary on the page finds a word by its meanings, its reading and its forms', () => {
+  for (const lang of ['ko', 'en'] as const) {
+    const { words, groups, after } = dictionary(lang)
+    const find = finder(words, after)
+    assert.equal(words.length, loadLexicon().length + loadCompounds().length + PARTICLES.length)
+    for (const w of words) {
+      const [reading, means, group, , spelled = reading] = w
+      assert.ok(groups[group] && !/[<>&]/.test(means), reading)
+      const meanings = means.replace(/\(.*?\)/g, '').split(/[;,]/).filter((x) => /^[\s가-힣a-z]+$/i.test(x))
+      for (const q of [reading, spelled, ...meanings]) assert.ok(find(q)!.exact && find(q)!.words.includes(w), `${reading}: ${q}`)
+    }
+    const script = introPage(lang).match(/<script>([^]+)<\/script>/)![1]
+    assert.doesNotThrow(() => new Function(script), lang)
+  }
+  for (const h of ALSO.keys()) assert.ok(dictionary('ko').words.some((w) => w[0] === h), `${h} in ALSO is no word`)
+
+  const search = (lang: 'ko' | 'en') => {
+    const { words, after } = dictionary(lang)
+    const find = finder(words, after)
+    return (q: string) => find(q)!.words.map((w) => w[0])
+  }
+  const [ko, en] = [search('ko'), search('en')]
+  const first = { 사랑해: '사랑하다', 먹었어요: '먹다', 갔어: '가다', 와요: '오다', 들어: '듣다', 추워요: '차가운', 예뻐: '아름다운', 빨라: '빠른', 도와주세요: '돕다', 크다: '큰', 쉽다: '쉬운', 길다: '긴', 하얗다: '하얀', 고양이가: '고양이', 물을: '물', 집에서: '집', 안녕하세요: '안녕', 언니: '형제', 식ㄷ: '집 먹다', 네: 'sa ta', 왜: 'wo 무엇', running: '달리다', went: '가다' }
+  for (const [q, spec] of Object.entries(first)) assert.equal(ko(q)[0], T(spec), q)
+  assert.deepEqual(ko('꽃'), [T('꽃'), T('때 꽃')], 'a word, and the pairings it is in')
+  assert.deepEqual(ko('나는 너를 사랑해'), T('나 너 사랑하다').split(' '), 'every word of a Korean sentence')
+  assert.deepEqual(ko(T('sa 나 di 먹다 ya 과일')), T('sa 나 di 먹다 ya 과일').split(' '), 'and of a Luyan one')
+  assert.deepEqual(ko('12'), T('1 2').split(' '))
+  for (const [q, spec] of Object.entries({ books: '책', making: '하다', studies: '배우다', happiness: '기쁜', yes: 'sa ta', how: 'lu 무엇' })) assert.equal(en(q)[0], toRoman(T(spec)), q)
+  assert.deepEqual(en('I love you'), toRoman(T('나 사랑하다 너')).split(' '))
+  // the same letters, but not the same word
+  for (const q of ['사과', '바지', '도로', '오징어', '하나님', '무지개']) assert.deepEqual(ko(q), [], q)
+  for (const q of ['apple', 'god', '?', '']) assert.ok(!finder(dictionary('en').words, ['', ''])(q)?.words.length, q)
 })
 
 test('the documentation shows what the program really does', () => {

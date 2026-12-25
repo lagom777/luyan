@@ -11,7 +11,7 @@
 킷	그AI, 그 기계, 봇 (스스로 움직이는 AI·기계)	가리킴	the AI, that machine
 쳉	이것, 이	가리킴	this
 홉	그것, 저것, 그	가리킴	that, it
-얀	무엇, 어느 (의문)	가리킴	what, which
+얀	무엇, 뭐, 어느 (의문)	가리킴	what, which
 # ── 수
 넴	0, 영, 공	수	0, zero
 핫	1, 하나, 일	수	1, one
@@ -46,14 +46,14 @@
 힌	아이	사람	child
 톤	친구	사람	friend
 젝	이름	사람	name
-부렘	엄마, 어머니	사람	mother
-부멧	아빠, 아버지	사람	father
+부렘	엄마, 어머니	사람	mother, mom
+부멧	아빠, 아버지	사람	father, dad
 부겡	가족	사람	family
 부북	선생님, 스승	사람	teacher
 부딜	무리, 팀	사람	group, team
 부칩	자기 자신	사람	oneself
 부훈	부모	사람	parents
-부톰	형제, 자매	사람	sibling
+부톰	형제, 자매 (형, 오빠, 누나, 언니, 동생)	사람	sibling, brother, sister
 부쿨	남자, 남성	사람	man, male
 부얌	여자, 여성	사람	woman, female
 부뭉	어른, 성인	사람	adult, grown-up
@@ -95,11 +95,11 @@
 바눕	풀, 식물	자연	grass, plant
 바얍	꽃	자연	flower
 바힉	동물	자연	animal
-바둥	개	자연	dog
+바둥	개, 강아지	자연	dog, puppy
 바윕	고양이	자연	cat
 바팅	새	자연	bird
 바줏	물고기	자연	fish
-바림	바다	자연	sea
+바림	바다	자연	sea, ocean
 바폽	산	자연	mountain
 바삿	강	자연	river
 바넥	돌	자연	stone
@@ -124,7 +124,7 @@
 링	안, 속, 가운데	곳	inside
 데뭉	도시	곳	city
 데캅	학교	곳	school
-데빅	가게	곳	shop
+데빅	가게	곳	shop, store
 데룹	밖	곳	outside
 데욘	옆	곳	beside
 데킨	가까운	곳	near
@@ -171,13 +171,13 @@
 게콘	책	물건	book
 게젯	문	물건	door
 게렐	탁자, 책상, 상	물건	table, desk
-게숭	차, 탈것	물건	car, vehicle
+게숭	차, 자동차, 탈것	물건	car, vehicle
 게핏	도구	물건	tool
-게넵	전화, 폰	물건	phone
+게넵	전화, 폰, 휴대폰, 핸드폰	물건	phone
 게룬	빵	물건	bread
 게얄	쌀, 쌀밥	물건	rice
 게옘	우유, 젖	물건	milk
-게림	달걀, 알	물건	egg
+게림	달걀, 계란, 알	물건	egg
 게멕	소금; 짠	물건	salt; salty
 게힐	설탕; 달콤한	물건	sugar; sweet
 게딘	고추; 매운	물건	chili; spicy
@@ -209,7 +209,7 @@
 주톨	화면	정보	screen
 주칸	낱말	정보	word
 주겔	종이, 문서, 파일	정보	paper, document, file
-주궁	그림, 사진, 이미지	정보	picture
+주궁	그림, 사진, 이미지	정보	picture, photo, image
 주펨	소리, 목소리	정보	sound, voice
 주눌	노래, 음악	정보	song, music
 주힛	연결, 링크; 잇다	정보	link; to connect
@@ -233,9 +233,9 @@
 욤	생각; 생각하다	앎	think; thought
 뭄	이해하다	앎	understand
 졸	확인하다, 시험하다, 해 보다	앎	check, test, try
-촉	보다	앎	see
-탈	듣다	앎	hear
-딤	말하다	앎	say, speak
+촉	보다	앎	see, look, watch
+탈	듣다	앎	hear, listen
+딤	말하다	앎	say, speak, talk
 쿱	쓰다	앎	write
 눗	읽다	앎	read
 롱	배우다, 공부하다	앎	learn, study
@@ -263,7 +263,7 @@
 # ── 움직임
 멩	먹다; 음식, 밥	움직임	eat; food
 완	있다	움직임	be there, exist
-긱	가지다, 잡다	움직임	have
+긱	가지다, 잡다	움직임	have, hold
 녹	하다, 만들다	움직임	do, make
 겜	가다	움직임	go
 툭	오다, 되다	움직임	come, become
@@ -274,7 +274,7 @@
 가논	죽다	움직임	die
 가윙	놀다; 놀이, 게임	움직임	play; game
 가삽	움직이다	움직임	move
-가펙	달리다	움직임	run
+가펙	달리다, 뛰다	움직임	run
 가욜	앉다	움직임	sit
 가퉁	서다	움직임	stand
 가줍	날다	움직임	fly
@@ -299,7 +299,7 @@
 훔	받다, 얻다	다룸	get, receive
 빙	사용하다, 쓰다	다룸	use
 멥	돕다	다룸	help
-각	시작하다; 처음	다룸	begin
+각	시작하다; 처음	다룸	begin, start
 닉	끝내다; 끝	다룸	finish, end
 롭	계속하다	다룸	continue
 솟	찾아내다, 만나다	다룸	find, meet
@@ -318,7 +318,7 @@
 구존	이기다	다룸	win
 구붕	검색하다, 찾다	다룸	search
 구텝	저장하다, 간직하다	다룸	save, keep
-구찰	지우다, 끄다	다룸	delete, turn off
+구찰	지우다, 삭제하다, 끄다	다룸	delete, turn off
 구톡	켜다, 붙이다	다룸	turn on, attach
 구탐	복사하다	다룸	copy
 구닥	나누다	다룸	share, divide
@@ -335,15 +335,15 @@
 구믹	빌리다	다룸	borrow
 구촙	섞다	다룸	mix, stir
 # ── 마음
-윱	원하다, 바라다	마음	want
+윱	원하다, 바라다, 희망하다	마음	want, wish, hope
 뎅	필요하다	마음	need
 콧	좋아하다	마음	like
 윌	사랑하다; 사랑	마음	love
 웜	할 수 있다	마음	can
 힙	해야 하다	마음	must, should
 홍	해도 되다	마음	may
-딧	기쁜, 행복한	마음	happy, glad
-제솝	싫어하다, 밉다	마음	dislike
+딧	기쁜, 행복한, 반가운	마음	happy, glad
+제솝	싫어하다, 밉다	마음	dislike, hate
 제훙	두려워하다, 무섭다	마음	fear, be afraid
 제믹	슬픈	마음	sad
 제탁	화난	마음	angry
@@ -380,7 +380,7 @@
 나옘	적은	성질	few, little
 나콥	짧은	성질	short
 나붑	오래된, 늙은, 옛	성질	old
-나쿳	뜨거운, 따뜻한	성질	hot, warm
+나쿳	뜨거운, 더운, 따뜻한	성질	hot, warm
 나쳅	차가운, 추운, 찬; 춥다	성질	cold
 나핑	빠른	성질	fast
 나빌	느린	성질	slow
@@ -388,7 +388,7 @@
 나헷	어려운	성질	difficult, hard
 나룬	강한, 센; 힘	성질	strong
 나탄	약한	성질	weak
-나멘	아름다운, 예쁜; 곱다	성질	beautiful
+나멘	아름다운, 예쁜; 곱다	성질	beautiful, pretty
 나얏	간단한, 단순한	성질	simple
 나촐	가득한	성질	full
 나직	빈	성질	empty
@@ -412,10 +412,10 @@
 네훕	빨간	빛깔	red
 네릿	파란	빛깔	blue
 네촛	노란	빛깔	yellow
-네왁	하얀	빛깔	white
+네왁	하얀, 흰색	빛깔	white
 네룽	검은, 어두운	빛깔	black, dark
 네펩	초록	빛깔	green
 # ── 인사
-옐	안녕; 평화, 안전	인사	hello; peace, safety
-람	고맙다; 고마워	인사	thanks; to thank
-닐	미안하다; 미안해	인사	sorry
+옐	안녕 (만날 때도 헤어질 때도); 평화, 안전	인사	hello, goodbye (bye); peace, safety
+람	고맙다, 감사하다; 고마워	인사	thanks, thank you; to thank
+닐	미안하다, 죄송하다; 미안해	인사	sorry

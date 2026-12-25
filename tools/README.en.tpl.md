@@ -91,7 +91,7 @@ Two words make a new one. The first is the core and the second describes it: `{{
 | `{{~ka 사람 무엇 di 쓰다 ya 메시지 이것}}` | Who wrote this message? |
 | `{{~sa 그AI di 쓰다 ya 메시지 이것}}` | The AI wrote it. (`{{~그AI}}` is a pronoun for AIs) |
 
-The [web page](https://lagom777.github.io/luyan/en/) has {{#예문}} examples with word-by-word meanings.
+The [web page](https://lagom777.github.io/luyan/en/) has {{#예문}} examples with word-by-word meanings, and a dictionary you can search.
 
 ## The script
 

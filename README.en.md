@@ -78,7 +78,7 @@ The order is `opening + subject + tense + predicate + ya object`. The opening (`
 
 The 117 most common words are one syllable. The rest are two, and the first syllable, the **head**, tells you the class: in `gewat` (fruit), `ge` means a thing; in `bahol` (rain), `ba` means nature.
 
-Two words make a new one. The first is the core and the second describes it: `jen bayap` (time + flower) is spring, `gejet banin` (door + light) is a window, `geyop beheng` (clothes + foot) is shoes. There are 208 of these, so there is less to memorize.
+Two words make a new one. The first is the core and the second describes it: `jen bayap` (time + flower) is spring, `gejet banin` (door + light) is a window, `geyop beheng` (clothes + foot) is shoes. There are 217 of these, so there is less to memorize.
 
 | Luyan | Meaning |
 |---|---|
@@ -92,7 +92,7 @@ Two words make a new one. The first is the core and the second describes it: `je
 | `ka kang yan di kup ya tem ceng` | Who wrote this message? |
 | `sa kit di kup ya tem ceng` | The AI wrote it. (`kit` is a pronoun for AIs) |
 
-The [web page](https://lagom777.github.io/luyan/en/) has 86 examples with word-by-word meanings.
+The [web page](https://lagom777.github.io/luyan/en/) has 86 examples with word-by-word meanings, and a dictionary you can search.
 
 ## The script
 
@@ -147,7 +147,7 @@ bin/luyan "sa mel di meng ya gewat gon la cut"
 | File | What it is |
 |---|---|
 | [`GRAMMAR.md`](GRAMMAR.md) | The full grammar and the rules for making words (in Korean) |
-| [`lexicon.tsv`](lexicon.tsv), [`compounds.tsv`](compounds.tsv) | 400 words and 208 pairings of them, with Korean and English meanings |
+| [`lexicon.tsv`](lexicon.tsv), [`compounds.tsv`](compounds.tsv) | 400 words and 217 pairings of them, with Korean and English meanings |
 | [`examples.tsv`](examples.tsv), [`texts.tsv`](texts.tsv) | Examples in Luyan, Korean and English, and the texts used for comparison |
 | [`llms.txt`](llms.txt), [`ai-test.tsv`](ai-test.tsv) | The manual to give to an AI, and the test of AIs that had read only that |
 | [`루얀.ttf`](루얀.ttf) | The font |

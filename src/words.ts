@@ -80,7 +80,7 @@ export const PARTICLES: Particle[] = [
 
   // ㅍ·ㅂ: 잇기. w: 절. ㅁ: 부정과 닫기.
   make('pa', 'and', '[그리고]', '그리고, ~와', 'and'),
-  make('pe', 'but', '[그러나]', '그러나', 'but'),
+  make('pe', 'but', '[그러나]', '그러나, 하지만, 그런데', 'but'),
   make('bi', 'or', '[또는]', '또는', 'or'),
   make('bo', 'conj', '[만약]', '만약 ~면', 'if'),
   make('pu', 'conj', '[때문]', '~ 때문에', 'because'),
