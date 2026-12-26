@@ -76,7 +76,7 @@ sa        mel  di      meng  ya     gewat
 
 The order is `opening + subject + tense + predicate + ya object`. The opening (`sa`) says what kind of sentence it is and how you know; the tense word (`di`) says when, and starts the predicate. Modifiers come after what they modify (`gewat gon` is “big fruit”), and words never change their form.
 
-The 116 most common words are one syllable. The rest are two, and the first syllable, the **head**, tells you the class: in `gewat` (fruit), `ge` means a thing; in `bahol` (rain), `ba` means nature.
+The 115 most common words are one syllable. The rest are two, and the first syllable, the **head**, tells you the class: in `gewat` (fruit), `ge` means a thing; in `bahol` (rain), `ba` means nature.
 
 Two words make a new one. The first is the core and the second describes it: `jen bayap` (time + flower) is spring, `gejet banin` (door + light) is a window, `geyop beheng` (clothes + foot) is shoes. There are 1026 of these, so there is less to memorize.
 
@@ -88,7 +88,7 @@ Two words make a new one. The first is the core and the second describes it: `je
 | `gi ta dim nabil` | Please speak slowly. |
 | `go ta gucal ya jugel ceng` | Delete this file. (a command to an AI) |
 | `ku ta meng no budil` | Let’s all eat together. |
-| `sa bo dun ta tuk mu mel tu dit` | If you come, I will be happy. |
+| `sa bo dun ta tuk mu mel tu jehit` | If you come, I will be happy. |
 | `ka kang yan di kup ya tem ceng` | Who wrote this message? |
 | `sa kit di kup ya tem ceng` | The AI wrote it. (`kit` is a pronoun for AIs) |
 
@@ -128,7 +128,7 @@ bin/luyan "sa mel di meng ya gewat gon la denen"
 |---|---|---|---|---|---|---|
 | Universal Declaration of Human Rights, Article 1 | 89 | 149 | 107 | 121 | 139 | 171 |
 | The fable “The North Wind and the Sun” | 319 | 300 | | | | |
-| 96 example sentences | 2193 | 1957 | | | | |
+| 96 example sentences | 2199 | 1957 | | | | |
 
 | One thing misheard in the examples | …and it still passes for a sentence |
 |---|---|
@@ -136,7 +136,7 @@ bin/luyan "sa mel di meng ya gewat gon la denen"
 | also sounds that blur in noise (p/t/k, a/e …) | 6% |
 | any sound at all | 14% |
 | a final sound missed | 4% |
-| a whole syllable missed | 46% |
+| a whole syllable missed | 45% |
 
 - Formal text is short, but short everyday sentences come out longer than in Korean (1.4 times the sounds in the “Everyday life” examples), mostly because every sentence also says how you know and when.
 - The Luyan translations were made by the people who made Luyan, so they may flatter it. All of these numbers are calculated. Nobody has spoken Luyan in real life yet.

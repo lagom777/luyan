@@ -190,7 +190,7 @@ export const ALSO = new Map(`옐 안녕하세요 안녕히 안전하다 safe
 곤 bigger biggest
 욧 smaller smallest
 뎁 worse worst
-딧 기쁨 행복 즐거움 joy
+제힛 기쁨 행복 즐거움 joy
 제믹 슬픔
 제탁 분노 anger
 제훙 두려움 공포
