@@ -176,7 +176,7 @@
 힌 부둠	왕자, 공주	prince, princess
 캉 바롯	천사	angel
 캉 옝	낯선 사람, 처음 온 사람	stranger, newcomer
-캉 춧	주부, 살림꾼	homemaker
+캉 데넨	주부, 살림꾼	homemaker
 캉 자릭 롤	천재	genius
 부옌 뎁	악마, 마귀	devil, demon
 # ── 사람이 하는 일 (사람 + 일)
@@ -209,12 +209,12 @@
 캉 주윳	기술자, 정비사	engineer, mechanic
 부줍 게숭 텍	선장	captain (of a ship)
 # ── 집과 방
-춧 멩	식당	restaurant
-춧 제핍	병원	hospital
-춧 게콘	도서관	library
-춧 립	은행	bank
-춧 펫	호텔, 숙소	hotel
-춧 녹	공장	factory
+데넨 멩	식당	restaurant
+데넨 제핍	병원	hospital
+데넨 게콘	도서관	library
+데넨 립	은행	bank
+데넨 펫	호텔, 숙소	hotel
+데넨 녹	공장	factory
 데켈 펫	침실	bedroom
 데켈 가붐	부엌	kitchen
 데켈 텍	화장실, 욕실	bathroom, restroom, toilet
@@ -228,31 +228,31 @@
 데빅 게룬	빵집	bakery
 데빅 게콘	서점, 책방	bookstore
 돔 데빅	시장	market
-폴 춧	지붕	roof
+폴 데넨	지붕	roof
 폴 데켈	천장	ceiling
 찹 데켈	바닥	floor (of a room)
-바칼 춧	마당, 정원, 뜰	yard, garden
+바칼 데넨	마당, 정원, 뜰	yard, garden
 데켈 부겡	거실	living room
-게젯 춧	대문, 현관	front door
+게젯 데넨	대문, 현관	front door
 게젯 링	입구	entrance
 게젯 데룹	출구	exit
-춧 데톰	아파트	apartment
-춧 부옌	교회, 절, 성당	church, temple
-춧 젠 나붑	박물관	museum
-춧 주궁	미술관	art museum, gallery
-춧 주궁 가삽	영화관, 극장	movie theater, cinema
-춧 팁	우체국	post office
-춧 부킥	경찰서	police station
-춧 바젱	소방서	fire station
-춧 데뭉	시청	city hall
-춧 주웩	법원	court
-춧 가쿨	목욕탕, 사우나	bathhouse, sauna
-춧 가삽 베뭅	체육관, 헬스장	gym
-춧 구렝	감옥, 교도소	prison, jail
-춧 툴	탑	tower
-춧 바넥	성 (돌로 쌓은)	castle
-춧 부둠	궁전, 궁	palace
-춧 바팅	둥지	nest
+데넨 데톰	아파트	apartment
+데넨 부옌	교회, 절, 성당	church, temple
+데넨 젠 나붑	박물관	museum
+데넨 주궁	미술관	art museum, gallery
+데넨 주궁 가삽	영화관, 극장	movie theater, cinema
+데넨 팁	우체국	post office
+데넨 부킥	경찰서	police station
+데넨 바젱	소방서	fire station
+데넨 데뭉	시청	city hall
+데넨 주웩	법원	court
+데넨 가쿨	목욕탕, 사우나	bathhouse, sauna
+데넨 가삽 베뭅	체육관, 헬스장	gym
+데넨 구렝	감옥, 교도소	prison, jail
+데넨 툴	탑	tower
+데넨 바넥	성 (돌로 쌓은)	castle
+데넨 부둠	궁전, 궁	palace
+데넨 바팅	둥지	nest
 데빅 멩	마트, 슈퍼마켓	supermarket, grocery store
 데빅 제렝	편의점	convenience store
 데빅 곤	백화점	department store
@@ -270,7 +270,7 @@
 돔 가헨	역, 정류장	station, stop
 돔 게숭	주차장	parking lot
 돔 가줍	공항	airport
-돔 춧	주소	address
+돔 데넨	주소	address
 바칼 바림	섬	island
 바텟 바칼	지구	the Earth
 주궁 돔	지도	map
@@ -369,9 +369,9 @@
 게욥 쿤	정장, 양복	suit
 게욥 베솝 쿤	넥타이	necktie
 게욥 베헹 훅	장화, 부츠	boots
-게욥 베헹 춧	슬리퍼, 실내화	slippers
+게욥 베헹 데넨	슬리퍼, 실내화	slippers
 # ── 살림
-틴 춧	가구	furniture
+틴 데넨	가구	furniture
 틴 가욜 나밈	소파	sofa, couch
 게닥 게욥	옷장	wardrobe, closet
 게닥 게콘	책장, 책꽂이	bookcase, shelf
@@ -842,7 +842,7 @@
 녹 주옌	숨기다	hide
 켄 굿	늘리다, 늘다	increase
 켄 누셍	줄이다, 줄다	reduce, decrease
-쿤 춧	집안일	housework
+쿤 데넨	집안일	housework
 가톳 헴	전쟁	war
 윱 펫	졸린	sleepy
 윱 촉	보고 싶다, 그리워하다, 그립다	miss, long to see
@@ -904,7 +904,7 @@
 구렝 베탄	껴안다, 포옹하다	hug
 구렝 주겔	접다	fold
 녹 나직 텍	말리다	dry (something wet)
-가콥 춧	무너지다	collapse
+가콥 데넨	무너지다	collapse
 # ── 오고 가기
 툭 링	들어오다	come in
 툭 데룹	나오다	come out
@@ -923,7 +923,7 @@
 가콥 텍	가라앉다, 물에 빠지다	sink
 닉 가헨	내리다 (탈것에서)	get off
 켄 게숭	갈아타다	transfer, change trains
-켄 춧	이사하다	move house
+켄 데넨	이사하다	move house
 롭 완	머무르다, 머물다, 묵다	stay, remain
 구칫 게홋	줄 서다	stand in line, queue
 # ── 말하고 생각하기
@@ -981,7 +981,7 @@
 켄 바넥 텍	얼다	freeze
 켄 게욥	갈아입다	change clothes
 녹 옝	발명하다	invent
-녹 춧	짓다, 건설하다	build
+녹 데넨	짓다, 건설하다	build
 녹 가퉁	세우다	set up, make stand
 녹 나촐	채우다	fill
 녹 나직	비우다	make empty

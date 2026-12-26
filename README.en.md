@@ -76,7 +76,7 @@ sa        mel  di      meng  ya     gewat
 
 The order is `opening + subject + tense + predicate + ya object`. The opening (`sa`) says what kind of sentence it is and how you know; the tense word (`di`) says when, and starts the predicate. Modifiers come after what they modify (`gewat gon` is “big fruit”), and words never change their form.
 
-The 117 most common words are one syllable. The rest are two, and the first syllable, the **head**, tells you the class: in `gewat` (fruit), `ge` means a thing; in `bahol` (rain), `ba` means nature.
+The 116 most common words are one syllable. The rest are two, and the first syllable, the **head**, tells you the class: in `gewat` (fruit), `ge` means a thing; in `bahol` (rain), `ba` means nature.
 
 Two words make a new one. The first is the core and the second describes it: `jen bayap` (time + flower) is spring, `gejet banin` (door + light) is a window, `geyop beheng` (clothes + foot) is shoes. There are 1026 of these, so there is less to memorize.
 
@@ -117,7 +117,7 @@ Say `c` as in “ch”, and a e i o u as in “ah eh ee oh oo”. Grammar words 
 ```bash
 git clone https://github.com/lagom777/luyan
 cd luyan
-bin/luyan "sa mel di meng ya gewat gon la cut"
+bin/luyan "sa mel di meng ya gewat gon la denen"
 ```
 
 ## Is it the most efficient language?
@@ -128,7 +128,7 @@ bin/luyan "sa mel di meng ya gewat gon la cut"
 |---|---|---|---|---|---|---|
 | Universal Declaration of Human Rights, Article 1 | 89 | 149 | 107 | 121 | 139 | 171 |
 | The fable “The North Wind and the Sun” | 319 | 300 | | | | |
-| 96 example sentences | 2187 | 1957 | | | | |
+| 96 example sentences | 2193 | 1957 | | | | |
 
 | One thing misheard in the examples | …and it still passes for a sentence |
 |---|---|
