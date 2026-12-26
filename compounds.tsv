@@ -70,12 +70,12 @@
 # ── 하루와 한 주 (요일은 월요일이 1)
 펭 각	아침	morning
 펭 링	낮	daytime
-펭 닉	저녁	evening
+펭 두솝	저녁	evening
 펭 쳉	오늘	today
 펭 필	날마다, 매일	every day
 펭 가닙	쉬는 날, 휴일	day off, holiday
 펭 가록	생일	birthday
-두릭 닉	주말	weekend
+두릭 두솝	주말	weekend
 두릭 풋	지난주	last week
 두릭 헬	다음 주	next week
 두넬 핫	월요일	Monday
@@ -122,7 +122,7 @@
 젠 누얄	가끔, 때때로	sometimes
 젠 가닙	휴가, 방학	vacation
 누쿵 핫	첫째, 첫 번째	first (in order)
-누쿵 닉	마지막	last (in order)
+누쿵 두솝	마지막	last (in order)
 풋 융	방금, 아까	just now, a moment ago
 젠 욧	잠깐, 잠시, 순간	moment, for a moment
 젠 훅	오래, 오랫동안	for a long time
@@ -143,14 +143,14 @@
 캉 헴	국민, 시민	citizen
 캉 굼	나그네, 여행자	traveler
 캉 롱	학생	student
-캉 쿤	직원, 일꾼, 회사원	worker, employee
+캉 가킨	직원, 일꾼, 회사원	worker, employee
 캉 제핍	환자	patient
 캉 주눌	가수	singer
 캉 쿱	작가	writer
 캉 가붐	요리사	chef, cook (person)
 부줍 헴	대통령	president
-부줍 쿤	사장, 상사	boss
-부딜 쿤	회사	company
+부줍 가킨	사장, 상사	boss
+부딜 가킨	회사	company
 주윳 캉	로봇	robot
 툭 부펠	결혼하다; 결혼	marry; marriage
 부톰 부쿨	형, 오빠, 남동생	brother
@@ -190,7 +190,7 @@
 캉 바젱	소방관	firefighter
 캉 가톳	군인	soldier
 부딜 가톳	군대	army, military
-캉 쿤 헴	공무원	civil servant
+캉 가킨 헴	공무원	civil servant
 캉 주둠	변호사	lawyer
 캉 주웩	판사	judge
 캉 주퐁	기자	reporter, journalist
@@ -219,7 +219,7 @@
 데켈 가붐	부엌	kitchen
 데켈 텍	화장실, 욕실	bathroom, restroom, toilet
 데켈 롱	교실	classroom
-데켈 쿤	사무실	office
+데켈 가킨	사무실	office
 데켈 가삽	엘리베이터, 승강기	elevator
 굼 데톰	계단	stairs
 게젯 바닌	창문, 창	window
@@ -366,8 +366,8 @@
 바넥 베틱	귀걸이	earring
 네힐 베몽	화장품; 화장하다	makeup
 게욥 훅	원피스, 드레스	dress
-게욥 쿤	정장, 양복	suit
-게욥 베솝 쿤	넥타이	necktie
+게욥 가킨	정장, 양복	suit
+게욥 베솝 가킨	넥타이	necktie
 게욥 베헹 훅	장화, 부츠	boots
 게욥 베헹 데넨	슬리퍼, 실내화	slippers
 # ── 살림
@@ -451,7 +451,7 @@
 # ── 먹고 마실 것
 멩 각	아침밥	breakfast
 멩 링	점심, 점심밥	lunch
-멩 닉	저녁밥	dinner, supper
+멩 두솝	저녁밥	dinner, supper
 멩 텍	국, 수프, 찌개, 탕	soup, stew
 멩 훅	국수, 라면	noodles
 멩 욧	간식	snack
@@ -566,7 +566,7 @@
 바겝 바림	새우, 게	shrimp, crab
 바겝 바얍	나비	butterfly
 바겝 게힐	벌, 꿀벌	bee
-바겝 쿤	개미	ant
+바겝 가킨	개미	ant
 바겝 게홋	거미	spider
 바겝 베깁	모기	mosquito
 바겝 나맙	파리	fly (insect)
@@ -599,7 +599,7 @@
 바닌 바출	햇빛, 햇볕	sunlight, sunshine
 바닌 바촘	달빛	moonlight
 바출 각	해돋이	sunrise
-바출 닉	해넘이, 노을	sunset
+바출 두솝	해넘이, 노을	sunset
 바촘 게웽	보름달	full moon
 바텟 가콥	별똥별, 유성	shooting star, meteor
 네힐 바롯	무지개	rainbow
@@ -715,8 +715,8 @@
 눙 립	값, 가격; 가치	price; value
 눙 게넵	전화번호	phone number
 립 넴	공짜, 무료	free of charge
-립 쿤	월급	salary, pay
-쿤 롱	숙제	homework
+립 가킨	월급	salary, pay
+가킨 롱	숙제	homework
 킹 델	과학	science
 젝 템	제목	title
 주벱 나붑	옛날이야기, 전설	old tale, legend
@@ -732,7 +732,7 @@
 게홋 젝	목록, 명단	list
 템 구텝	기록	record, log
 픽 팜	사실	fact
-돗 싯	증거, 근거	evidence, grounds
+돗 자윤	증거, 근거	evidence, grounds
 랏 민	프롬프트	prompt (for an AI)
 데핑 팍	차이	difference
 주힛 캉	관계	relationship
@@ -755,7 +755,7 @@
 게콘 쿱	공책, 노트	notebook
 게콘 주칸	사전	dictionary
 각 데캅	입학하다	enter a school
-닉 데캅	졸업하다	graduate
+두솝 데캅	졸업하다	graduate
 구존 졸 롱	합격하다	pass an exam
 킹 눙	수학	mathematics, math
 킹 젠 풋	역사	history
@@ -803,19 +803,19 @@
 펭 가논	장례식	funeral
 겜 바폽	등산하다	hike
 # ── 나라와 일
-쿤 헴	정치; 다스리다	politics; govern
+가킨 헴	정치; 다스리다	politics; govern
 구숫 부줍	투표하다; 선거	vote; election
 주둠 캉	인권	human rights
 구맙 헴	세금	tax
-쿤 립	사업, 장사	business
+가킨 립	사업, 장사	business
 자벰 주겔	계약, 계약서	contract
 자얄 주겔	신청하다; 신청서	apply; application
 눙 립 누셍	할인	discount
 봅 주웩	범죄	crime
-쿤 힙	책임, 의무	responsibility, duty
-싯 부옌	종교	religion
+가킨 힙	책임, 의무	responsibility, duty
+자윤 부옌	종교	religion
 자얄 부옌	기도하다, 빌다	pray; prayer
-부딜 쿤 헴	정부	government
+부딜 가킨 헴	정부	government
 틴 뎁	사고, 나쁜 일	accident, bad thing
 # ── 하는 일
 녹 롱	가르치다; 교육	teach; education
@@ -827,7 +827,7 @@
 겜 링	들어가다	go in, enter
 겜 데룹	나가다	go out, exit
 겜 각	떠나다, 출발하다	leave, depart
-겜 닉	도착하다	arrive
+겜 두솝	도착하다	arrive
 겜 데랄	여행하다; 여행, 관광	travel; trip, tour
 툭 콤	돌아오다	come back, return
 툭 긱	가져오다	bring
@@ -842,7 +842,7 @@
 녹 주옌	숨기다	hide
 켄 굿	늘리다, 늘다	increase
 켄 누셍	줄이다, 줄다	reduce, decrease
-쿤 데넨	집안일	housework
+가킨 데넨	집안일	housework
 가톳 헴	전쟁	war
 윱 펫	졸린	sleepy
 윱 촉	보고 싶다, 그리워하다, 그립다	miss, long to see
@@ -893,7 +893,7 @@
 가붐 바젱	굽다	grill, roast, bake
 가붐 게몰	볶다, 튀기다	fry
 가붐 텍	끓이다, 삶다	boil
-쿤 바칼	농사짓다	farm (the land)
+가킨 바칼	농사짓다	farm (the land)
 긱 바줏	낚시하다	go fishing
 긱 바힉	사냥하다	hunt
 긱 주옌	훔치다	steal
@@ -921,7 +921,7 @@
 가펙 데랄	도망가다, 달아나다	run away, escape
 가왈 텍	뜨다 (물에)	float
 가콥 텍	가라앉다, 물에 빠지다	sink
-닉 가헨	내리다 (탈것에서)	get off
+두솝 가헨	내리다 (탈것에서)	get off
 켄 게숭	갈아타다	transfer, change trains
 켄 데넨	이사하다	move house
 롭 완	머무르다, 머물다, 묵다	stay, remain
@@ -990,13 +990,13 @@
 녹 힌	낳다	give birth
 녹 톤	사귀다	make friends
 녹 셉	습관	habit
-닉 윌	헤어지다	break up
-닉 부펠	이혼하다	divorce
-닉 가톳	화해하다	make peace, make up
-닉 핌	성공하다; 성공	succeed; success
-닉 뎁	실패하다; 실패	fail; failure
-닉 윱	목표, 목적	goal, purpose
-쿤 나룬	노력하다, 애쓰다	make an effort, try hard
+두솝 윌	헤어지다	break up
+두솝 부펠	이혼하다	divorce
+두솝 가톳	화해하다	make peace, make up
+두솝 핌	성공하다; 성공	succeed; success
+두솝 뎁	실패하다; 실패	fail; failure
+두솝 윱	목표, 목적	goal, purpose
+가킨 나룬	노력하다, 애쓰다	make an effort, try hard
 졸 나헷	도전하다	take on a challenge
 가틱 윱	포기하다	give up
 각 가톳	공격하다	attack
@@ -1023,11 +1023,12 @@
 윌 톤	우정	friendship
 주릴 베윰	성격	personality, character
 딤 팜	솔직한, 솔직하다	honest, frank
-콧 쿤	부지런한	hardworking, diligent
-제솝 쿤	게으른	lazy
+콧 가킨	부지런한	hardworking, diligent
+제솝 가킨	게으른	lazy
 나켁 베윰	차가운 마음, 잔인한	cold-hearted, cruel
 나멘 욧	귀여운	cute
 곤 젝	유명한	famous
+곤 웍	중요한	important
 단 콧	인기 있는	popular
 킹 훅	익숙한	familiar
 칙 구닥	공평한	fair, equal
@@ -1049,7 +1050,7 @@
 마 뎅	필요 없다	not needed
 마 누웟	부족하다, 모자라다	not enough, lack
 마 겟	확실하다, 물론	certain, of course
-마 싯	의심하다	doubt
+마 자윤	의심하다	doubt
 마 훔	거절하다	refuse, decline
 마 긱	놓치다	miss (not catch)
 마 구존	지다 (겨루기에서)	lose (a game)

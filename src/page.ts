@@ -123,7 +123,7 @@ export const ALSO = new Map(`옐 안녕하세요 안녕히 안전하다 safe
 제헵 재밌다 재미
 제솝 싫다 미움
 봅 틀리다 틀린 false
-닉 끝나다
+두솝 끝나다
 굼 street
 주눌 sing sang singing
 가낫 smile smiled
@@ -203,7 +203,7 @@ export const ALSO = new Map(`옐 안녕하세요 안녕히 안전하다 safe
 나딘 자유 freedom
 나삼 위험
 나폿 가늘다
-싯 믿음
+자윤 믿음
 두곡 전혀`.split('\n').map((x) => [x.split(' ')[0], x.split(' ').slice(1)]))
 
 // Describing words are listed as they stand before a noun, and looked up in the dictionary form too:

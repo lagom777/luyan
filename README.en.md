@@ -10,7 +10,7 @@ An AI was asked to make a language that is good for talking to AI, and this is w
 
 ![Three sentences in the Luyan script: Delete this file. / The AI wrote this message. / I think the AI is wrong. Please check again.](그림/sentence.en.svg)
 
-Its script and its words are borrowed from no other language. Its name, `lu yan`, is Luyan for **“how?”**. This repository holds all of it: the script and a font, the grammar, a dictionary of 438 words, examples, a manual to give to an AI, and a sentence analyzer.
+Its script and its words are borrowed from no other language. Its name, `lu yan`, is Luyan for **“how?”**. This repository holds all of it: the script and a font, the grammar, a dictionary of 437 words, examples, a manual to give to an AI, and a sentence analyzer.
 
 ## Why it is good for talking to AI
 
@@ -76,9 +76,9 @@ sa        mel  di      meng  ya     gewat
 
 The order is `opening + subject + tense + predicate + ya object`. The opening (`sa`) says what kind of sentence it is and how you know; the tense word (`di`) says when, and starts the predicate. Modifiers come after what they modify (`gewat gon` is “big fruit”), and words never change their form.
 
-The 115 most common words are one syllable. The rest are two, and the first syllable, the **head**, tells you the class: in `gewat` (fruit), `ge` means a thing; in `bahol` (rain), `ba` means nature.
+The 111 most common words are one syllable. The rest are two, and the first syllable, the **head**, tells you the class: in `gewat` (fruit), `ge` means a thing; in `bahol` (rain), `ba` means nature.
 
-Two words make a new one. The first is the core and the second describes it: `jen bayap` (time + flower) is spring, `gejet banin` (door + light) is a window, `geyop beheng` (clothes + foot) is shoes. There are 1026 of these, so there is less to memorize.
+Two words make a new one. The first is the core and the second describes it: `jen bayap` (time + flower) is spring, `gejet banin` (door + light) is a window, `geyop beheng` (clothes + foot) is shoes. There are 1027 of these, so there is less to memorize.
 
 | Luyan | Meaning |
 |---|---|
@@ -127,13 +127,13 @@ bin/luyan "sa mel di meng ya gewat gon la denen"
 | Number of sounds | Luyan | Korean | Mandarin | English | Spanish | Japanese |
 |---|---|---|---|---|---|---|
 | Universal Declaration of Human Rights, Article 1 | 89 | 149 | 107 | 121 | 139 | 171 |
-| The fable “The North Wind and the Sun” | 319 | 300 | | | | |
-| 96 example sentences | 2199 | 1957 | | | | |
+| The fable “The North Wind and the Sun” | 321 | 300 | | | | |
+| 96 example sentences | 2208 | 1957 | | | | |
 
 | One thing misheard in the examples | …and it still passes for a sentence |
 |---|---|
 | a similar sound (p/b, e/i, final n/m …) | **0%** |
-| also sounds that blur in noise (p/t/k, a/e …) | 6% |
+| also sounds that blur in noise (p/t/k, a/e …) | 5% |
 | any sound at all | 14% |
 | a final sound missed | 4% |
 | a whole syllable missed | 45% |
@@ -147,7 +147,7 @@ bin/luyan "sa mel di meng ya gewat gon la denen"
 | File | What it is |
 |---|---|
 | [`GRAMMAR.md`](GRAMMAR.md) | The full grammar and the rules for making words (in Korean) |
-| [`lexicon.tsv`](lexicon.tsv), [`compounds.tsv`](compounds.tsv) | 438 words and 1026 pairings of them, with Korean and English meanings |
+| [`lexicon.tsv`](lexicon.tsv), [`compounds.tsv`](compounds.tsv) | 437 words and 1027 pairings of them, with Korean and English meanings |
 | [`examples.tsv`](examples.tsv), [`texts.tsv`](texts.tsv) | Examples in Luyan, Korean and English, and the texts used for comparison |
 | [`llms.txt`](llms.txt), [`ai-test.tsv`](ai-test.tsv) | The manual to give to an AI, and the test of AIs that had read only that |
 | [`루얀.ttf`](루얀.ttf) | The font |

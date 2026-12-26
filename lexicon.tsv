@@ -181,6 +181,7 @@
 두넬	요일	때	day of the week, weekday
 두쳄	이른, 일찍	때	early
 두왁	갑자기	때	suddenly
+두솝	끝내다; 끝	때	finish, end
 # ── 물건
 틴	것, 물건	물건	thing
 립	돈	물건	money
@@ -265,7 +266,7 @@
 훌	느끼다; 느낌, 기분, 감정	앎	feel; feeling, mood, emotion
 윅	부르다, 전화하다	앎	call
 벤	보여 주다	앎	show
-싯	믿다	앎	believe, trust
+자윤	믿다	앎	believe, trust
 팜	참, 맞다, 진짜, 정말; 진실	앎	true, correct, real, really; truth
 봅	틀림, 오류	앎	wrong; error
 겟	아마, 혹시	앎	maybe, perhaps
@@ -294,7 +295,7 @@
 툭	오다, 되다	움직임	come, become
 펫	자다; 잠	움직임	sleep
 옙	살다; 삶, 생활	움직임	live; life, alive
-쿤	일하다; 일, 직업	움직임	work; job
+가킨	일하다; 일, 직업	움직임	work; job
 가젬	마시다; 마실 것, 음료, 음료수	움직임	drink; beverage
 가논	죽다; 죽음	움직임	die; death, dead
 가윙	놀다; 놀이, 게임	움직임	play; game
@@ -328,7 +329,6 @@
 빙	사용하다, 쓰다	다룸	use
 멥	돕다; 도움	다룸	help
 각	시작하다; 처음	다룸	begin, start
-닉	끝내다; 끝	다룸	finish, end
 롭	계속하다	다룸	continue
 솟	찾아내다, 만나다, 발견하다	다룸	find, meet, discover
 팁	보내다	다룸	send
@@ -411,7 +411,6 @@
 옝	새로운	성질	new
 칙	같은; 같다	성질	same
 팍	다른	성질	other, different
-왑	중요한	성질	important
 나옘	적은	성질	few, little
 나콥	짧은	성질	short
 나붑	오래된, 늙은, 옛	성질	old

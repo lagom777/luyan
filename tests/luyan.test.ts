@@ -188,7 +188,7 @@ test('structure: roles, clauses, gaps and embedded utterances are explicit', () 
   assert.deepEqual(s.predicate.complements.map((c: any) => c.role), ['목적어', '~에, ~에서 (장소·때)'])
 
   assert.equal(one(T('sa 사람 we di 오다 ta 선생님 나')).subject.relative.gap, '주어')
-  assert.equal(one(T('sa 책 we 나 di 읽다 ta 중요한')).subject.relative.gap, '목적어')
+  assert.equal(one(T('sa 책 we 나 di 읽다 ta 큰 뜻')).subject.relative.gap, '목적어')
   assert.equal(one(T('sa 사람 we 나 di 주다 ya 책 le 그이 ta 친구 나')).subject.relative.gap, '대명사')
 
   const nested = one(T('ci 그이 di 말하다 wa co 화면 ta 부수다'))

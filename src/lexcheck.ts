@@ -36,9 +36,9 @@ export const confusable = (a: Syl[], b: Syl[], t: Table) => {
 // How far apart two words sound: 1 for every sound that differs, half for sounds that merge easily.
 export const distance = (a: Syl[], b: Syl[]) => differences(a, b)?.reduce((n, d) => n + (isIn(NOISY, d) ? 0.5 : 1), 0) ?? Infinity
 
-// Syllables no root may use: rude in Korean, English, Hindi (cut) or Vietnamese (dit), or so loaded in Korean (못, 잘, 준, 할, 십 …)
+// Syllables no root may use: rude in Korean, English, Hindi (cut), Vietnamese (dit) or Arabic (nik), or so loaded in Korean (못, 잘, 준, 할, 십 …)
 // that a Korean listener would hear the Korean word first.
-export const BANNED = new Set('jot nom dik dit kok kum tit suk cut jap wop mot jal got jom mak jun jul hal han bol bon gal gan sip bek man dul set net'.split(' '))
+export const BANNED = new Set('jot nom dik dit kok kum kun tit sit suk cut nik jap wop wap mot jal got jom mak jun jul hal han bol bon gal gan sip bek man dul set net'.split(' '))
 // Everyday one-syllable Korean words.
 const COMMON = `반 발 밤 밥 방 밧 판 팔 팟 달 담 답 당 탑 탕 탓 간 갓 감 갑 강 칼 칸 잔 잣 잘 잠 장 참 창 산 살 삼 삽 상 학 한 할 함 막 만 맛 말 맘 망 날 남 낫 난 약 양 왕
 벨 펜 셈 셋 넷 젤 옛 웬 쳇 빈 빗 핀 팀 긴 길 김 깃 짐 집 짓 징 질 진 친 칠 침 칩 칫 식 신 실 심 십 힘 힝 밀 님
@@ -126,8 +126,8 @@ function hash(s: string): number {
 
 // Free forms for a new root — the head of its field and a closed syllable — that keep the rules.
 // Best first: syllables no other root ends in, then the farthest from the roots of the field.
-// Deterministic, so the same vocabulary always gets the same forms. (One-syllable forms are as
-// good as used up: 115 of the 124 or so that can exist without a confusable pair.)
+// Deterministic, so the same vocabulary always gets the same forms. (One-syllable forms are
+// used up: 111 roots have one, and no other form passes the rules.)
 export function candidates(field: string, ko: string, entries: Entry[]): { syls: Syl[]; h: string; w: string; gap: number }[] {
   if (!HEADS[field]) return []
   const head = syllabify(HEADS[field])![0]
