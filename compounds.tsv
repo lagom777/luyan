@@ -1,6 +1,6 @@
 # 루얀 겹말 — 뜻말을 묶어 만든 굳은 말. 겹말(한글 읽기) / 뜻 / 영어 뜻
 # 앞말이 뼈대, 뒷말이 꾸밈이다: 사람 + 배우다 = 배우는 사람 = 학생. 문법으로는 그냥 꾸밈받는 말 + 꾸밈말이다.
-# 묻는 말과 대답 몇 개는 문법말로 시작한다: 워 얀, 루 얀, 사 타, 사 타 마, 마 완, 마 킹.
+# 문법말로 시작하는 것도 있다: 워 얀(왜), 사 타(응), 마 완(없다). 마로 시작하면 "안, 못"이다.
 겹말	뜻	영어
 # ── 묻고 가리키기
 캉 얀	누구	who
@@ -15,6 +15,21 @@
 캉 넴	아무도	no one, nobody
 틴 필	모든 것	everything
 틴 넴	아무것도	nothing
+캉 핫	누군가	someone, somebody
+틴 핫	무언가, 뭔가	something
+돔 핫	어딘가	somewhere
+펭 핫	언젠가, 어느 날	someday, one day
+젠 홉	그때; 그러면, 그럼	then
+돔 필	어디나, 곳곳	everywhere
+필 핫	각각, 하나하나	each
+주딥 얀	어떤, 무슨	what kind of
+굼 쳉	이쪽	this way
+굼 홉	저쪽, 그쪽	that way
+루 쳉	이렇게	like this
+루 홉	그렇게, 저렇게	like that, so
+워 홉	그래서, 그러니까	so, therefore
+노 누굽	함께, 같이	together
+니 필	가장, 제일	most
 # ── 대답하기, 세기
 사 타	응, 네	yes
 사 타 마	아니, 아니요	no
@@ -22,6 +37,36 @@
 마 킹	모르다	not know
 핫 넴	열, 십 (10)	ten
 핫 넴 넴	백 (100)	hundred
+봉 넴	스물, 이십 (20)	twenty
+툼 넴	서른, 삼십 (30)	thirty
+율 넴	마흔, 사십 (40)	forty
+빕 넴	쉰, 오십 (50)	fifty
+첼 넴	예순, 육십 (60)	sixty
+좁 넴	일흔, 칠십 (70)	seventy
+룩 넴	여든, 팔십 (80)	eighty
+싱 넴	아흔, 구십 (90)	ninety
+핫 넴 누깅	만 (10000)	ten thousand
+핫 넴 넴 누틸	억 (100000000)	hundred million
+누멕 핫	한 번	once
+누멕 봉	두 번	twice
+틴 봉 칙	쌍, 짝, 켤레	pair
+누얄 팍	나머지	the rest
+눙 데핑	평균	average
+# ── 크기와 양 (수 + 어떠한가)
+눙 곤	크기	size
+눙 훅	길이	length
+눙 툴	높이	height
+눙 나항	넓이, 너비	width, area
+눙 나롬	깊이	depth
+눙 나눅	무게	weight
+눙 나핑	속도, 빠르기	speed
+눙 나쿳	온도	temperature
+눙 단	양, 분량	amount, quantity
+눙 데랄	거리 (떨어진 길이)	distance
+눙 툴 베뭅	키, 신장	height (of a person)
+눙 나눅 베뭅	몸무게, 체중	body weight
+누욘 누깅	킬로미터 (km)	kilometer (km)
+누벰 누깅	킬로그램, 킬로 (kg)	kilogram, kilo (kg)
 # ── 하루와 한 주 (요일은 월요일이 1)
 펭 각	아침	morning
 펭 링	낮	daytime
@@ -40,6 +85,18 @@
 두넬 빕	금요일	Friday
 두넬 첼	토요일	Saturday
 두넬 좁	일요일	Sunday
+펭 두쳄	새벽	dawn, early morning
+펭 누랑	정오, 한낮	noon, midday
+펭 누랑 풋	오전	before noon, morning (AM)
+펭 누랑 헬	오후	afternoon (PM)
+두캇 링	한밤중, 자정	midnight
+두캇 쳉	오늘 밤	tonight
+두캇 두항	어젯밤	last night
+둡 헬	모레	the day after tomorrow
+두항 풋	그저께	the day before yesterday
+펭 융	요즘, 요새, 최근	these days, recently
+두릭 쳉	이번 주	this week
+두릭 필	매주	every week
 # ── 한 해
 젠 바얍	봄	spring (season)
 젠 나쿳	여름	summer
@@ -48,45 +105,109 @@
 젠 낭	계절, 철	season
 바촘 풋	지난달	last month
 바촘 헬	다음 달	next month
-낭 옝	새해	new year
+낭 옝	새해, 설날	new year
 낭 쳉	올해	this year
 낭 풋	작년	last year
 낭 헬	내년	next year
+바촘 쳉	이번 달	this month
+바촘 필	매달	every month
+낭 필	매년, 해마다	every year
+낭 핫 넴 넴	세기, 백 년	century
 # ── 때와 차례
 젠 풋	과거	the past
 젠 헬	미래	the future
 젠 나붑	옛날	long ago
-젠 데킨	곧	soon
+젠 데킨	곧, 금방	soon
 젠 단	자주	often
-젠 누얄	가끔	sometimes
+젠 누얄	가끔, 때때로	sometimes
 젠 가닙	휴가, 방학	vacation
 누쿵 핫	첫째, 첫 번째	first (in order)
 누쿵 닉	마지막	last (in order)
+풋 융	방금, 아까	just now, a moment ago
+젠 욧	잠깐, 잠시, 순간	moment, for a moment
+젠 훅	오래, 오랫동안	for a long time
+젠 필	영원히, 언제나	forever, all the time
+젠 핌	기회	chance, opportunity
 # ── 사람
 힌 욧	아기	baby
-힌 부쿨	아들, 남자아이	son, boy
-힌 부얌	딸, 여자아이	daughter, girl
+힌 부쿨	아들, 남자아이, 소년	son, boy
+힌 부얌	딸, 여자아이, 소녀	daughter, girl
 힌 힌	손주, 손자, 손녀	grandchild
 부렘 부훈	할머니	grandmother, grandma
 부멧 부훈	할아버지	grandfather, grandpa
 부톰 부훈	삼촌, 이모, 고모	uncle, aunt
 힌 부톰	조카	nephew, niece
 캉 나붑	노인	old person
-캉 나벵	젊은이	young person
+캉 나벵	젊은이, 청년, 청소년	young person, teenager
 캉 데욘	이웃	neighbor
 캉 헴	국민, 시민	citizen
 캉 굼	나그네, 여행자	traveler
 캉 롱	학생	student
-캉 쿤	직원, 일꾼	worker, employee
+캉 쿤	직원, 일꾼, 회사원	worker, employee
 캉 제핍	환자	patient
 캉 주눌	가수	singer
 캉 쿱	작가	writer
 캉 가붐	요리사	chef, cook (person)
-부줍 헴	대통령, 임금	president, king, queen
+부줍 헴	대통령	president
 부줍 쿤	사장, 상사	boss
 부딜 쿤	회사	company
 주윳 캉	로봇	robot
-툭 부펠	결혼하다	marry
+툭 부펠	결혼하다; 결혼	marry; marriage
+부톰 부쿨	형, 오빠, 남동생	brother
+부톰 부얌	누나, 언니, 여동생	sister
+부톰 나벵	동생	younger brother, younger sister
+부톰 칙	쌍둥이	twins
+힌 부톰 부훈	사촌	cousin
+부딜 부펠	부부	married couple
+부훈 부펠	시부모, 장인, 장모	parents-in-law
+톤 윌	애인, 연인, 남자 친구, 여자 친구	boyfriend, girlfriend, lover
+부뭉 부쿨	아저씨	middle-aged man, mister
+부뭉 부얌	아주머니, 아줌마	middle-aged woman, lady
+캉 풋	선배	senior (at school or work)
+캉 헬	후배	junior (at school or work)
+캉 긱	주인, 임자	owner
+캉 멥	도우미, 조수, 비서	helper, assistant, secretary
+캉 부딜	회원, 구성원	member
+캉 빙	사용자	user
+캉 제솝	적, 원수	enemy
+캉 헴 팍	외국인	foreigner
+캉 델	인류	humanity, humankind
+부딜 캉	사회	society
+힌 부둠	왕자, 공주	prince, princess
+캉 바롯	천사	angel
+캉 옝	낯선 사람, 처음 온 사람	stranger, newcomer
+캉 춧	주부, 살림꾼	homemaker
+캉 자릭 롤	천재	genius
+부옌 뎁	악마, 마귀	devil, demon
+# ── 사람이 하는 일 (사람 + 일)
+캉 제촘	간호사	nurse
+캉 게윕	약사	pharmacist
+부북 곤	교수	professor
+캉 킹	학자, 전문가	scholar, expert
+캉 킹 델	과학자	scientist
+캉 게숭	운전사, 기사	driver
+캉 가줍	조종사	pilot
+캉 바젱	소방관	firefighter
+캉 가톳	군인	soldier
+부딜 가톳	군대	army, military
+캉 쿤 헴	공무원	civil servant
+캉 주둠	변호사	lawyer
+캉 주웩	판사	judge
+캉 주퐁	기자	reporter, journalist
+캉 주궁	화가	painter, artist
+캉 주벱	배우	actor, actress
+캉 가윙	선수	player (in sports), athlete
+부줍 부딜	팀장, 감독	team leader, coach
+캉 주푼	개발자, 프로그래머	developer, programmer
+캉 바칼	농부	farmer
+캉 바줏	어부	fisher, fisherman
+캉 바농	목수	carpenter
+캉 베윈	미용사, 이발사	hairdresser, barber
+캉 데빅	점원	shop assistant, clerk
+캉 구롬	상인, 장사꾼	merchant, seller
+캉 긱 주옌	도둑	thief
+캉 주윳	기술자, 정비사	engineer, mechanic
+부줍 게숭 텍	선장	captain (of a ship)
 # ── 집과 방
 춧 멩	식당	restaurant
 춧 제핍	병원	hospital
@@ -107,6 +228,41 @@
 데빅 게룬	빵집	bakery
 데빅 게콘	서점, 책방	bookstore
 돔 데빅	시장	market
+폴 춧	지붕	roof
+폴 데켈	천장	ceiling
+찹 데켈	바닥	floor (of a room)
+바칼 춧	마당, 정원, 뜰	yard, garden
+데켈 부겡	거실	living room
+게젯 춧	대문, 현관	front door
+게젯 링	입구	entrance
+게젯 데룹	출구	exit
+춧 데톰	아파트	apartment
+춧 부옌	교회, 절, 성당	church, temple
+춧 젠 나붑	박물관	museum
+춧 주궁	미술관	art museum, gallery
+춧 주궁 가삽	영화관, 극장	movie theater, cinema
+춧 팁	우체국	post office
+춧 부킥	경찰서	police station
+춧 바젱	소방서	fire station
+춧 데뭉	시청	city hall
+춧 주웩	법원	court
+춧 가쿨	목욕탕, 사우나	bathhouse, sauna
+춧 가삽 베뭅	체육관, 헬스장	gym
+춧 구렝	감옥, 교도소	prison, jail
+춧 툴	탑	tower
+춧 바넥	성 (돌로 쌓은)	castle
+춧 부둠	궁전, 궁	palace
+춧 바팅	둥지	nest
+데빅 멩	마트, 슈퍼마켓	supermarket, grocery store
+데빅 제렝	편의점	convenience store
+데빅 곤	백화점	department store
+데빅 게욥	옷가게	clothing store
+데빅 바얍	꽃집	flower shop
+데빅 게탐	술집	bar, pub
+데빅 베윈	미용실, 이발소	hair salon, barbershop
+데빅 가쿨	세탁소	laundry, dry cleaner
+데빅 게몰	주유소	gas station
+데켈 게숭	차고	garage
 # ── 곳
 돔 가록	고향	hometown
 돔 가윙	놀이터, 공원	playground, park
@@ -118,6 +274,32 @@
 바칼 바림	섬	island
 바텟 바칼	지구	the Earth
 주궁 돔	지도	map
+돔 데킨	근처	nearby
+데욘 필	둘레, 주위, 주변	surroundings, around
+데욘 팍	맞은편, 건너편	opposite side
+데욘 핫	한쪽	one side
+데욘 봉	양쪽	both sides
+굼 촉	방향	direction
+헴 팍	외국, 해외	foreign country, abroad
+게홋 헴	국경	border
+데뭉 부줍	수도 (나라의)	capital city
+데뭉 욧	마을, 동네	village, town
+돔 바칼	시골	countryside
+바칼 바눕	밭, 논, 농장	field, farm
+굼 게숭	도로, 찻길, 거리	road (for cars), street
+굼 게숭 나핑	고속도로	highway
+굼 욧	골목	alley
+굼 가렝	횡단보도, 건널목	crosswalk
+굼 바삿	다리 (건너는)	bridge
+굼 찹	터널, 지하도	tunnel
+굼 바폽	산길, 등산로	mountain trail
+바닌 굼	신호등	traffic light
+돔 바힉	동물원	zoo
+돔 가삽 베뭅	운동장	sports field
+돔 가삽 텍	수영장	swimming pool
+돔 게숭 텍	항구	harbor, port
+돔 가논	무덤, 묘지	grave, cemetery
+돔 바텟	우주	space, universe
 # ── 탈것
 게숭 훅	기차	train
 게숭 찹	지하철	subway
@@ -128,16 +310,24 @@
 게숭 텍	배 (물에 뜨는)	boat, ship
 게숭 가줍	비행기	airplane, plane
 바힉 가헨	말 (타는 짐승)	horse
+게숭 제핍	구급차	ambulance
+게숭 바젱	소방차	fire truck
+게숭 부킥	경찰차	police car
+게숭 베헹 주윳	오토바이	motorcycle
+게숭 바텟	우주선, 로켓	spaceship, rocket
+게웽 게숭	바퀴	wheel
+베윰 게숭	엔진	engine
+구룰 게숭	교통사고	car accident
 # ── 걸치는 것, 쓰는 것
-게욥 베헹	신발, 신	shoes
+게욥 베헹	신발, 신, 구두	shoes
 게욥 베닝	모자	hat
 게욥 베렛	장갑	gloves
 게핏 촉	안경	glasses
 게핏 바홀	우산	umbrella
 게핏 구콩	열쇠	key
 게핏 구펙	칼, 가위	knife, scissors
-게핏 멩	수저, 숟가락, 젓가락	spoon, chopsticks, fork
-게핏 쿱	펜, 연필	pen, pencil
+게핏 멩	수저, 숟가락, 젓가락, 포크	spoon, chopsticks, fork
+게핏 쿱	펜, 볼펜, 연필	pen, pencil
 게핏 바닌	등, 전등	lamp
 틴 가욜	의자	chair
 틴 펫	침대	bed
@@ -154,11 +344,115 @@
 주윳 게욥	세탁기	washing machine
 주윳 바항	에어컨	air conditioner
 게첸 구텝	배터리, 건전지	battery
+# ── 옷과 꾸미는 것
+게욥 폴	윗옷, 셔츠, 티셔츠	top, shirt, T-shirt
+게욥 찹	바지	pants, trousers
+게욥 찹 게웽	치마	skirt
+게욥 링	속옷	underwear
+게욥 데룹	외투, 코트, 재킷	coat, jacket
+게욥 나쿳	스웨터	sweater
+게욥 펫	잠옷	pajamas
+게욥 가삽 텍	수영복	swimsuit
+게욥 부딜	교복, 유니폼	uniform
+게욥 베헹 링	양말	socks
+게욥 베헹 가펙	운동화	sneakers
+게욥 베솝	목도리, 스카프	scarf
+게홋 베얏	허리띠, 벨트	belt
+게퐁 게욥	주머니	pocket
+게웽 게욥	단추	button (on clothes)
+게웽 베밈	반지	ring
+게홋 베솝	목걸이	necklace
+게홋 베탄	팔찌	bracelet
+바넥 베틱	귀걸이	earring
+네힐 베몽	화장품; 화장하다	makeup
+게욥 훅	원피스, 드레스	dress
+게욥 쿤	정장, 양복	suit
+게욥 베솝 쿤	넥타이	necktie
+게욥 베헹 훅	장화, 부츠	boots
+게욥 베헹 춧	슬리퍼, 실내화	slippers
+# ── 살림
+틴 춧	가구	furniture
+틴 가욜 나밈	소파	sofa, couch
+게닥 게욥	옷장	wardrobe, closet
+게닥 게콘	책장, 책꽂이	bookcase, shelf
+게닥 게렐	서랍	drawer
+게닥 구얏	쓰레기통	trash can
+게욥 틴 펫	이불, 담요	blanket
+틴 베닝 펫	베개	pillow
+게욥 게젯 바닌	커튼	curtain
+주톨 베몽	거울	mirror
+게욥 텍	수건	towel
+게윕 가쿨	비누, 세제	soap, detergent
+게윕 베윈	샴푸	shampoo
+게윕 베작	치약	toothpaste
+게핏 베작	칫솔	toothbrush
+게핏 베윈	빗	comb, hairbrush
+주겔 가쿨	휴지, 화장지	tissue, toilet paper
+게핏 가쿨	빗자루, 걸레	broom, mop
+주윳 가쿨	청소기	vacuum cleaner
+게둣 바젱	냄비	pot
+게둣 게몰	프라이팬	frying pan
+게둣 텍	주전자	kettle
+게둣 훅	병 (물이나 술을 담는)	bottle, jar
+주윳 바젱	난로, 가스레인지	stove, heater
+주윳 나쿳	전자레인지, 오븐	microwave, oven
+주윳 바담	선풍기	electric fan
+주윳 주톨	텔레비전, 티비	television, TV
+주윳 주펨	라디오, 스피커	radio, speaker
+주펨 베틱	이어폰, 헤드폰	earphones, headphones
+게핏 주톨	리모컨	remote control
+게핏 게첸	충전기	charger
+데닛 게첸	콘센트	outlet, socket
+바닌 바젱	촛불, 양초	candle
+바첸 바젱	담배	cigarette, tobacco
+게몰 베넬	로션, 크림	lotion
+텍 훌 베젬	향수	perfume
+바넥 나웰	유리	glass (material)
+바쿡 나톡	못 (박는)	nail (metal)
+게둣 나항	쟁반	tray
+# ── 종이와 돈
+주겔 펭	달력	calendar
+주겔 젝	명함, 신분증	business card, ID card
+주겔 나켁	카드	card
+주겔 나켁 립	신용카드	credit card
+주겔 팁	우표	postage stamp
+게퐁 주겔	봉투	envelope, paper bag
+주겔 겜 링	표, 입장권, 티켓	ticket
+주겔 구빔	영수증	receipt
+주겔 멩	메뉴, 차림표	menu
+립 주겔	지폐	bill, banknote
+립 바쿡	동전	coin
+게콘 립	통장	bankbook
+게콘 겜 데랄	여권	passport
+게닥 주겔	폴더, 서류철	folder
+주겔 나켁 팁	엽서	postcard
+# ── 연장과 악기
+게핏 게욥	바늘	needle
+게홋 게욥	실	thread
+게핏 구쿡	망치	hammer
+게핏 구펙 바농	톱	saw
+게핏 폴	사다리	ladder
+게핏 데젭	자 (길이를 재는)	ruler
+게핏 구찰	지우개	eraser
+게홋 바줏	그물	fishing net
+바농 훅	막대기, 지팡이	stick, cane
+게핏 주눌	악기	musical instrument
+게핏 주눌 구덴	피아노	piano
+게핏 주눌 게홋	기타, 바이올린	guitar, violin
+게핏 주눌 구쿡	북, 드럼	drum
+게핏 주눌 베왐	피리, 나팔	flute, trumpet
+바쿡 주펨	종 (울리는)	bell
+게핏 가톳	무기	weapon
+게핏 가톳 바젱	총	gun
+게웽 바젱	폭탄	bomb
+게욥 헴	깃발, 국기	flag
+게웽 바항	풍선	balloon
+틴 가윙 캉	인형	doll
 # ── 먹고 마실 것
 멩 각	아침밥	breakfast
 멩 링	점심, 점심밥	lunch
 멩 닉	저녁밥	dinner, supper
-멩 텍	국, 수프	soup
+멩 텍	국, 수프, 찌개, 탕	soup, stew
 멩 훅	국수, 라면	noodles
 멩 욧	간식	snack
 바눕 멩	채소	vegetable
@@ -171,6 +465,125 @@
 게탐 게왓	포도주, 와인	wine
 핌 멩	맛있는	delicious
 뎁 멩	맛없는	bad-tasting
+게얄 텍	죽	porridge
+게얄 구촙	비빔밥	bibimbap
+게얄 게몰	볶음밥	fried rice
+게얄 바눕 바림	김밥	gimbap
+게얄 바줏	초밥	sushi
+멩 훅 나쳅	냉면	cold noodles
+멩 데욘	반찬	side dish
+멩 나핑	패스트푸드	fast food
+바첸 게딘	김치	kimchi
+바눕 구촙	샐러드, 나물	salad
+게퐁 게눅	만두	dumpling
+게눅 바젱	불고기, 구운 고기	barbecue, grilled meat
+게눅 훅	소시지	sausage
+게눅 게멕	햄, 베이컨	ham, bacon
+게룬 게얄	떡	rice cake
+게룬 게눅	햄버거	hamburger
+게룬 데핑	샌드위치	sandwich
+게룬 게옘 나켁	피자	pizza
+게룬 게힐	케이크	cake
+게룬 나켁	과자, 쿠키	cookie, cracker
+게힐 나켁	사탕	candy
+게힐 네룽	초콜릿	chocolate
+게힐 게왓	잼	jam
+게힐 바겝	꿀	honey
+바넥 게옘	아이스크림	ice cream
+게옘 나켁	치즈	cheese
+게옘 게킥	요구르트	yogurt
+게몰 게옘	버터	butter
+게랍 나밈	두부	tofu
+게랍 게멕	된장	soybean paste
+게랍 게딘	고추장	red pepper paste
+텍 게랍	간장	soy sauce
+게딘 네룽	후추	pepper, black pepper
+게출 게룬	밀가루	flour
+텍 바항	탄산음료, 콜라, 사이다	soda, cola
+텍 바첸 네펩	녹차	green tea
+게툽 게옘	라떼	latte
+게탐 게룬	맥주	beer
+게탐 게얄	소주, 막걸리	soju, rice wine
+훌 베롬	맛	taste, flavor
+훌 베젬	냄새, 향기	smell, scent
+게눅 베욜	삼겹살	pork belly
+게눅 베쿳	갈비	ribs
+# ── 과일과 채소
+게왓 게탐	포도	grape
+게왓 텍	수박	watermelon
+게왓 베윰	딸기	strawberry
+게왓 훅	바나나	banana
+게왓 네왁	배 (먹는)	pear
+게왓 베윈	복숭아	peach
+게왓 네훕 네촛	귤, 오렌지	tangerine, orange (fruit)
+게왓 게킥	레몬	lemon
+게왓 바눕	토마토	tomato
+게왓 나켁	호두, 견과	nut, walnut
+게왓 바칼	감자	potato
+게왓 바칼 게힐	고구마	sweet potato
+게왓 네펩	오이	cucumber
+바존 네훕 네촛	당근	carrot
+바존 네왁	무	radish
+바존 게딘	생강	ginger
+바존 캉	인삼	ginseng
+바눕 텍 베팝	양파	onion
+바눕 게딘	마늘, 파	garlic, green onion
+바첸 멩	배추, 양배추, 상추	cabbage, lettuce
+바눕 바림	미역, 김 (먹는)	seaweed
+바눕 게룬	밀	wheat
+게얄 네촛	옥수수	corn
+게랍 바칼	땅콩	peanut
+게눅 바농	버섯	mushroom
+게왓 네훕	사과	apple
+게왓 네훕 욧	체리, 앵두	cherry
+게왓 젠 게왓	감 (가을에 나는)	persimmon
+게왓 곤	호박	pumpkin
+# ── 동물
+바윕 바폽	호랑이	tiger
+바윕 부줍	사자	lion
+바힉 게힐	곰	bear
+바둥 바폽	늑대	wolf
+바둥 네훕	여우	fox
+바힉 베젬	코끼리	elephant
+바힉 베솝	기린	giraffe
+바힉 캉	원숭이	monkey
+바힉 베틱	토끼	rabbit
+바힉 베힛	사슴	deer
+바힉 베윈	양 (털이 많은)	sheep
+바힉 바폽	염소	goat
+바힉 데닛	쥐	mouse, rat
+바힉 바농	다람쥐	squirrel
+바힉 게홋	뱀	snake
+바힉 게홋 가줍	용	dragon
+바힉 바넥	거북, 거북이	turtle
+바힉 바홀	개구리	frog
+바힉 베작	악어	crocodile, alligator
+바힉 젠 나붑	공룡	dinosaur
+바힉 바림	고래	whale
+바줏 베작	상어	shark
+바줏 베탄	오징어, 문어	squid, octopus
+바줏 바넥	조개, 굴	shellfish, clam
+바겝 바림	새우, 게	shrimp, crab
+바겝 바얍	나비	butterfly
+바겝 게힐	벌, 꿀벌	bee
+바겝 쿤	개미	ant
+바겝 게홋	거미	spider
+바겝 베깁	모기	mosquito
+바겝 나맙	파리	fly (insect)
+바겝 바닌	반딧불이	firefly
+바겝 바칼	지렁이	earthworm, worm
+바겝 베윈	이 (머리에 사는), 벼룩	louse, flea
+바핏 텍	오리	duck
+바팅 게얄	참새	sparrow
+바팅 옐	비둘기	pigeon, dove
+바팅 주퐁	까치	magpie
+바팅 네룽	까마귀	crow
+바팅 부줍	독수리	eagle
+바팅 두캇	부엉이, 올빼미	owl
+바팅 나쳅	펭귄	penguin
+힌 바힉	새끼 (동물의)	baby animal, cub
+바힉 바림 욧	돌고래	dolphin
+바겝 바롯	잠자리	dragonfly
 # ── 자연과 몸
 바롯 펭	날씨	weather
 바넥 텍	얼음	ice
@@ -181,12 +594,114 @@
 제핍 나쳅	감기	cold (illness)
 제핍 베닝	두통	headache
 제핍 베욜	배탈	stomachache
+# ── 하늘과 땅
+델 바눕	자연	nature
+바닌 바출	햇빛, 햇볕	sunlight, sunshine
+바닌 바촘	달빛	moonlight
+바출 각	해돋이	sunrise
+바출 닉	해넘이, 노을	sunset
+바촘 게웽	보름달	full moon
+바텟 가콥	별똥별, 유성	shooting star, meteor
+네힐 바롯	무지개	rainbow
+바젱 바롯	번개	lightning
+주펨 바롯	천둥	thunder
+바웸 바칼	안개	fog, mist
+바담 바홀	태풍, 폭풍	storm, typhoon
+텍 누캅	홍수	flood
+바홀 넴	가뭄	drought
+바칼 가삽	지진	earthquake
+바폽 바젱	화산	volcano
+바림 가삽	파도, 물결	wave
+데욘 바림	바닷가, 해변	beach, seaside
+바림 욧	호수	lake
+바삿 욧	개울, 시내	stream, creek
+텍 가콥	폭포	waterfall
+데닛 텍	우물, 샘	well, spring (water)
+바폽 욧	언덕	hill
+데핑 바폽	골짜기, 계곡	valley
+데닛 바폽	동굴	cave
+바칼 바펠	사막	desert
+바칼 곤	대륙	continent
+바넥 곤	바위	rock
+바칼 텍	진흙	mud
+바칼 바항	먼지	dust
+바칼 바젱	재 (타고 남은)	ash
+바항 바젱	연기	smoke
+주릴 네룽	그림자, 그늘	shadow, shade
+게림 바눕	씨, 씨앗	seed
+베탄 바농	나뭇가지	branch
+베넬 바농	나무껍질, 껍질	bark, peel
+바얍 네훕	장미	rose
+바넥 바닌	보석, 다이아몬드	jewel, gem, diamond
+바쿡 네촛	금, 황금	gold
+바쿡 네왁	은	silver
+게몰 바넥	석유	petroleum, crude oil
+게몰 바항	가스	gas (fuel)
+게몰 나켁	플라스틱	plastic
+게몰 나밈	고무	rubber (material)
+텍 바눕	이슬	dew
+텍 게웽	물방울, 방울	drop, water drop
+바얍 바젱	불꽃, 불꽃놀이	flame, fireworks
+# ── 몸
+폴 베몽	이마	forehead
+데욘 베몽	볼, 뺨	cheek
+찹 베몽	턱	chin, jaw
+베넬 베킬	입술	lip
+베윈 베팝	눈썹, 속눈썹	eyebrow, eyelash
+베윈 베몽	수염	beard, mustache
+풋 베뭅	가슴	chest, breast
+헬 베뭅	등 (몸의)	back (of the body)
+링 베뭅	내장, 몸속	guts, insides
+베뭅 가욜	엉덩이	bottom, buttocks
+링 베닝	뇌, 머릿속	brain
+게눅 베뭅	근육, 살	muscle, flesh
+베놋 베헹	무릎	knee
+베놋 베탄	팔꿈치	elbow
+베솝 베렛	손목	wrist
+베솝 베헹	발목	ankle
+베렛 데툿	왼손	left hand
+베렛 데텡	오른손	right hand
+베밈 베헹	발가락	toe
+베쿳 베밈	손톱, 발톱	fingernail, claw
+베쿳 베닝	해골, 두개골	skull
+베윈 바팅	깃털	feather
+베넬 바힉	가죽	leather
+텍 베넬	땀	sweat
+텍 베킬	침	saliva
+가착 베왐	기침, 기침하다	cough
+가착 베젬	재채기, 재채기하다	sneeze
+가착 베욜	토하다	vomit, throw up
+가착 베킬	뱉다	spit
+베왐 펫	하품, 하품하다	yawn
+나쿳 베뭅	열 (몸에 나는), 열나다	fever
+제핍 베솝	목 아픔	sore throat
+제핍 베작	치통	toothache
+구룰 베뭅	다치다; 상처	get hurt, injured; wound
+가넬 베닝	어지러운	dizzy
+제춘 베윰	스트레스	stress
+힌 베욜	임신, 임신하다	pregnancy, pregnant
+나둠 베뭅	뚱뚱한, 살찐	fat, overweight
+나폿 베뭅	날씬한	slim
+게윕 나톡	주사	injection, shot
+구펙 구딩	수술, 수술하다	surgery, operate
+베밈 곤	엄지, 엄지손가락	thumb
+데닛 베욜	배꼽	belly button, navel
+링 베욜	위장, 뱃속	stomach (inside the body)
+게눅 베깁	간 (몸속의)	liver
 # ── 빛깔 (둘을 이으면 섞은 빛깔)
 네훕 네촛	주황, 주황색	orange (color)
 네훕 네릿	보라, 보라색	purple
 네훕 네왁	분홍, 분홍색	pink
 네왁 네룽	회색	gray
 네힐 바칼	갈색	brown
+네릿 네왁	하늘색	sky blue, light blue
+네릿 네룽	남색	navy blue
+네촛 네펩	연두, 연두색	yellow-green
+# ── 모양
+주릴 게웽	동그라미, 원	circle
+주릴 데착 툼	세모, 삼각형	triangle
+주릴 데착 율	네모, 사각형	square
+게웽 욧	점	dot, point
 # ── 글과 정보
 템 나콥	요약	summary
 템 주겔	편지	letter (mail)
@@ -197,40 +712,355 @@
 주칸 주옌	비밀번호, 암호	password
 부딜 주칸	문장	sentence
 렌 베렛	수화, 손말	sign language
-눙 립	값, 가격	price
+눙 립	값, 가격; 가치	price; value
 눙 게넵	전화번호	phone number
 립 넴	공짜, 무료	free of charge
 립 쿤	월급	salary, pay
 쿤 롱	숙제	homework
 킹 델	과학	science
+젝 템	제목	title
+주벱 나붑	옛날이야기, 전설	old tale, legend
+렌 나붑	속담	proverb, saying
+게콘 주벱	소설	novel
+템 주눌	시 (글)	poem
+주칸 주눌	가사, 노랫말	lyrics
+주벱 주궁	만화	comics, cartoon
+주벱 주톨	드라마	drama, TV series
+주벱 베뭅	연극	play (on a stage)
+게콘 주퐁	잡지	magazine
+템 구롬	광고	advertisement, ad
+게홋 젝	목록, 명단	list
+템 구텝	기록	record, log
+픽 팜	사실	fact
+돗 싯	증거, 근거	evidence, grounds
+랏 민	프롬프트	prompt (for an AI)
+데핑 팍	차이	difference
+주힛 캉	관계	relationship
+주릴 융	상태, 상황	state, situation
+틴 툭	사건, 일어난 일	event, incident
+굼 가붐	요리법, 레시피	recipe
+팁 주궁 가삽	방송하다; 방송	broadcast
+주켓 필	알파벳, 자모	alphabet
+# ── 배우기 (앎 + 무엇 = …학)
+데캅 가윙	유치원, 어린이집	kindergarten
+데캅 힌	초등학교	elementary school, primary school
+데캅 링	중학교	middle school
+데캅 툴	고등학교	high school
+데캅 곤	대학교, 대학	university, college
+데캅 굿	학원	cram school
+젠 롱	수업	class, lesson
+졸 롱	시험	exam
+눙 졸	점수	score, grade
+게콘 롱	교과서	textbook
+게콘 쿱	공책, 노트	notebook
+게콘 주칸	사전	dictionary
+각 데캅	입학하다	enter a school
+닉 데캅	졸업하다	graduate
+구존 졸 롱	합격하다	pass an exam
+킹 눙	수학	mathematics, math
+킹 젠 풋	역사	history
+킹 옙	생물학	biology
+킹 게윕	의학	medical science
+킹 립	경제, 경제학	economy, economics
+킹 렌	언어학	linguistics
+킹 욤	철학	philosophy
+킹 나멘	예술, 미술	art
+킹 녹	기술	technology, technique
+킹 나롬	지혜	wisdom
+주웩 렌	문법	grammar
+주펨 렌	발음	pronunciation
+렌 팍	외국어	foreign language
+킹 주벱	문학	literature
+# ── 컴퓨터와 인터넷
+주홈 게콘	노트북	laptop
+게핏 주홈	마우스	mouse (for a computer)
+게핏 주켓	키보드, 자판	keyboard
+주윳 주겔	프린터	printer
+주힛 바항	와이파이, 무선	Wi-Fi, wireless
+돔 주넹	웹사이트, 홈페이지	website, homepage
+구콩 젝 주넹	로그인하다	log in, sign in
+훔 주겔	내려받다, 다운로드하다	download
+구윤 주넹	올리다 (인터넷에), 게시하다	post, upload
+구윤 주푼	설치하다	install
+구윤 구탐	붙여넣다	paste
+켄 옝	업데이트하다	update
+구킵 주윳	설정	settings
+주푼 뎁	바이러스 (컴퓨터의), 악성 코드	malware, computer virus
+# ── 놀이와 모임
+녹 콧	취미	hobby
+가윙 베뭅	스포츠, 경기	sports, match
+게웽 베헹	축구	soccer, football
+게웽 구쿡	야구	baseball
+게웽 게퐁	농구	basketball
+게웽 베렛	배구	volleyball
+게웽 게렐	탁구	table tennis, ping-pong
+가윙 랏	수수께끼, 퀴즈	riddle, quiz
+벤 주눌	공연, 콘서트	concert, show
+가몽 딧	파티, 잔치	party
+가몽 딤	회의	meeting
+펭 가윙	축제	festival
+펭 부펠	결혼식	wedding
+펭 가논	장례식	funeral
+겜 바폽	등산하다	hike
+# ── 나라와 일
+쿤 헴	정치; 다스리다	politics; govern
+구숫 부줍	투표하다; 선거	vote; election
+주둠 캉	인권	human rights
+구맙 헴	세금	tax
+쿤 립	사업, 장사	business
+자벰 주겔	계약, 계약서	contract
+자얄 주겔	신청하다; 신청서	apply; application
+눙 립 누셍	할인	discount
+봅 주웩	범죄	crime
+쿤 힙	책임, 의무	responsibility, duty
+싯 부옌	종교	religion
+자얄 부옌	기도하다, 빌다	pray; prayer
+부딜 쿤 헴	정부	government
+틴 뎁	사고, 나쁜 일	accident, bad thing
 # ── 하는 일
-녹 롱	가르치다	teach
+녹 롱	가르치다; 교육	teach; education
 녹 뭄	설명하다	explain
-켄 렌	번역하다	translate
+켄 렌	번역하다; 번역	translate; translation
 롱 콤	연습하다, 복습하다	practice, review
-겜 폴	올라가다	go up
+겜 폴	올라가다, 오르다	go up, climb
 겜 찹	내려가다	go down
 겜 링	들어가다	go in, enter
 겜 데룹	나가다	go out, exit
 겜 각	떠나다, 출발하다	leave, depart
 겜 닉	도착하다	arrive
-겜 데랄	여행하다	travel
+겜 데랄	여행하다; 여행, 관광	travel; trip, tour
 툭 콤	돌아오다	come back, return
 툭 긱	가져오다	bring
 겜 긱	가져가다	take along
 몬 콤	돌려주다	give back
 몬 구믹	빌려주다	lend
-가삽 주눌	춤추다	dance
-가삽 텍	헤엄치다, 수영하다	swim
-가삽 베뭅	운동하다	exercise
+가삽 주눌	춤추다; 춤	dance
+가삽 텍	헤엄치다, 수영하다; 수영	swim; swimming
+가삽 베뭅	운동하다; 운동	exercise
 가삽 게숭	운전하다	drive
 굼 가닙	산책하다	take a walk
 녹 주옌	숨기다	hide
-켄 굿	늘리다	increase
-켄 누셍	줄이다	reduce, decrease
+켄 굿	늘리다, 늘다	increase
+켄 누셍	줄이다, 줄다	reduce, decrease
 쿤 춧	집안일	housework
 가톳 헴	전쟁	war
 윱 펫	졸린	sleepy
-윱 촉	보고 싶다, 그리워하다	miss, long to see
-윱 킹	궁금하다	wonder, be curious
+윱 촉	보고 싶다, 그리워하다, 그립다	miss, long to see
+윱 킹	궁금하다; 관심	wonder, be curious; interest
 제맙 텍	목마른	thirsty
+# ── 손과 몸으로 하는 일
+녹 주궁	그리다	draw, paint
+긱 주궁	사진 찍다, 찍다	take a picture, take a photo
+딤 주눌	노래하다, 노래 부르다	sing
+녹 주눌	연주하다	play music
+구윤 링	넣다	put in, insert
+긱 데룹	꺼내다	take out
+구윤 폴	올리다, 얹다	put on top, raise
+구윤 찹	내려놓다	put down, lower
+구윤 텍	붓다, 따르다	pour
+구윤 바칼	심다, 묻다 (땅에)	plant, bury
+구콩 바칼	파다	dig
+구콩 바얍	피다 (꽃이)	bloom
+구렝 폴	덮다, 가리다	cover
+구렝 나룬	잠그다	lock
+주힛 게홋	묶다, 매다	tie, bind
+주힛 게욥	꿰매다, 바느질하다	sew
+구벳 게홋	풀다 (묶은 것을)	untie
+구펙 베렛	찢다	tear, rip
+구펙 누랑	쪼개다	split
+구펙 베윈	머리를 자르다, 이발하다	cut hair, get a haircut
+구펙 베윈 베몽	면도하다	shave
+구덴 나톡	찌르다	stab, poke
+구덴 베렛	쥐어짜다, 짜다	squeeze
+구윈 콤	문지르다, 비비다	rub
+구윈 나톡	긁다	scratch
+구윈 나룬	부딪치다	bump, crash into
+구윈 베롬	핥다	lick
+구쿡 베헹	차다 (발로)	kick
+구쿡 게젯	두드리다, 노크하다	knock
+가숫 베렛	손을 흔들다	wave (a hand)
+긱 베작	물다, 깨물다	bite
+구룰 베작	씹다	chew
+멩 베솝	삼키다	swallow
+구훕 베킬	빨다 (입으로)	suck
+팁 베왐	불다 (입으로)	blow
+가낫 욧	미소, 미소 짓다	smile
+가쿨 베뭅	목욕하다, 샤워하다	take a bath, take a shower
+가쿨 베몽	세수하다	wash one's face
+가쿨 베작	양치하다, 이를 닦다	brush one's teeth
+가쿨 게욥	빨래하다; 빨래	do the laundry; laundry
+가쿨 게둣	설거지하다	wash the dishes
+가붐 바젱	굽다	grill, roast, bake
+가붐 게몰	볶다, 튀기다	fry
+가붐 텍	끓이다, 삶다	boil
+쿤 바칼	농사짓다	farm (the land)
+긱 바줏	낚시하다	go fishing
+긱 바힉	사냥하다	hunt
+긱 주옌	훔치다	steal
+완 주옌	숨다	hide oneself
+몬 바젱	태우다, 불붙이다	burn, set on fire
+구룰 바젱	폭발하다, 터지다	explode
+구윈 베킬	입 맞추다, 뽀뽀하다	kiss
+구렝 베탄	껴안다, 포옹하다	hug
+구렝 주겔	접다	fold
+녹 나직 텍	말리다	dry (something wet)
+가콥 춧	무너지다	collapse
+# ── 오고 가기
+툭 링	들어오다	come in
+툭 데룹	나오다	come out
+겜 콤	돌아가다	go back
+겜 데욘	지나가다	pass by
+겜 풋	앞장서다, 이끌다	lead, go first
+겜 헬	따라가다	follow
+겜 텍	흐르다	flow
+겜 촉	방문하다, 구경하다	visit
+겜 구빔	장보다, 쇼핑하다	go shopping
+굼 베욜	기어가다, 기다	crawl
+가펙 폴	뛰어오르다, 점프하다	jump
+가펙 헬	쫓다, 쫓아가다	chase
+가펙 데랄	도망가다, 달아나다	run away, escape
+가왈 텍	뜨다 (물에)	float
+가콥 텍	가라앉다, 물에 빠지다	sink
+닉 가헨	내리다 (탈것에서)	get off
+켄 게숭	갈아타다	transfer, change trains
+켄 춧	이사하다	move house
+롭 완	머무르다, 머물다, 묵다	stay, remain
+구칫 게홋	줄 서다	stand in line, queue
+# ── 말하고 생각하기
+딤 옐	인사하다	greet, say hello
+딤 딧	축하하다	congratulate, celebrate
+딤 닐	사과하다	apologize
+딤 핌	칭찬하다	praise, compliment
+딤 제탁	혼내다, 꾸짖다	scold
+딤 뎁	욕하다	curse, swear
+딤 나삼	경고하다	warn
+딤 힙	명령하다	order, command
+딤 나욘	속삭이다	whisper
+딤 나착	소리치다, 외치다	shout, yell
+딤 누굽	대화하다; 대화	have a conversation, chat
+딤 제헵	농담하다; 농담	joke
+가톳 렌	말다툼, 토론	debate, quarrel
+벤 젝	소개하다	introduce
+벤 딤	발표하다	give a presentation, announce
+벤 훌	표현하다	express
+벤 팜	증명하다	prove
+벤 핌	추천하다	recommend
+녹 킹	알리다	inform, let know
+녹 자폿	외우다	memorize
+몬 욤	제안하다	suggest, propose, offer
+몬 홍	허락하다	allow, permit
+윅 툭	초대하다	invite
+자벰 젠	예약하다; 예약	reserve, book (a place); reservation
+구찰 자벰	취소하다	cancel
+욤 주궁	상상하다; 상상	imagine; imagination
+욤 누굽	의논하다, 상의하다	discuss, talk over
+구붕 킹	연구하다, 조사하다	do research, investigate
+촉 훅	관찰하다	observe
+솟 헥	풀다 (문제를)	solve
+솟 눙	재다	measure
+주홈 눙	세다 (수를)	count
+주홈 굿	더하다	add
+주홈 누셍	빼다	subtract
+주홈 누멕	곱하다	multiply
+봅 뭄	오해하다; 오해	misunderstand
+봅 욧	실수하다; 실수	make a mistake; mistake
+자닛 봅	용서하다	forgive
+웜 촉	보이다	be visible, appear
+웜 탈	들리다	be heard, audible
+딤 제솝	불평하다, 투덜거리다	complain
+딤 주릴	묘사하다	describe
+# ── 되기와 만들기
+켄 곤	커지다, 자라다	grow, get bigger
+켄 욧	작아지다, 줄어들다	shrink, get smaller
+켄 게웽	부풀다, 붓다	swell
+켄 나붑	늙다	grow old
+켄 핌	나아지다, 발전하다	improve, get better
+켄 뎁	썩다, 상하다	rot, go bad, rotten
+켄 제딩	낫다, 회복하다	recover, get well
+켄 텍	녹다	melt
+켄 바넥 텍	얼다	freeze
+켄 게욥	갈아입다	change clothes
+녹 옝	발명하다	invent
+녹 춧	짓다, 건설하다	build
+녹 가퉁	세우다	set up, make stand
+녹 나촐	채우다	fill
+녹 나직	비우다	make empty
+녹 옙	살리다, 구하다	save a life, rescue
+녹 가논	죽이다	kill
+녹 힌	낳다	give birth
+녹 톤	사귀다	make friends
+녹 셉	습관	habit
+닉 윌	헤어지다	break up
+닉 부펠	이혼하다	divorce
+닉 가톳	화해하다	make peace, make up
+닉 핌	성공하다; 성공	succeed; success
+닉 뎁	실패하다; 실패	fail; failure
+닉 윱	목표, 목적	goal, purpose
+쿤 나룬	노력하다, 애쓰다	make an effort, try hard
+졸 나헷	도전하다	take on a challenge
+가틱 윱	포기하다	give up
+각 가톳	공격하다	attack
+구텝 옐	지키다, 보호하다, 방어하다	protect, guard, defend
+구룰 주웩	어기다	break a rule, violate
+멥 누굽	협력하다, 서로 돕다	cooperate
+가톳 구존	경쟁하다, 겨루다	compete
+훔 립	벌다	earn
+구텝 립	저축하다	save money
+구맙 구믹	갚다	pay back
+옙 킹	경험하다, 겪다; 경험	experience
+켄 게힐	익다 (열매가)	ripen
+# ── 마음과 됨됨이
+딧 롤	신나는, 설레는	excited
+딧 부칩	자랑스러운, 뿌듯한	proud
+누웟 딧	만족한	satisfied, content
+훌 딧	즐기다	enjoy
+훌 칙	공감하다	empathize, relate to
+훌 제믹	불쌍한, 안타까운	feel sorry for, pitiful
+제믹 풋	후회하다	regret
+제믹 윱	실망한	disappointed
+윱 칙	부러워하다, 부럽다, 질투하다	envy, jealous
+윱 누캅	욕심, 욕심내다	greed, greedy
+윌 톤	우정	friendship
+주릴 베윰	성격	personality, character
+딤 팜	솔직한, 솔직하다	honest, frank
+콧 쿤	부지런한	hardworking, diligent
+제솝 쿤	게으른	lazy
+나켁 베윰	차가운 마음, 잔인한	cold-hearted, cruel
+나멘 욧	귀여운	cute
+곤 젝	유명한	famous
+단 콧	인기 있는	popular
+킹 훅	익숙한	familiar
+칙 구닥	공평한	fair, equal
+팜 필	완벽한	perfect
+나직 젠	한가한	not busy, free (of time)
+나촐 베욜	배부른	full (after eating)
+나촐 게탐	취한	drunk
+옝 멩	신선한, 싱싱한	fresh
+나쳅 핌	시원한	cool, refreshing
+촉 링	투명한	transparent, see-through
+베윰 구렝	답답한	frustrated, stifled
+베윰 제핍	속상한, 서운한	upset, hurt (in feelings)
+베윰 가숫	당황한	flustered, embarrassed
+구룰 주숩	미친	crazy, insane
+훌 바겝	가려운	itchy
+# ── 뒤집기 (마 = 안, 못)
+마 웜	못 하다, 불가능하다	cannot, impossible
+마 홍	안 되다, 금지	must not, forbidden
+마 뎅	필요 없다	not needed
+마 누웟	부족하다, 모자라다	not enough, lack
+마 겟	확실하다, 물론	certain, of course
+마 싯	의심하다	doubt
+마 훔	거절하다	refuse, decline
+마 긱	놓치다	miss (not catch)
+마 구존	지다 (겨루기에서)	lose (a game)
+마 제훙	용감하다; 용기	brave; courage
+마 제렝	불편하다	uncomfortable, inconvenient
+마 나얏	복잡하다	complicated
+마 나멘	못생기다	ugly
+마 나밈	거칠다	rough
+마 나톡	무디다	dull, blunt
+마 나롬	얕다	shallow
+마 게멕	싱겁다	bland, not salty
+마 가붐	날것	raw
+마 가윙	진지하다	serious
+마 킹 훅	낯설다	unfamiliar

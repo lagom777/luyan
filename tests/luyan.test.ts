@@ -233,7 +233,7 @@ test('mistakes get a reason and a fix, in Korean', () => {
   const heard = [fruit.syls![0], slip.wrong].map(toBlock).join('')
   assert.match(errors(`${T('sa 나 di 먹다 ya')} ${heard}`)[0].fix!, new RegExp(`혹시.*"${fruit.h}"\\(과일\\)`))
   assert.match(errors(`${T('sa 나')} 티 ${eat}`)[0].fix!, new RegExp(`혹시.*"${T('di')}"\\(과거\\)`))
-  assert.match(errors(`${T('sa 나 di 먹다 ya')} ${toBlock(fruit.syls![0])}`)[0].message, /갈래 머리\(물건\)/, 'a head without its word')
+  assert.match(errors(`${T('sa 나 di 보다 ya')} ${toBlock(byGloss('엄마')!.syls![0])}`)[0].message, /갈래 머리\(사람\)/, 'a head without its word')
 })
 
 test('cli: analysis, dictionary, conversion, script, checks', () => {
@@ -398,17 +398,17 @@ test('the dictionary on the page finds a word by its meanings, its reading and i
     return (q: string) => find(q)!.words.map((w) => w[0])
   }
   const [ko, en] = [search('ko'), search('en')]
-  const first = { 사랑해: '사랑하다', 먹었어요: '먹다', 갔어: '가다', 와요: '오다', 들어: '듣다', 추워요: '차가운', 예뻐: '아름다운', 빨라: '빠른', 도와주세요: '돕다', 크다: '큰', 쉽다: '쉬운', 길다: '긴', 하얗다: '하얀', 고양이가: '고양이', 물을: '물', 집에서: '집', 안녕하세요: '안녕', 언니: '형제', 식ㄷ: '집 먹다', 네: 'sa ta', 왜: 'wo 무엇', running: '달리다', went: '가다' }
+  const first = { 사랑해: '사랑하다', 먹었어요: '먹다', 갔어: '가다', 와요: '오다', 들어: '듣다', 추워요: '차가운', 예뻐: '아름다운', 빨라: '빠른', 도와주세요: '돕다', 크다: '큰', 쉽다: '쉬운', 길다: '긴', 하얗다: '하얀', 고양이가: '고양이', 물을: '물', 집에서: '집', 안녕하세요: '안녕', 언니: '형제 여자', 사과를: '과일 빨간', 배불러: '가득한 배', 식ㄷ: '집 먹다', 네: 'sa ta', 왜: 'wo 무엇', running: '달리다', went: '가다' }
   for (const [q, spec] of Object.entries(first)) assert.equal(ko(q)[0], T(spec), q)
-  assert.deepEqual(ko('꽃'), [T('꽃'), T('때 꽃')], 'a word, and the pairings it is in')
+  assert.deepEqual(ko('달걀'), [T('달걀'), T('달걀 풀')], 'a word, and the pairings it is in')
   assert.deepEqual(ko('나는 너를 사랑해'), T('나 너 사랑하다').split(' '), 'every word of a Korean sentence')
   assert.deepEqual(ko(T('sa 나 di 먹다 ya 과일')), T('sa 나 di 먹다 ya 과일').split(' '), 'and of a Luyan one')
   assert.deepEqual(ko('12'), T('1 2').split(' '))
   for (const [q, spec] of Object.entries({ books: '책', making: '하다', studies: '배우다', happiness: '기쁜', yes: 'sa ta', how: 'lu 무엇' })) assert.equal(en(q)[0], toRoman(T(spec)), q)
   assert.deepEqual(en('I love you'), toRoman(T('나 사랑하다 너')).split(' '))
   // the same letters, but not the same word
-  for (const q of ['사과', '바지', '도로', '오징어', '하나님', '무지개']) assert.deepEqual(ko(q), [], q)
-  for (const q of ['apple', 'god', '?', '']) assert.ok(!finder(dictionary('en').words, ['', ''])(q)?.words.length, q)
+  for (const q of ['구도', '육로', '바자', '도자기', '하나님']) assert.deepEqual(ko(q), [], q)
+  for (const q of ['pineapple', 'golf', '?', '']) assert.ok(!finder(dictionary('en').words, ['', ''])(q)?.words.length, q)
 })
 
 test('the documentation shows what the program really does', () => {

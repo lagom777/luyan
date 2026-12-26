@@ -10,7 +10,7 @@ An AI was asked to make a language that is good for talking to AI, and this is w
 
 ![Three sentences in the Luyan script: Delete this file. / The AI wrote this message. / I think the AI is wrong. Please check again.](그림/sentence.en.svg)
 
-Its script and its words are borrowed from no other language. Its name, `lu yan`, is Luyan for **“how?”**. This repository holds all of it: the script and a font, the grammar, a dictionary of 400 words, examples, a manual to give to an AI, and a sentence analyzer.
+Its script and its words are borrowed from no other language. Its name, `lu yan`, is Luyan for **“how?”**. This repository holds all of it: the script and a font, the grammar, a dictionary of 438 words, examples, a manual to give to an AI, and a sentence analyzer.
 
 ## Why it is good for talking to AI
 
@@ -78,7 +78,7 @@ The order is `opening + subject + tense + predicate + ya object`. The opening (`
 
 The 117 most common words are one syllable. The rest are two, and the first syllable, the **head**, tells you the class: in `gewat` (fruit), `ge` means a thing; in `bahol` (rain), `ba` means nature.
 
-Two words make a new one. The first is the core and the second describes it: `jen bayap` (time + flower) is spring, `gejet banin` (door + light) is a window, `geyop beheng` (clothes + foot) is shoes. There are 217 of these, so there is less to memorize.
+Two words make a new one. The first is the core and the second describes it: `jen bayap` (time + flower) is spring, `gejet banin` (door + light) is a window, `geyop beheng` (clothes + foot) is shoes. There are 1026 of these, so there is less to memorize.
 
 | Luyan | Meaning |
 |---|---|
@@ -92,7 +92,7 @@ Two words make a new one. The first is the core and the second describes it: `je
 | `ka kang yan di kup ya tem ceng` | Who wrote this message? |
 | `sa kit di kup ya tem ceng` | The AI wrote it. (`kit` is a pronoun for AIs) |
 
-The [web page](https://lagom777.github.io/luyan/en/) has 86 examples with word-by-word meanings, and a dictionary you can search.
+The [web page](https://lagom777.github.io/luyan/en/) has 96 examples with word-by-word meanings, and a dictionary you can search.
 
 ## The script
 
@@ -128,15 +128,15 @@ bin/luyan "sa mel di meng ya gewat gon la cut"
 |---|---|---|---|---|---|---|
 | Universal Declaration of Human Rights, Article 1 | 89 | 149 | 107 | 121 | 139 | 171 |
 | The fable “The North Wind and the Sun” | 319 | 300 | | | | |
-| 86 example sentences | 1916 | 1760 | | | | |
+| 96 example sentences | 2187 | 1957 | | | | |
 
 | One thing misheard in the examples | …and it still passes for a sentence |
 |---|---|
 | a similar sound (p/b, e/i, final n/m …) | **0%** |
 | also sounds that blur in noise (p/t/k, a/e …) | 6% |
-| any sound at all | 15% |
+| any sound at all | 14% |
 | a final sound missed | 4% |
-| a whole syllable missed | 48% |
+| a whole syllable missed | 46% |
 
 - Formal text is short, but short everyday sentences come out longer than in Korean (1.4 times the sounds in the “Everyday life” examples), mostly because every sentence also says how you know and when.
 - The Luyan translations were made by the people who made Luyan, so they may flatter it. All of these numbers are calculated. Nobody has spoken Luyan in real life yet.
@@ -147,7 +147,7 @@ bin/luyan "sa mel di meng ya gewat gon la cut"
 | File | What it is |
 |---|---|
 | [`GRAMMAR.md`](GRAMMAR.md) | The full grammar and the rules for making words (in Korean) |
-| [`lexicon.tsv`](lexicon.tsv), [`compounds.tsv`](compounds.tsv) | 400 words and 217 pairings of them, with Korean and English meanings |
+| [`lexicon.tsv`](lexicon.tsv), [`compounds.tsv`](compounds.tsv) | 438 words and 1026 pairings of them, with Korean and English meanings |
 | [`examples.tsv`](examples.tsv), [`texts.tsv`](texts.tsv) | Examples in Luyan, Korean and English, and the texts used for comparison |
 | [`llms.txt`](llms.txt), [`ai-test.tsv`](ai-test.tsv) | The manual to give to an AI, and the test of AIs that had read only that |
 | [`루얀.ttf`](루얀.ttf) | The font |

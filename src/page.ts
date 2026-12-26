@@ -114,15 +114,15 @@ const TEXT = {
 const FABLE_EN = 'The North Wind and the Sun argued over which was the stronger. Just then a traveler came along in warm clothes. The two agreed that whoever first got the clothes off the traveler would be the stronger. The North Wind blew hard. But the harder the wind blew, the tighter the traveler closed the clothes. In the end the North Wind gave up. The Sun shone warmly. And the traveler quickly took the clothes off. The North Wind had to agree that the Sun was the stronger.'
 
 // What else a word is looked up by, beside the meanings on its card.
-export const ALSO = new Map(`옐 안녕하세요 안녕히
+export const ALSO = new Map(`옐 안녕하세요 안녕히 안전하다 safe
 람 thank
-핌 ok okay
+핌 ok okay better best
 단 많이
 나핑 빨리 quick
 나빌 천천히
-제헵 재밌다
-제솝 싫다
-봅 틀리다 틀린
+제헵 재밌다 재미
+제솝 싫다 미움
+봅 틀리다 틀린 false
 닉 끝나다
 굼 street
 주눌 sing sang singing
@@ -149,19 +149,19 @@ export const ALSO = new Map(`옐 안녕하세요 안녕히
 부얌 women
 베헹 feet
 베작 teeth
-타 am is are
+타 am is are be
 디 was were
 투 will
 마 don't doesn't isn't
 겜 went gone goes going
-툭 came became
-녹 did does done doing made
+툭 came became happen
+녹 did does done doing made create
 멩 ate eaten
 가젬 drank
 펫 slept
 촉 saw seen
 탈 heard
-딤 said told spoke
+딤 said told spoke tell
 몬 gave given
 훔 got received
 구빔 bought
@@ -176,11 +176,39 @@ export const ALSO = new Map(`옐 안녕하세요 안녕히
 긱 has had got
 가펙 ran
 가욜 sat
-가퉁 stood`.split('\n').map((x) => [x.split(' ')[0], x.split(' ').slice(1)]))
+가퉁 stood
+멥 support
+가닙 relax
+헥 solution
+툴 tall
+바농 wood
+주왐 꿈꾸다
+옙 살아있다
+구룰 부서지다 망가지다
+게홋 rope
+구맙 spend
+곤 bigger biggest
+욧 smaller smallest
+뎁 worse worst
+딧 기쁨 행복 즐거움 joy
+제믹 슬픔
+제탁 분노 anger
+제훙 두려움 공포
+제펠 외로움
+제핍 고통
+제켐 인내 patience
+제린 운명 fate
+제딩 건강
+나멘 아름다움 멋있다 잘생기다 beauty
+나딘 자유 freedom
+나삼 위험
+나폿 가늘다
+싯 믿음
+두곡 전혀`.split('\n').map((x) => [x.split(' ')[0], x.split(' ').slice(1)]))
 
 // Describing words are listed as they stand before a noun, and looked up in the dictionary form too:
-// 큰 → 크다, 좋은 → 좋다, 쉬운 → 쉽다, 긴 → 길다, 하얀 → 하얗다.
-const DESCRIBING = /([가-힣][은운한쁜픈된]|[있없]는|[빠이마다]른|[느어졸]린|화난|지난|놀란|비싼)$|^(큰|긴|먼|찬|센|빈|싼|짠|둥근|빨간|파란|노란|하얀)$/
+// 큰 → 크다, 좋은 → 좋다, 쉬운 → 쉽다, 긴 → 길다, 하얀 → 하얗다. (행운 is luck, a noun.)
+const DESCRIBING = /([가-힣][은한쁜픈된]|(?<!행)운|[있없]는|신나는|설레는|[빠이마다부으]른|[느어졸]린|[지미]친|멋진|잘생긴|살찐|화난|지난|놀란|비싼)$|^(큰|긴|먼|찬|센|빈|싼|짠|둥근|빨간|파란|노란|하얀)$/
 function dictionaryForm(ko: string): string {
   if (/[은는]$/.test(ko)) return `${ko.slice(0, -1)}다`
   const [s, was, is] = /운$/.test(ko) ? [ko.slice(0, -1), '', 'ㅂ'] : [ko, 'ㄴ', /^(긴|먼|둥근)$/.test(ko) ? 'ㄹ' : /^(빨간|파란|노란|하얀)$/.test(ko) ? 'ㅎ' : '']
